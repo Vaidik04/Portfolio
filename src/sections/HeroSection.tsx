@@ -24,32 +24,32 @@ const FLAGSHIP_INDEX: FlagshipRow[] = [
     num: "01",
     name: "Girvi (गिरवी)",
     accent: "#3DDC84",
-    invariant: "0 Internet Perms · 64-bit Long Paise",
-    domain: "Offline Pawn & Gold Ledger",
+    invariant: "0 Internet Perms · 64-bit Paise",
+    domain: "Offline Pawn Ledger",
   },
   {
     id: "jewelbill",
     num: "02",
     name: "JewelBill POS",
     accent: "#F5C26B",
-    invariant: "240ms Bluetooth SPP · HSN 7113 GST",
-    domain: "Thermal Jewellery Billing",
+    invariant: "240ms BLE SPP · HSN 7113 GST",
+    domain: "Thermal Jewellery POS",
   },
   {
     id: "advokosh",
     num: "03",
     name: "AdvoKosh (एडवोकोश)",
     accent: "#7C5CFF",
-    invariant: "SQLCipher AES-256 · StrongBox Keystore",
-    domain: "Encrypted Advocate Chamber",
+    invariant: "SQLCipher AES-256 · StrongBox",
+    domain: "Encrypted Legal Vault",
   },
   {
     id: "nodemeld",
     num: "04",
     name: "NodeMeld Mesh",
     accent: "#22D3EE",
-    invariant: "Nearby P2P_CLUSTER · ECDH P-256 NSD",
-    domain: "Offline P2P & ML Kit Mesh",
+    invariant: "Nearby P2P · ECDH P-256",
+    domain: "Offline P2P & OCR Mesh",
   },
 ];
 
@@ -67,14 +67,14 @@ export const HeroSection: React.FC = () => {
       id="hero"
       className="relative min-h-[100dvh] flex flex-col justify-between pt-20 sm:pt-24 pb-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full z-10 pointer-events-none"
     >
-      {/* Main 6 + 6 Split Editorial & Builder Index */}
-      <div className="my-auto py-4 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pointer-events-auto">
+      {/* Main 6 + 6 Split Editorial & Architectural Bento */}
+      <div className="my-auto py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pointer-events-auto">
         {/* Left 6 Cols: Static Eyebrow, Crisp H1, High-Contrast Bio, Machined CTAs */}
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={entryTransition}
-          className="lg:col-span-6 flex flex-col"
+          className="lg:col-span-6 flex flex-col max-w-xl"
         >
           <div className="mb-5 flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.14em] text-typography-muted">
             <span
@@ -94,7 +94,7 @@ export const HeroSection: React.FC = () => {
             </span>
           </h1>
 
-          <p className="mt-6 text-sm sm:text-base text-slate-300/90 font-sans leading-relaxed max-w-[31rem]">
+          <p className="mt-6 text-sm sm:text-base text-slate-300/90 font-sans leading-relaxed">
             Quietly focused, restlessly curious. I&apos;m{" "}
             <strong className="text-white font-semibold">Vaidik</strong>. I build
             zero-network Android ledgers, exact integer paise math engines, Bluetooth
@@ -120,7 +120,7 @@ export const HeroSection: React.FC = () => {
               <Link
                 href="/contact"
                 onClick={() => proceduralAudio.tick()}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#090B10] hover:bg-[#0F121A] border border-white/[0.14] hover:border-white/30 text-white font-mono text-xs uppercase tracking-wider transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#0C0F16] hover:bg-[#131722] border border-white/[0.14] hover:border-white/30 text-white font-mono text-xs uppercase tracking-wider transition-colors"
               >
                 <span>Get in Touch</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-accent-android" />
@@ -129,97 +129,115 @@ export const HeroSection: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Right 6 Cols: Studio Builder Portrait + 4-Row Swiss Project Index */}
+        {/* Right 6 Cols: Dense Architectural Bento (Portrait + Telemetry + 2x2 Flagship Grid) */}
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-6"
+          className="lg:col-span-6 space-y-3"
         >
-          <div className="rounded-2xl border border-white/[0.1] bg-[#090B10]/95 backdrop-blur-md overflow-hidden shadow-[0_24px_70px_-24px_rgba(0,0,0,0.9)]">
-            {/* Builder Portrait & Engineering Dossier Header */}
-            <div className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-5 border-b border-white/[0.08]">
-              <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden border border-white/[0.12] bg-[#14171F] flex-shrink-0">
-                <Image
-                  src="/assets/vaidik_hero_portrait.jpg"
-                  alt="Vaidik Gandhi studio portrait"
-                  fill
-                  sizes="112px"
-                  className="object-cover object-top"
-                  priority
-                />
-              </div>
-
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-widest text-typography-faint">
-                  <span>Builder Dossier</span>
-                  <span className="text-accent-android">0 Cloud Safety Net</span>
-                </div>
-                <div className="mt-1.5 text-base sm:text-lg font-heading font-bold text-white tracking-tight">
-                  Vaidik Gandhi
-                </div>
-                <p className="mt-1 text-xs text-typography-muted font-sans leading-relaxed">
-                  3 shipped production Android systems, local-first cryptography, and deterministic integer arithmetic.
-                </p>
-                <div className="mt-3 flex flex-wrap gap-1.5 text-[10px] font-mono text-slate-300">
-                  <span className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08]">
-                    Kotlin 2.0
-                  </span>
-                  <span className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08]">
-                    SQLCipher / Room
-                  </span>
-                  <span className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08]">
-                    BLE SPP
-                  </span>
-                  <span className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08]">
-                    Nearby P2P
-                  </span>
-                </div>
+          {/* Top Bento Row: Studio Portrait + Systems Telemetry */}
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div className="sm:col-span-5 relative aspect-square sm:aspect-auto sm:min-h-[196px] rounded-xl overflow-hidden border border-white/[0.14] bg-[#14171F]">
+              <Image
+                src="/assets/vaidik_hero_portrait.jpg"
+                alt="Vaidik Gandhi studio portrait"
+                fill
+                sizes="(max-width: 640px) 100vw, 240px"
+                className="object-cover object-top"
+                priority
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
+              <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[10px] font-mono">
+                <span className="text-white font-semibold">Vaidik Gandhi</span>
+                <span className="text-accent-android">IN · 01</span>
               </div>
             </div>
 
-            {/* 4-Row Flagship Systems Index */}
-            <div className="divide-y divide-white/[0.06]">
-              {FLAGSHIP_INDEX.map((item) => (
-                <Link
-                  key={item.id}
-                  href={`/projects/${item.id}`}
-                  data-cursor="OPEN CASE STUDY"
-                  onMouseEnter={() => {
-                    if (item.id !== "nodemeld") {
-                      setActiveAppId(item.id);
-                    }
-                  }}
-                  onClick={() => proceduralAudio.tick()}
-                  className="group px-5 sm:px-6 py-3.5 flex items-center justify-between gap-4 hover:bg-white/[0.03] transition-colors"
-                >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <span className="text-[11px] font-mono text-typography-faint tabular-mono w-5 flex-shrink-0">
+            <div className="sm:col-span-7 rounded-xl border border-white/[0.12] bg-[#0C0F16] p-4 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-typography-faint">
+                  <span>Engineering Spec</span>
+                  <span className="text-accent-android">Local-First</span>
+                </div>
+
+                <div className="mt-3 grid grid-cols-3 gap-2 border-y border-white/[0.06] py-3">
+                  <div>
+                    <div className="text-lg font-heading font-bold text-white tabular-mono">38</div>
+                    <div className="text-[10px] font-mono text-typography-faint">Systems</div>
+                  </div>
+                  <div>
+                    <div className="text-lg font-heading font-bold text-accent-android tabular-mono">03</div>
+                    <div className="text-[10px] font-mono text-typography-faint">Shipped Apps</div>
+                  </div>
+                  <div>
+                    <div className="text-lg font-heading font-bold text-white tabular-mono">0</div>
+                    <div className="text-[10px] font-mono text-typography-faint">Cloud Deps</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-3 flex flex-wrap gap-1.5 text-[10px] font-mono text-slate-300">
+                <span className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08]">
+                  Kotlin 2.0
+                </span>
+                <span className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08]">
+                  SQLCipher
+                </span>
+                <span className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08]">
+                  Room WAL
+                </span>
+                <span className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08]">
+                  BLE SPP
+                </span>
+                <span className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08]">
+                  Nearby P2P
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Bento Row: 2x2 Flagship Systems Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {FLAGSHIP_INDEX.map((item) => (
+              <Link
+                key={item.id}
+                href={`/projects/${item.id}`}
+                data-cursor="OPEN CASE STUDY"
+                onMouseEnter={() => {
+                  if (item.id !== "nodemeld") {
+                    setActiveAppId(item.id);
+                  }
+                }}
+                onClick={() => proceduralAudio.tick()}
+                className="group rounded-xl border border-white/[0.1] hover:border-white/[0.24] bg-[#0C0F16] hover:bg-[#111520] p-3.5 flex flex-col justify-between transition-colors"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="text-[10px] font-mono text-typography-faint tabular-mono">
                       {item.num}
                     </span>
                     <span
-                      className="w-2 h-2 rounded-full flex-shrink-0"
+                      className="w-1.5 h-1.5 rounded-full flex-shrink-0"
                       style={{ backgroundColor: item.accent }}
                     />
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm font-heading font-semibold text-white group-hover:text-accent-android transition-colors truncate">
-                          {item.name}
-                        </span>
-                        <span className="hidden sm:inline text-[11px] font-sans text-typography-faint truncate">
-                          {item.domain}
-                        </span>
-                      </div>
-                      <div className="text-[11px] font-mono text-typography-muted truncate mt-0.5">
-                        {item.invariant}
-                      </div>
-                    </div>
+                    <span className="text-xs font-mono text-typography-muted truncate">
+                      {item.domain}
+                    </span>
                   </div>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-typography-faint group-hover:text-accent-android group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0" />
+                </div>
 
-                  <ArrowUpRight className="w-4 h-4 text-typography-faint group-hover:text-accent-android group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0" />
-                </Link>
-              ))}
-            </div>
+                <div className="mt-2">
+                  <div className="text-sm font-heading font-semibold text-white group-hover:text-accent-android transition-colors truncate">
+                    {item.name}
+                  </div>
+                  <div className="text-[10px] font-mono text-typography-faint truncate mt-0.5">
+                    {item.invariant}
+                  </div>
+                </div>
+              </Link>
+            ))}
           </div>
         </motion.div>
       </div>
