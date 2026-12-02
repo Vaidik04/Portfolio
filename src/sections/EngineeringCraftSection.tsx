@@ -478,7 +478,7 @@ export const EngineeringCraftSection: React.FC = () => {
                 type="button"
                 onClick={runMathProver}
                 disabled={runningBench}
-                className="mt-3.5 inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-accent-android text-[#050608] font-mono font-bold text-[11px] uppercase tracking-wider hover:brightness-110 transition-all cursor-pointer"
+                className="btn-chrome-sweep mt-3.5 inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-accent-android text-[#050608] font-mono font-bold text-[11px] uppercase tracking-wider hover:brightness-110 transition-all cursor-pointer"
               >
                 {runningBench ? (
                   <>

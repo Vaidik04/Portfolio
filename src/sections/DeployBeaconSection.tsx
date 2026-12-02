@@ -47,11 +47,11 @@ export const DeployBeaconSection: React.FC = () => {
     >
       {/* Section Header */}
       <div className="flex flex-col gap-3 mb-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/[0.03] border border-white/10 text-xs font-mono text-accent-android w-fit">
+        <div className="text-[11px] font-mono uppercase tracking-widest text-accent-android inline-flex items-center gap-2">
           <Globe className="w-3.5 h-3.5 animate-spin" style={{ animationDuration: "12s" }} />
           <span>Direct Contact · Bhopal, India (IST)</span>
         </div>
-        <h2 className="text-3xl sm:text-5xl font-heading font-bold tracking-tight text-typography-primary">
+        <h2 className="swiss-heading font-heading font-bold text-white">
           Let&apos;s engineer something resilient.
         </h2>
         <p className="text-sm sm:text-base text-typography-secondary font-sans max-w-xl leading-relaxed">
@@ -62,11 +62,11 @@ export const DeployBeaconSection: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         {/* Left Column: Direct Access Points (6 Cols) */}
         <div className="lg:col-span-6 flex flex-col gap-6">
-          {/* Founder Identity Card with 3D Lookalike Avatar */}
-          <div className="p-4 rounded-3xl bg-surface border border-white/10 flex items-center gap-4 shadow-xl">
-            <div className="relative w-14 h-14 rounded-2xl overflow-hidden border border-accent-android/40 flex-shrink-0 bg-black/40">
+          {/* Founder Identity Card with Crisp High-Res Portrait */}
+          <div className="obsidian-glass-strong p-4 rounded-xl flex items-center gap-4">
+            <div className="relative w-14 h-14 rounded-lg overflow-hidden border border-accent-android/40 flex-shrink-0 bg-[#050608]">
               <Image
-                src="/assets/vaidik_authentic_square.jpg"
+                src="/assets/vaidik_portrait_square.jpg"
                 alt="Vaidik Gandhi Portrait"
                 fill
                 sizes="56px"

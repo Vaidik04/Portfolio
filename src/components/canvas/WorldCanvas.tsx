@@ -19,7 +19,7 @@ export const WorldCanvas: React.FC = () => {
     return (
       <div
         aria-hidden="true"
-        className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#05060A]"
+        className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#050608]"
       >
         <div className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full bg-accent-android/10 blur-[140px]" />
         <div className="absolute bottom-1/3 left-1/4 w-96 h-96 rounded-full bg-accent-violet/10 blur-[140px]" />
@@ -33,7 +33,7 @@ export const WorldCanvas: React.FC = () => {
     <div
       aria-hidden="true"
       style={{ touchAction: "pan-y" }}
-      className={`fixed inset-0 pointer-events-auto z-0 overflow-hidden bg-[#05060A] transition-all duration-500 ${
+      className={`fixed inset-0 pointer-events-auto z-0 overflow-hidden bg-[#050608] transition-all duration-500 ${
         glitchMode
           ? "filter invert-[0.1] contrast-125 saturate-150 [text-shadow:_0_0_8px_#3DDC84]"
           : ""
@@ -50,7 +50,7 @@ export const WorldCanvas: React.FC = () => {
           toneMappingExposure: 1.15,
         }}
         onCreated={({ gl }) => {
-          gl.setClearColor("#05060A", 1);
+          gl.setClearColor("#050608", 1);
         }}
         onError={() => setHasWebGLError(true)}
       >

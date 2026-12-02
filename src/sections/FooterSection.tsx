@@ -16,8 +16,9 @@ export const FooterSection: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div className="flex flex-col gap-1">
           <span className="font-heading font-bold text-sm text-white">Vaidik Gandhi</span>
-          <span className="text-[11px] text-typography-faint">
-            Systems &amp; Applied AI Engineer · Bhopal, India · 0 KB Tracking
+          <span className="text-[11px] text-typography-faint inline-flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent-android" />
+            <span>Systems &amp; Applied AI Engineer · Bhopal, India · 0 KB Tracking</span>
           </span>
         </div>
 
@@ -45,7 +46,7 @@ export const FooterSection: React.FC = () => {
         <button
           type="button"
           onClick={scrollToTop}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-white/10 hover:border-white/30 hover:text-white transition-colors self-start sm:self-auto cursor-pointer"
+          className="obsidian-glass inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-white/10 hover:border-white/30 hover:text-white transition-colors self-start sm:self-auto cursor-pointer"
           aria-label="Scroll to top"
         >
           <span>Top</span>

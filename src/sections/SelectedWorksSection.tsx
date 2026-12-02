@@ -3,12 +3,14 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Github, Play, Layers, CheckCircle2 } from "lucide-react";
 import { PROJECTS, Project } from "@/data/projects";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { Magnetic } from "@/components/ui/Magnetic";
 import SpotlightCard from "@/components/reactbits/SpotlightCard";
 import GlareHover from "@/components/reactbits/GlareHover";
+import StarBorder from "@/components/reactbits/StarBorder";
 
 type FilterCategory = "all" | "ai" | "systems" | "commercial";
 
@@ -132,10 +134,17 @@ export const SelectedWorksSection: React.FC = () => {
                     handleSelectProject(project.id);
                   }
                 }}
-                className={`group py-4 sm:py-5 px-3 sm:px-4 transition-colors cursor-pointer flex items-center justify-between gap-4 ${
+                className={`relative group py-4 sm:py-5 px-3 sm:px-4 transition-colors cursor-pointer flex items-center justify-between gap-4 ${
                   isSelected ? "bg-white/[0.04]" : "hover:bg-white/[0.02]"
                 }`}
               >
+                {isSelected && (
+                  <motion.span
+                    layoutId="activeWorkBar"
+                    transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                    className="absolute left-0 inset-y-2 w-[2px] bg-accent-android rounded-full"
+                  />
+                )}
                 <div className="flex items-start gap-3.5 sm:gap-5 min-w-0">
                   <span
                     className={`text-xs font-mono pt-1 tabular-mono transition-colors ${
@@ -314,14 +323,25 @@ export const SelectedWorksSection: React.FC = () => {
             {/* Stage Actions */}
             <div className="mt-5 pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
               <Magnetic strength={0.18}>
-                <Link
-                  href={`/projects/${activeProject.id}`}
-                  onClick={() => proceduralAudio.tick()}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-white text-[#050608] hover:bg-accent-android font-mono font-bold text-xs transition-colors"
+                <StarBorder
+                  as="div"
+                  color="#3DDC84"
+                  radius={6}
+                  duration={4.5}
+                  backgroundColor="#ffffff"
+                  textColor="#050608"
+                  className="btn-chrome-sweep !p-0"
                 >
-                  <span>Full Case Study</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                  <Link
+                    href={`/projects/${activeProject.id}`}
+                    data-cursor="OPEN CASE STUDY"
+                    onClick={() => proceduralAudio.tick()}
+                    className="inline-flex items-center gap-2 px-4 py-2 font-mono font-bold text-xs"
+                  >
+                    <span>Full Case Study</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </StarBorder>
               </Magnetic>
 
               <div className="flex items-center gap-2">

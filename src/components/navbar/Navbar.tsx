@@ -103,12 +103,17 @@ export const Navbar: React.FC = () => {
               <span className="font-heading font-bold text-xs sm:text-sm tracking-tight text-white truncate">
                 VAIDIK GANDHI
               </span>
-              <span className="text-[10px] font-mono text-typography-faint flex items-center gap-1.5 tabular-mono">
-                <span className="truncate">BHOPAL, IN</span>
+              <span className="text-[10px] font-mono text-typography-faint flex items-center gap-1 sm:gap-1.5 tabular-mono whitespace-nowrap">
+                <span>
+                  BHOPAL<span className="hidden sm:inline">, IN</span>
+                </span>
                 {localTime && (
                   <>
                     <span className="text-white/20">·</span>
-                    <span className="text-typography-muted">{localTime} IST</span>
+                    <span className="text-typography-muted">
+                      {localTime}
+                      <span className="hidden sm:inline"> IST</span>
+                    </span>
                   </>
                 )}
               </span>
@@ -222,7 +227,7 @@ export const Navbar: React.FC = () => {
             <Link
               href="/contact"
               onClick={handleNavClick}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 h-8 rounded-md bg-white text-[#050608] hover:bg-accent-android font-mono font-semibold text-[11px] tracking-wide transition-colors"
+              className="btn-chrome-sweep hidden sm:inline-flex items-center gap-1.5 px-3.5 h-8 rounded-md bg-white text-[#050608] hover:bg-accent-android font-mono font-semibold text-[11px] tracking-wide transition-colors"
             >
               <span>Contact</span>
               <ArrowUpRight className="w-3.5 h-3.5" />

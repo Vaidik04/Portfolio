@@ -29,7 +29,7 @@ export const OfflineBanner: React.FC = () => {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: -60, opacity: 0 }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed top-0 inset-x-0 z-[100] bg-[#121520]/95 border-b border-[#F5C26B]/40 px-3 sm:px-4 py-2 sm:py-2.5 backdrop-blur-xl shadow-2xl flex items-center justify-center text-[10px] sm:text-xs font-mono"
+          className="obsidian-glass-strong fixed top-0 inset-x-0 z-[100] border-b border-[#F5C26B]/40 px-3 sm:px-4 py-2 sm:py-2.5 shadow-2xl flex items-center justify-center text-[10px] sm:text-xs font-mono"
         >
           <div className="flex items-center gap-2 text-[#F5C26B] overflow-hidden">
             <WifiOff className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#F5C26B] animate-pulse flex-shrink-0" />

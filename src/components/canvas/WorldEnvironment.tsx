@@ -51,7 +51,7 @@ export const WorldEnvironment: React.FC = () => {
   return (
     <>
       {/* Volumetric Dark Depth Fog */}
-      <fogExp2 attach="fog" args={["#05060A", isPlugPulled ? 0.14 : 0.09]} />
+      <fogExp2 attach="fog" args={["#050608", isPlugPulled ? 0.14 : 0.09]} />
 
       {/* Ambient Lighting */}
       <ambientLight intensity={isPlugPulled ? 0.25 : 0.65} color="#ECE8DF" />

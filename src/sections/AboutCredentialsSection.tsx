@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ExternalLink, GraduationCap, MapPin, Building2, Award } from "lucide-react";
 import { CERTIFICATES } from "@/data/certificates";
 import { proceduralAudio } from "@/lib/proceduralAudio";
@@ -177,18 +178,29 @@ export const AboutCredentialsSection: React.FC = () => {
                 className="flex-shrink-0 border border-white/15 bg-[#080A0F] rounded-xl overflow-hidden"
               >
                 <div className="relative w-60 h-60">
-                  <Image
-                    src={
-                      avatarMode === "authentic"
-                        ? "/assets/vaidik_portrait_square.jpg"
-                        : "/assets/vaidik_3d_avatar_square.jpg"
-                    }
-                    alt="Vaidik Gandhi"
-                    fill
-                    sizes="240px"
-                    className="object-cover object-top"
-                    priority
-                  />
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={avatarMode}
+                      initial={{ opacity: 0, scale: 0.98 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.98 }}
+                      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                      className="relative w-60 h-60"
+                    >
+                      <Image
+                        src={
+                          avatarMode === "authentic"
+                            ? "/assets/vaidik_portrait_square.jpg"
+                            : "/assets/vaidik_3d_avatar_square.jpg"
+                        }
+                        alt="Vaidik Gandhi"
+                        fill
+                        sizes="240px"
+                        className="object-cover object-top"
+                        priority
+                      />
+                    </motion.div>
+                  </AnimatePresence>
                 </div>
               </TiltedCard>
 

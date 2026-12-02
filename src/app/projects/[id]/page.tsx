@@ -58,20 +58,20 @@ export default function ProjectCaseStudyPage({ params }: { params: { id: string 
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-8 border-b border-border">
           <div className="flex-1 max-w-2xl">
             <div className="flex items-center gap-2 mb-3 flex-wrap">
-              <span className="text-[11px] font-mono px-3 py-0.5 rounded-full bg-accent/10 text-accent border border-accent/30 font-semibold uppercase">
+              <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-accent-android/10 text-accent-android border border-accent-android/30 font-semibold uppercase">
                 {project.badge}
               </span>
-              <span className="text-xs font-mono text-text-muted">
+              <span className="text-xs font-mono text-typography-muted">
                 {project.platform}
               </span>
-              <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-surface-1 text-text-muted border border-border flex items-center gap-1.5">
-                <Calendar className="w-3 h-3 text-accent" />
+              <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-white/[0.03] text-typography-muted border border-white/[0.08] flex items-center gap-1.5">
+                <Calendar className="w-3 h-3 text-accent-android" />
                 <span>{project.timeline}</span>
               </span>
             </div>
 
             <div className="flex items-center gap-4 mb-3">
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-surface-2 border border-border p-2 flex-shrink-0 flex items-center justify-center overflow-hidden shadow-xl">
+              <div className="obsidian-glass w-16 h-16 sm:w-20 sm:h-20 rounded-xl p-2 flex-shrink-0 flex items-center justify-center overflow-hidden">
                 <Image
                   src={project.icon}
                   alt={project.name}
