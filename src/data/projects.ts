@@ -1005,39 +1005,40 @@ class QuantumAnnealingRouter:
   // =========================================================================
   {
     id: "vaidiktech",
-    name: "VaidikTech Core Platform",
-    tagline: "Design System, Micro-Libraries & Native Tooling Infrastructure",
+    name: "VaidikTech.app",
+    tagline: "Official Product Discovery, Help Centre & Support Web Platform",
     timeline: "Jul 2025 - Present",
-    category: "tools",
-    badge: "Core Platform",
+    category: "commercial",
+    badge: "Live Website",
     badgeType: "production",
-    platform: "TypeScript · Node.js 20+ & React Ecosystem",
+    platform: "Next.js 16 (App Router) · React 19 · TypeScript 5 · Cloudflare Pages",
     icon: "/assets/vaidiktech_symbol.svg",
     heroImage: "/assets/vaidiktech_symbol.svg",
     accentColor: "#3DDC84",
     problem:
-      "Building multiple native Android and web applications independently leads to redundant boilerplate, fragmented design tokens, inconsistent encryption patterns, and duplicated financial math routines.",
+      "Offline-first Android apps for pawnbrokers, jewellers, and advocates still need a fast, searchable web home for pre-install verification, side-by-side comparison, step-by-step guides, and transparent privacy disclosures.",
     solution:
-      "Constructed the unified VaidikTech platform and code infrastructure repository: centralizing design tokens, cryptographic helper contracts, reusable integer math utilities, build automation scripts, and shared documentation across all commercial products.",
+      "Built and deployed vaidiktech.app as a static-exported Next.js 16 + TypeScript platform on Cloudflare Pages. Features a single typed product registry powering dynamic app landing pages, an interactive Product Finder, comparison matrix (/compare), device-framed screenshot lightbox, instant client-side Help Centre search (/help), video/written tutorials, and Zod-validated support workflows.",
     techStack: [
-      "TypeScript",
-      "Node.js 20+",
-      "Tailwind CSS 3.4+",
-      "Design Systems",
-      "Cryptographic Contracts",
-      "CI/CD Tooling"
+      "Next.js 16 (App Router)",
+      "React 19.3",
+      "TypeScript 5",
+      "Tailwind CSS v4",
+      "Cloudflare Pages",
+      "Zod 4",
+      "Supabase & Resend"
     ],
     keyMetrics: [
-      { label: "Ecosystem Role", value: "Shared Infrastructure" },
-      { label: "Languages", value: "TypeScript & Kotlin Interop" },
-      { label: "Products Powered", value: "Girvi, JewelBill, AdvoKosh" },
-      { label: "Status", value: "Active Development" }
+      { label: "Live Domain", value: "vaidiktech.app" },
+      { label: "Deployment", value: "Static Export on Cloudflare" },
+      { label: "Products Covered", value: "Girvi, JewelBill, AdvoKosh" },
+      { label: "Status", value: "Live in Production" }
     ],
     highlights: [
-      "Unified design tokens for dark luxury aesthetics across mobile and web interfaces",
-      "Shared mathematical specifications for financial compounding and thermal printing bytecodes",
-      "Standardized security protocols guaranteeing zero-network compliance and keystore binding",
-      "Centralized documentation and release management tooling for Google Play Store deployments"
+      "Client-side interactive Product Finder and side-by-side comparison matrix (/compare) across all 3 Android apps",
+      "Device-framed screenshot viewer with lightbox, Schema.org JSON-LD structured data, and static sitemap/robots",
+      "Instant client-side Help Centre search (/help) with verified step-by-step guides and privacy disclosures",
+      "Zero-backend static out/ build with Zod-validated technical support and Resend email channels"
     ],
     links: {
       github: "https://github.com/Vaidik04/VaidikTech",
@@ -1355,43 +1356,45 @@ def extract_and_solve_grid(frame, cnn_model, solver_engine):
   // =========================================================================
   {
     id: "vaidikratnam",
-    name: "VaidikRatnam",
-    tagline: "Vedic Gemology Provenance Platform & Custom Fine Jewelry Workstation",
-    timeline: "Nov 2021 - Dec 2021",
+    name: "VaidikRatnam.com",
+    tagline: "Natural Gemstones, BIS Gold Jewellery & Vedic Consultation Platform (Built for Father's Shop)",
+    timeline: "Oct 2026 - Present",
     category: "commercial",
-    badge: "Luxury Commerce",
+    badge: "Live Website · Family Business",
     badgeType: "production",
-    platform: "Next.js 14.2+ · TypeScript · Supabase · Jyotish Planetary Engine",
+    platform: "Next.js 16 (App Router) · React 19.3 · LibSQL / Supabase · astronomy-engine",
     icon: "/assets/vaidiktech_symbol.svg",
     heroImage: "/assets/vaidiktech_symbol.svg",
     accentColor: "#F59E0B",
     problem:
-      "The Indian gemstone and bespoke jewelry market is rife with synthetic counterfeits, undisclosed chemical treatments, and opaque astrological claims without astronomical grounding or certificate authentication.",
+      "My father's family-owned Indian jewellery and gemstone shop needed an authentic digital flagship for BIS-hallmarked gold jewellery, unheated natural Ratna gemstones, and transparent custom goldsmithing without fake ecommerce checkout promises or unverified astrological claims.",
     solution:
-      "Architected a modern e-commerce and verification platform in Next.js 14 (App Router), TypeScript, and Supabase. Features an interactive Vedic Jyotish recommendation algorithm computing gemstone suitability from birth charts and planetary degrees, an instant GIA/IGI laboratory certificate authenticity verification pipeline, and live bullion rate integration updating 24K/22K gold rates dynamically across bespoke jewelry configurations.",
+      "Engineered vaidikratnam.com end-to-end in Next.js 16 (Turbopack, Server Actions), React 19.3, TypeScript 5.9, and dual LibSQL/Supabase persistence with Row-Level Security. Pairs astronomy-engine + timezone-verified Vedic Kundali guidance with a structured quote, showroom appointment, and custom design brief workflow backed by non-guessable reference tokens (VR-CD-XXXX, VR-APT-XXXX) and a 5-role PBKDF2/HMAC admin studio.",
     techStack: [
-      "Next.js 14.2+ (App Router)",
-      "TypeScript",
-      "Supabase PostgreSQL",
-      "Tailwind CSS",
-      "Jyotish Planetary Engine",
-      "Live Bullion Price API",
-      "GIA/IGI Certificate Auth"
+      "Next.js 16 (App Router)",
+      "React 19.3",
+      "TypeScript 5.9",
+      "Tailwind CSS v4",
+      "LibSQL / Supabase RLS",
+      "astronomy-engine",
+      "Three.js / R3F",
+      "Zod 4.6 & Vitest 5"
     ],
     keyMetrics: [
-      { label: "Framework", value: "Next.js 14 + Server Components" },
-      { label: "Database", value: "Supabase Relational Auth" },
-      { label: "Verification", value: "Cryptographic Certificate Lookup" },
-      { label: "Price Precision", value: "Real-Time Gold Bullion Feed" }
+      { label: "Live Domain", value: "vaidikratnam.com" },
+      { label: "Client", value: "Father's Jewellery Shop" },
+      { label: "Auth & RBAC", value: "HMAC-SHA256 · 5 Roles" },
+      { label: "Persistence", value: "LibSQL + Supabase RLS" }
     ],
     highlights: [
-      "Computational Jyotish algorithm translating birth coordinates into planetary lagna and gemstone affinities",
-      "GIA, IGI, and government-recognized laboratory certificate verification viewer with tamper prevention",
-      "Bespoke 3D jewelry customization consultation pipeline with real-time metal weight price calculations",
-      "Mobile-optimized luxury dark aesthetic with server-rendered SEO catalog and instant edge caching"
+      "Built for my father's family jewellery & Ratna business with transparent net-weight verification and in-person showroom appointments",
+      "Astronomy-engine + tz-lookup Vedic gemstone consultation with strict privacy isolation for user birth coordinates",
+      "Non-guessable reference token workflows (VR-CD-XXXX, VR-ENQ-XXXX, VR-APT-XXXX, VR-Q-XXXX) with zero fake checkout buttons",
+      "5-role PBKDF2 (100k iterations) + HMAC-SHA256 admin panel with magic-byte validated media ingestion and Vitest/Playwright checks"
     ],
     links: {
-      github: "https://github.com/Vaidik04"
+      github: "https://github.com/Vaidik04",
+      demo: "https://vaidikratnam.com"
     }
   },
 

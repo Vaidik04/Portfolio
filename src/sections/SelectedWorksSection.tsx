@@ -19,16 +19,18 @@ const FEATURED_IDS = [
   "jewelbill",
   "advokosh",
   "nodemeld",
+  "vaidiktech",
+  "vaidikratnam",
   "qroute",
   "ai-disaster-sos",
   "jarvis-ai",
 ];
 
 const CATEGORY_LABELS: Record<FilterCategory, string> = {
-  all: "All Selected (07)",
+  all: "All Selected (09)",
   systems: "Systems & Mesh",
   ai: "AI & Optimization",
-  commercial: "Shipped Mobile",
+  commercial: "Shipped Products",
 };
 
 export const SelectedWorksSection: React.FC = () => {
