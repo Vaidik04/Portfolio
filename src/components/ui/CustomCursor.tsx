@@ -56,44 +56,41 @@ export const CustomCursor: React.FC = () => {
   if (!mounted) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden hidden md:block">
-      {/* Outer trailing subtle ring */}
-      <motion.div
-        style={{
-          x: smoothX,
-          y: smoothY,
-          translateX: "-50%",
-          translateY: "-50%",
-        }}
-        animate={{
-          scale: activeText ? 2.3 : isHovered ? 1.5 : 1,
-          backgroundColor: isHovered ? "rgba(61, 220, 132, 0.12)" : "transparent",
-          borderColor: isHovered ? "rgba(61, 220, 132, 0.85)" : "rgba(255, 255, 255, 0.2)",
-        }}
-        transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
-        className="w-8 h-8 rounded-full border flex items-center justify-center shadow-[0_0_12px_rgba(61,220,132,0.25)]"
-      >
-        {activeText && (
-          <span className="text-[7px] font-mono tracking-wider text-[#3DDC84] uppercase font-bold px-1 whitespace-nowrap">
+    <div className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden hidden lg:block">
+      {activeText ? (
+        <motion.div
+          style={{
+            x: smoothX,
+            y: smoothY,
+            translateX: "-50%",
+            translateY: "-115%",
+          }}
+          initial={{ opacity: 0, scale: 0.88 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+          className="obsidian-glass-strong rounded-full px-2.5 py-1 flex items-center gap-1.5"
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-accent-android" />
+          <span className="text-[9px] font-mono tracking-widest text-white uppercase font-semibold whitespace-nowrap">
             {activeText}
           </span>
-        )}
-      </motion.div>
-
-      {/* Center dot */}
-      <motion.div
-        style={{
-          x: mouseX,
-          y: mouseY,
-          translateX: "-50%",
-          translateY: "-50%",
-        }}
-        animate={{
-          scale: isHovered ? 0.5 : 1,
-          opacity: isHovered ? 0.4 : 1,
-        }}
-        className="w-1.5 h-1.5 rounded-full bg-[#3DDC84]"
-      />
+        </motion.div>
+      ) : (
+        <motion.div
+          style={{
+            x: mouseX,
+            y: mouseY,
+            translateX: "-50%",
+            translateY: "-50%",
+          }}
+          animate={{
+            scale: isHovered ? 2.1 : 1,
+            opacity: isHovered ? 0.5 : 0.85,
+          }}
+          transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
+          className="w-1.5 h-1.5 rounded-full bg-white mix-blend-difference"
+        />
+      )}
     </div>
   );
 };
