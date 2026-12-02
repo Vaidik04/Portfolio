@@ -1,7 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Home,
   Layers,
@@ -20,6 +21,20 @@ export const DockNav: React.FC = () => {
   const pathname = usePathname();
   const router = useRouter();
   const { setPaletteOpen, openTerminal } = useWorldStore();
+  const [visible, setVisible] = useState(pathname !== "/");
+
+  useEffect(() => {
+    if (pathname !== "/") {
+      setVisible(true);
+      return;
+    }
+    const onScroll = () => {
+      setVisible(window.scrollY > 140);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
 
   const navigate = (href: string) => {
     proceduralAudio.tick();
@@ -85,24 +100,34 @@ export const DockNav: React.FC = () => {
   ];
 
   return (
-    <div className="hidden lg:block pointer-events-none fixed bottom-4 left-1/2 -translate-x-1/2 z-40">
-      <div className="pointer-events-auto">
-        <Dock
-          items={items}
-          position="bottom"
-          theme="dark"
-          baseItemSize={38}
-          magnification={52}
-          distance={120}
-          panelHeight={52}
-          gap={8}
-          roundness={14}
-          accentColor="#3DDC84"
-          showLabels
-          showIndicators
-          className="!static !transform-none !left-auto !bottom-auto !bg-[#080A0F]/80 !backdrop-blur-2xl !border !border-white/[0.1] shadow-[0_16px_40px_rgba(0,0,0,0.65)]"
-        />
-      </div>
-    </div>
+    <AnimatePresence>
+      {visible && (
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 20 }}
+          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+          className="hidden lg:block pointer-events-none fixed bottom-4 left-1/2 -translate-x-1/2 z-40"
+        >
+          <div className="pointer-events-auto">
+            <Dock
+              items={items}
+              position="bottom"
+              theme="dark"
+              baseItemSize={38}
+              magnification={52}
+              distance={120}
+              panelHeight={52}
+              gap={8}
+              roundness={14}
+              accentColor="#3DDC84"
+              showLabels
+              showIndicators
+              className="!static !transform-none !left-auto !bottom-auto !bg-[#080A0F]/80 !backdrop-blur-2xl !border !border-white/[0.1] shadow-[0_16px_40px_rgba(0,0,0,0.65)]"
+            />
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };
