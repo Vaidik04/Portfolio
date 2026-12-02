@@ -427,48 +427,96 @@ class QuantumAnnealingRouter:
   },
 
   // =========================================================================
-  // 6. SWARMOS - AIR-GAPPED P2P DISTRIBUTED MESH
+  // 6. NODEMELD - OFFLINE P2P TASK EXECUTION & DOCUMENT OCR
   // =========================================================================
   {
-    id: "swarmos",
-    name: "SwarmOS",
-    tagline: "Air-Gapped P2P Distributed Device Mesh Operating System",
-    timeline: "Dec 2025 - Jan 2026",
+    id: "nodemeld",
+    name: "NodeMeld",
+    tagline: "Offline Peer-to-Peer Task Execution & Document OCR Across Android Devices",
+    timeline: "Dec 2025 - Nov 2026",
     category: "systems",
     badge: "Verified Release APK",
     badgeType: "production",
-    platform: "Native Android · Wi-Fi Direct & Bluetooth Mesh",
+    platform: "Native Android · Kotlin 2.0 & Jetpack Compose (Material 3)",
     icon: "/assets/vaidiktech_symbol.svg",
     heroImage: "/assets/vaidiktech_symbol.svg",
     accentColor: "#3DDC84",
     problem:
-      "In disaster situations, tactical field deployments, remote villages, or underground installations, cellular towers and broadband connections are completely disabled, yet field operators need to coordinate tasks, verify identities, and share mission payloads securely.",
+      "When cellular towers or internet links are unavailable, nearby Android phones still sit idle with unused compute. Small field teams need to distribute batch document OCR and image processing locally without a cloud server.",
     solution:
-      "Created an air-gapped decentralized mesh application using Google Nearby Connections (P2P_CLUSTER strategy) over Wi-Fi Direct and Bluetooth Low Energy. Enables spontaneous ad-hoc local mesh clustering, mutual visual numeric handshake verification, chunked binary payload transfer with SHA-256 integrity checks, and bundled on-device ML Kit OCR for document scanning without internet access.",
+      "Built an offline-first peer-to-peer coordinator/worker engine in Kotlin 2.0 and Jetpack Compose. Devices discover and pair over Google Nearby Connections (P2P_CLUSTER) or ECDH P-256 + AES-256-GCM encrypted NsdManager Wi-Fi sockets, execute bundled ML Kit Latin and Devanagari OCR, and track leased jobs through a retry-safe state machine with Kahn's topological DAG workflows, a discrete-event Digital Twin simulator, and thermal/battery throttling.",
     techStack: [
-      "Java 17",
-      "Nearby Connections P2P_CLUSTER",
-      "Wi-Fi Direct",
-      "Bluetooth Low Energy",
-      "ML Kit OCR",
-      "Android Keystore",
-      "SHA-256 Verification"
+      "Kotlin 2.0",
+      "Jetpack Compose (M3)",
+      "Nearby Connections 19.3",
+      "ECDH P-256 + AES-256-GCM",
+      "NsdManager Sockets",
+      "ML Kit OCR 16.0.1",
+      "Room Database v3",
+      "Kahn DAG Engine"
     ],
     keyMetrics: [
-      { label: "Mesh Protocol", value: "Nearby P2P_CLUSTER" },
-      { label: "Network Requirement", value: "0 (Air-Gapped)" },
-      { label: "Handshake", value: "Mutual Visual Auth" },
-      { label: "Payload Verification", value: "Streaming SHA-256" }
+      { label: "Transport", value: "Nearby P2P / E2EE NSD" },
+      { label: "Network Requirement", value: "0 (Offline-First)" },
+      { label: "OCR Runtime", value: "Bundled Latin + Devanagari" },
+      { label: "Integrity", value: "SHA-256 + Lease State Machine" }
     ],
     highlights: [
-      "Zero cloud reliance: full decentralized device discovery, connection negotiation, and data synchronization",
-      "Mutual visual numeric code verification preventing man-in-the-middle impersonation attacks",
-      "Chunked streaming file transfer handling high-resolution photos and diagnostic telemetry across nodes",
-      "Embedded ML Kit on-device text recognition converting physical documents into synchronized mesh data",
-      "Self-healing topology that automatically re-routes packets when individual nodes leave proximity"
+      "Adaptive P2P transport supporting Nearby Connections P2P_CLUSTER and ECDH P-256 + AES-256-GCM local Wi-Fi sockets via NsdManager",
+      "Mutual pairing-code verification, lease timeouts, duplicate-result rejection, and SHA-256 payload verification",
+      "Bundled ML Kit Latin and Devanagari text recognition plus local EXIF/bitmap normalization and regex redaction",
+      "Visual DAG workflow composer validated with Kahn's topological sort, plus Digital Twin simulator, FedAvg lab, and LaTeX benchmark export",
+      "Thermal and battery throttling via Android PowerManager and BatteryManager"
     ],
     links: {
       github: "https://github.com/Vaidik04/SwarmOS"
+    }
+  },
+
+  // =========================================================================
+  // 6B. ARTHNIRNAY - OFFLINE BILINGUAL PERSONAL FINANCE DECISION ECOSYSTEM
+  // =========================================================================
+  {
+    id: "arthnirnay",
+    name: "ArthNirnay (अर्थनिर्णय)",
+    tagline: "100% Offline-First, Bilingual Personal Finance Decision & Literacy Ecosystem for India",
+    timeline: "2026",
+    category: "commercial",
+    badge: "14-Module Clean Architecture",
+    badgeType: "production",
+    platform: "Native Android · Kotlin & Jetpack Compose (Material 3)",
+    icon: "/assets/vaidiktech_symbol.svg",
+    heroImage: "/assets/vaidiktech_symbol.svg",
+    accentColor: "#3DDC84",
+    problem:
+      "Most Indian personal finance apps monetize users through loan referrals, demat affiliate links, or opaque calculators while requiring constant internet and telemetry permissions.",
+    solution:
+      "Engineered a 14-module offline-first Clean Architecture Android ecosystem built strictly around zero conflict of interest and DPDP Act 2023 privacy. Runs deterministic BigDecimal (HALF_UP) financial simulations, bilingual English/Hindi encyclopedia search, statutory consumer redressal workflows, multi-decade Indian macro benchmarks (1968-2024), and on-device ML Kit OCR document parsing (DocLab 2.0).",
+    techStack: [
+      "Kotlin 2.0",
+      "Jetpack Compose (M3)",
+      "14-Module Clean Arch",
+      "BigDecimal HALF_UP",
+      "Room + DataStore",
+      "ML Kit OCR",
+      "Bilingual EN / HI",
+      "DPDP Offline-First"
+    ],
+    keyMetrics: [
+      { label: "Architecture", value: "14 Gradle Modules" },
+      { label: "Numeric Precision", value: "BigDecimal HALF_UP" },
+      { label: "Knowledge Base", value: "95+ Bilingual Entries" },
+      { label: "Network / Ads", value: "0 (Zero Telemetry)" }
+    ],
+    highlights: [
+      "Financial Decision Studio evaluating Loan Prepay vs SIP, Old vs New Tax Regime (115BAC), FD vs Arbitrage, 0% EMI traps, and SGB vs Physical Gold",
+      "Virtual Rs. 5,00,000 Portfolio Playground with decision journal and concentration risk warnings (>40%)",
+      "12 step-by-step statutory redressal workflows (1930 Cyber Fraud, RBI RB-IOS, SEBI SCORES 2.0, IEPF-5, CIBIL disputes)",
+      "14 branching Money Stories, 16 Behavioral Bias drills, and historical Indian macro series (1968-2024) verified with SHA-256 manifests",
+      "DocLab 2.0 on-device parsing for Key Fact Statements (KFS), salary payslips, and insurance IRR schedules"
+    ],
+    links: {
+      github: "https://github.com/Vaidik04/ArthNirnay"
     }
   },
 

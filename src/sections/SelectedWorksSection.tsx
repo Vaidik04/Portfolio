@@ -15,18 +15,17 @@ import StarBorder from "@/components/reactbits/StarBorder";
 type FilterCategory = "all" | "ai" | "systems" | "commercial";
 
 const FEATURED_IDS = [
-  "swarmos",
-  "qroute",
-  "ai-disaster-sos",
-  "gridcare",
-  "jarvis-ai",
-  "advokosh",
   "girvi",
   "jewelbill",
+  "advokosh",
+  "nodemeld",
+  "qroute",
+  "ai-disaster-sos",
+  "jarvis-ai",
 ];
 
 const CATEGORY_LABELS: Record<FilterCategory, string> = {
-  all: "All Selected (08)",
+  all: "All Selected (07)",
   systems: "Systems & Mesh",
   ai: "AI & Optimization",
   commercial: "Shipped Mobile",
@@ -40,7 +39,7 @@ export const SelectedWorksSection: React.FC = () => {
   }, []);
 
   const [filter, setFilter] = useState<FilterCategory>("all");
-  const [selectedId, setSelectedId] = useState<string>(featuredProjects[0]?.id || "swarmos");
+  const [selectedId, setSelectedId] = useState<string>(featuredProjects[0]?.id || "girvi");
   const [screenIdx, setScreenIdx] = useState<number>(0);
 
   const visibleProjects = useMemo(() => {
@@ -369,7 +368,7 @@ export const SelectedWorksSection: React.FC = () => {
       {/* Bottom Archive Gateway */}
       <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono">
         <span className="text-typography-faint">
-          Showing 08 featured works from {PROJECTS.length} documented projects (including SkyCanvas, Quantum Optimization Suite &amp; ESP32-CAM).
+          Showing 07 featured works from {PROJECTS.length} documented projects (including ArthNirnay, GridCare, SkyCanvas &amp; Quantum Optimization Suite).
         </span>
         <div className="flex flex-wrap items-center gap-4">
           <Link

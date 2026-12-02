@@ -26,7 +26,7 @@ export const ExperienceSection: React.FC = () => {
       period: "2024 - 2026",
       role: "Distributed Systems & Machine Learning Research",
       org: "Open Source & Competitive Systems",
-      desc: "Engineered high-impact systems including SwarmOS (Google Nearby Connections P2P_CLUSTER for air-gapped phone ML), AI Disaster Response SOS mesh network (YOLOv8 + Bluetooth packet hopping), and QRoute (simulated annealing quantum-inspired transit optimization).",
+      desc: "Engineered high-impact systems including NodeMeld (offline P2P Android task execution + ECDH P-256 Wi-Fi sockets & ML Kit OCR), AI Disaster Response SOS mesh network (YOLOv8 + Bluetooth packet hopping), and QRoute (simulated annealing quantum-inspired transit optimization).",
       icon: <Trophy className="w-4 h-4 text-accent" />,
       badge: "Research & Systems",
     },

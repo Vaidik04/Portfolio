@@ -9,7 +9,7 @@ const AVAILABLE_COMMANDS = [
   "help",
   "whoami",
   "work",
-  "swarmos",
+  "nodemeld",
   "qroute",
   "sovereign",
   "stack",
@@ -28,7 +28,7 @@ const HELP_TEXT = `Available Commands:
   help        - Display command manifest
   whoami      - Identity, education, and architectural competencies
   work        - Jump to Commercial Platforms (Girvi, JewelBill, AdvoKosh)
-  swarmos     - Inspect SwarmOS P2P Distributed Device Mesh OS
+  nodemeld    - Inspect NodeMeld P2P Offline Task & OCR Mesh
   qroute      - Inspect QRoute Quantum-Inspired Transit Engine
   sovereign   - Print sovereign engineering architectural manifest
   stack       - Inspect 5-layer sovereign architecture stack & Keystore
@@ -138,10 +138,11 @@ export const DeveloperTerminal: React.FC = () => {
           text: "Vaidik Gandhi - Systems Architect & Applied AI Engineer.\nFounder @ VaidikTech, Bhopal, India.\nB.Tech CSE (AI & ML) Lakshmi Narain College of Technology (LNCT) '26.\nCore: Distributed Swarms, Quantum-Inspired Routing, Air-Gapped Sovereign Hardware Systems.",
         });
         break;
+      case "nodemeld":
       case "swarmos":
         newHistory.push({
           type: "success",
-          text: "SwarmOS: Air-Gapped P2P Distributed Device Mesh OS (Wi-Fi Direct, Bluetooth SPP, state consensus). Direct inspect: /projects/swarmos",
+          text: "NodeMeld: Offline P2P task execution & bundled ML Kit OCR (Nearby P2P_CLUSTER + ECDH P-256 NSD). Direct inspect: /projects/nodemeld",
         });
         break;
       case "qroute":

@@ -147,7 +147,7 @@ export const SovereignMonolith: React.FC = () => {
       }
     }
 
-    // 4. Update orbiting SwarmOS nodes & P2P vector edges
+    // 4. Update orbiting NodeMeld nodes & P2P vector edges
     for (let i = 0; i < SWARM_NODES.length; i++) {
       const def = SWARM_NODES[i];
       const angle = t * def.speed + def.phase;
@@ -289,7 +289,7 @@ export const SovereignMonolith: React.FC = () => {
           />
         </mesh>
 
-        {/* Orbiting SwarmOS / AI Nodes */}
+        {/* Orbiting NodeMeld / AI Nodes */}
         {SWARM_NODES.map((node, i) => (
           <mesh
             key={i}

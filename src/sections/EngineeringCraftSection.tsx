@@ -54,7 +54,7 @@ fun LedgerDashboard(vm: LedgerViewModel = hiltViewModel()) {
     name: "Consensus & State",
     tech: "Kotlin StateFlow · P2P Mesh · Python",
     summary:
-      "Deterministic unidirectional state machines & ad-hoc SwarmOS mesh sync operating cleanly over severed or intermittent links.",
+      "Deterministic unidirectional state machines & ad-hoc NodeMeld mesh sync operating cleanly over severed or intermittent links.",
     filename: "SwarmConsensus.kt",
     code: `@Immutable
 data class NodeState(
@@ -300,7 +300,7 @@ export const EngineeringCraftSection: React.FC = () => {
               Cloud goes down. Software doesn&apos;t.
             </h3>
             <p className="text-xs sm:text-sm text-typography-muted font-sans leading-relaxed mt-2">
-              In concrete basements and remote field environments, network links vanish. Flip the breaker to watch remote cloud APIs time out while local SwarmOS sync, Room SQLite, and this portfolio keep running.
+              In concrete basements and remote field environments, network links vanish. Flip the breaker to watch remote cloud APIs time out while local NodeMeld sync, Room SQLite, and this portfolio keep running.
             </p>
           </div>
 
