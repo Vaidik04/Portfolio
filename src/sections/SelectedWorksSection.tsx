@@ -8,6 +8,7 @@ import { PROJECTS, Project } from "@/data/projects";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { Magnetic } from "@/components/ui/Magnetic";
 import SpotlightCard from "@/components/reactbits/SpotlightCard";
+import GlareHover from "@/components/reactbits/GlareHover";
 
 type FilterCategory = "all" | "ai" | "systems" | "commercial";
 
@@ -207,15 +208,25 @@ export const SelectedWorksSection: React.FC = () => {
               {/* Visual Viewport: Real Multi-Screen App Gallery OR Architectural Metrics */}
               {activeScreen ? (
                 <div className="mt-4">
-                  <div className="relative h-56 sm:h-64 w-full rounded-lg overflow-hidden border border-white/10 bg-[#050608]">
-                    <Image
-                      src={activeScreen}
-                      alt={`${activeProject.name} screen ${screenIdx + 1}`}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 45vw"
-                      className="object-contain bg-[#050608]"
-                    />
-                  </div>
+                  <GlareHover
+                    width="100%"
+                    height="auto"
+                    borderRadius="0.5rem"
+                    borderColor="rgba(255,255,255,0.1)"
+                    glareColor="#ffffff"
+                    glareOpacity={0.16}
+                    mode="hover"
+                  >
+                    <div className="relative h-56 sm:h-64 w-full rounded-lg overflow-hidden bg-[#050608]">
+                      <Image
+                        src={activeScreen}
+                        alt={`${activeProject.name} screen ${screenIdx + 1}`}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 45vw"
+                        className="object-contain bg-[#050608]"
+                      />
+                    </div>
+                  </GlareHover>
                   {validScreenshots.length > 1 && (
                     <div className="flex items-center justify-between mt-2.5 text-[10px] font-mono text-typography-faint">
                       <span>Production Build Screens ({screenIdx + 1}/{Math.min(validScreenshots.length, 5)})</span>

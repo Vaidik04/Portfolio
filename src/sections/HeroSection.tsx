@@ -1,15 +1,19 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowDown, ArrowUpRight, X } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useWorldStore } from "@/store/useWorldStore";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { Magnetic } from "@/components/ui/Magnetic";
 import BlurText from "@/components/reactbits/BlurText";
 import DecryptedText from "@/components/reactbits/DecryptedText";
+import RotatingText from "@/components/reactbits/RotatingText";
+import ShinyText from "@/components/reactbits/ShinyText";
+import StarBorder from "@/components/reactbits/StarBorder";
+import CardSwap, { type CardSwapHandle } from "@/components/reactbits/CardSwap";
 
 const HERO_APPS = [
   {
@@ -36,20 +40,33 @@ const HERO_APPS = [
     subtitle: "SQLCipher AES-256 Advocate Chamber Vault · IPC↔BNS",
     screen: "/assets/apps/advokosh/01_dashboard.png",
   },
+  {
+    id: "girvi" as const,
+    name: "Girvi · Compound Engine",
+    badge: "Room SQLite · Offline-First",
+    accent: "#22D3EE",
+    subtitle: "Deterministic Compound Interest & Vault Audit",
+    screen: "/assets/apps/girvi/03_calculator_compound.png",
+  },
 ];
 
 export const HeroSection: React.FC = () => {
   const { activeAppId, setActiveAppId, isPlugPulled, isOffline } = useWorldStore();
-  const [showPreview, setShowPreview] = useState(false);
+  const [deckIndex, setDeckIndex] = useState(0);
+  const swapRef = useRef<CardSwapHandle>(null);
 
   const isDisconnected = isPlugPulled || isOffline;
-  const activeApp = HERO_APPS.find((a) => a.id === activeAppId) || HERO_APPS[0];
 
   const handleSelectApp = (id: "girvi" | "jewelbill" | "advokosh") => {
     proceduralAudio.tick();
     setActiveAppId(id);
-    setShowPreview(true);
+    const targetIdx = HERO_APPS.findIndex((a) => a.id === id);
+    if (targetIdx !== -1 && targetIdx !== deckIndex) {
+      swapRef.current?.next();
+    }
   };
+
+  const activeDeckCard = HERO_APPS[deckIndex % HERO_APPS.length];
 
   return (
     <section
@@ -66,35 +83,49 @@ export const HeroSection: React.FC = () => {
         <div className="flex items-center gap-2.5 text-[11px] font-mono tracking-widest uppercase text-typography-muted">
           <span
             className={`w-1.5 h-1.5 rounded-full ${
-              isDisconnected ? "bg-accent-android animate-ping" : "bg-sky-400"
+              isDisconnected ? "bg-accent-android animate-ping" : "bg-accent-android"
             }`}
           />
-          <span>
-            <DecryptedText
-              text="Vaidik Gandhi · Bhopal, India"
-              speed={28}
-              sequential
-              animateOn="view"
-              className="text-typography-muted"
-            />
-          </span>
+          <DecryptedText
+            text="Vaidik Gandhi · Bhopal, India"
+            speed={28}
+            sequential
+            animateOn="view"
+            className="text-typography-muted"
+          />
         </div>
 
-        <span className="text-[11px] font-mono text-typography-faint tabular-mono">
-          STILL EARLY · BUILDING WITH INTENT
-        </span>
+        <ShinyText
+          text="STILL EARLY · BUILDING WITH INTENT"
+          color="#64748B"
+          shineColor="#E2E8F0"
+          speed={3.2}
+          className="text-[11px] font-mono tabular-mono tracking-wider"
+        />
       </motion.div>
 
-      {/* Main 12-Col Hero: Left Personal Voice + Apps | Right 3D Monolith Space / Live App Preview */}
-      <div className="my-auto py-4 sm:py-6 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center pointer-events-auto">
+      {/* Main 12-Col Hero: Left Personal Voice + Apps | Right Interactive 3D CardSwap Deck */}
+      <div className="my-auto py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pointer-events-auto">
         {/* Left 7 Cols */}
-        <div className="md:col-span-7 flex flex-col">
+        <div className="lg:col-span-7 flex flex-col">
+          {/* Rotating Mindset Badge */}
+          <div className="mb-4 inline-flex items-center gap-2 w-fit px-3 py-1 rounded-full obsidian-glass text-[11px] font-mono text-typography-muted whitespace-nowrap">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent-android flex-shrink-0" />
+            <span className="text-white/60">Focus:</span>
+            <RotatingText
+              texts={["Systems Architecture", "Offline-First Mobile", "Applied Edge AI", "Zero-Drift Math"]}
+              rotationInterval={2600}
+              mainClassName="text-white font-semibold"
+              staggerDuration={0.02}
+            />
+          </div>
+
           <h1 className="swiss-display font-heading font-bold text-white">
             <BlurText
               text="Quietly focused."
               trigger="load"
               animateBy="words"
-              delay={55}
+              delay={50}
               stepDuration={0.32}
               blur={8}
               distance={16}
@@ -103,8 +134,8 @@ export const HeroSection: React.FC = () => {
             <motion.span
               initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ duration: 0.65, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="font-editorial-serif text-slate-300/85 tracking-[-0.01em] text-[1.06em] block sm:inline"
+              transition={{ duration: 0.65, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="font-editorial-serif text-slate-300/85 tracking-[-0.01em] text-[1.08em] block sm:inline"
             >
               Restlessly curious.
             </motion.span>
@@ -127,14 +158,14 @@ export const HeroSection: React.FC = () => {
             className="mt-6"
           >
             <div className="text-[10px] font-mono uppercase tracking-widest text-typography-faint mb-2">
-              Shipped on Google Play · Click to preview
+              Shipped on Google Play · Click to cycle deck
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              {HERO_APPS.map((app) => {
-                const isActive = showPreview && app.id === activeAppId;
+              {HERO_APPS.slice(0, 3).map((app) => {
+                const isActive = activeDeckCard.id === app.id || app.id === activeAppId;
                 return (
                   <button
-                    key={app.id}
+                    key={app.name}
                     type="button"
                     onClick={() => handleSelectApp(app.id)}
                     style={isActive ? { borderColor: `${app.accent}90` } : undefined}
@@ -163,86 +194,153 @@ export const HeroSection: React.FC = () => {
             className="mt-6 flex flex-wrap items-center gap-3"
           >
             <Magnetic strength={0.2}>
-              <button
+              <StarBorder
+                as="button"
                 type="button"
+                color="#3DDC84"
+                radius={8}
+                duration={5}
+                backgroundColor="#ffffff"
+                textColor="#050608"
                 onClick={() => {
                   proceduralAudio.tick();
                   document.getElementById("selected-works")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="btn-chrome-sweep inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-white text-[#050608] hover:bg-accent-android font-mono font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                className="btn-chrome-sweep !px-5 !py-2.5 !font-mono !font-bold !text-xs !uppercase !tracking-wider cursor-pointer"
               >
-                <span>All Engineering Works</span>
-                <ArrowDown className="w-3.5 h-3.5" />
-              </button>
+                <span className="inline-flex items-center gap-2">
+                  <span>All Engineering Works</span>
+                  <ArrowDown className="w-3.5 h-3.5" />
+                </span>
+              </StarBorder>
             </Magnetic>
 
             <Magnetic strength={0.2}>
               <Link
                 href="/contact"
                 onClick={() => proceduralAudio.tick()}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-white/15 bg-white/[0.03] hover:border-white/40 hover:bg-white/[0.06] text-white font-mono text-xs uppercase tracking-wider transition-colors"
+                className="obsidian-glass inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-white/15 hover:border-white/40 text-white font-mono text-xs uppercase tracking-wider transition-colors"
               >
                 <span>Get in Touch</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-sky-400" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-accent-android" />
               </Link>
             </Magnetic>
           </motion.div>
         </div>
 
-        {/* Right 5 Cols: Open 3D Spatial Canvas or Interactive App Preview */}
+        {/* Right 5 Cols: Always-Active 3D CardSwap Interactive Production Showcase */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-          className="md:col-span-5 flex flex-col items-center md:items-end justify-center relative"
+          className="lg:col-span-5 flex flex-col items-center justify-center relative pt-4 lg:pt-0"
         >
-          <AnimatePresence mode="wait">
-            {showPreview && (
-              <motion.div
-                key={activeApp.id}
-                initial={{ opacity: 0, y: 14, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 10, scale: 0.96 }}
-                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                className="obsidian-glass-strong w-full max-w-[320px] sm:max-w-[340px] rounded-2xl p-2.5 shadow-2xl"
+          <div className="w-full max-w-[360px] flex flex-col items-center">
+            <div className="w-full h-[390px] sm:h-[420px] flex items-center justify-center">
+              <CardSwap
+                ref={swapRef}
+                width={260}
+                height={365}
+                cardDistance={34}
+                verticalDistance={28}
+                skewAmount={4}
+                delay={4200}
+                autoplay
+                pauseOnHover
+                draggable
+                cardRadius={16}
+                theme="dark"
+                onChange={(idx) => setDeckIndex(idx)}
               >
-                <div className="flex items-center justify-between px-1.5 py-1.5 text-[10px] font-mono">
-                  <span className="truncate font-semibold text-white">{activeApp.name}</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      proceduralAudio.tick();
-                      setShowPreview(false);
-                    }}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-white/10 hover:border-white/30 text-typography-muted hover:text-white cursor-pointer"
+                {HERO_APPS.map((card) => (
+                  <div
+                    key={card.name}
+                    data-cursor="OPEN APP"
+                    className="w-full h-full rounded-[16px] bg-[#080A0F] border border-white/[0.14] overflow-hidden flex flex-col justify-between shadow-2xl"
                   >
-                    <X className="w-3 h-3" />
-                    <span>Close</span>
-                  </button>
-                </div>
+                    {/* Card Chrome Header */}
+                    <div className="px-3.5 py-2.5 border-b border-white/[0.08] flex items-center justify-between bg-[#0B0E14]">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span
+                          className="w-2 h-2 rounded-full flex-shrink-0"
+                          style={{ backgroundColor: card.accent }}
+                        />
+                        <span className="text-[11px] font-mono font-bold text-white truncate">
+                          {card.name}
+                        </span>
+                      </div>
+                      <Link
+                        href={`/projects/${card.id}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          proceduralAudio.tick();
+                        }}
+                        className="text-[10px] font-mono text-typography-muted hover:text-accent-android inline-flex items-center gap-0.5 flex-shrink-0"
+                      >
+                        <span>Inspect</span>
+                        <ArrowUpRight className="w-3 h-3" />
+                      </Link>
+                    </div>
 
-                <Link
-                  href={`/projects/${activeApp.id}`}
-                  data-cursor="CASE STUDY"
-                  onClick={() => proceduralAudio.tick()}
-                  className="group relative block aspect-[9/15] w-full rounded-xl overflow-hidden border border-white/10 bg-[#050608]"
-                >
-                  <Image
-                    src={activeApp.screen}
-                    alt={`${activeApp.name} live interface`}
-                    fill
-                    sizes="300px"
-                    className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
-                    priority
-                  />
-                  <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#050608] via-[#050608]/80 to-transparent flex items-center justify-between text-[10px] font-mono">
-                    <span className="text-typography-muted truncate pr-2">{activeApp.subtitle}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-white flex-shrink-0" />
+                    {/* Live App Screenshot */}
+                    <div className="relative flex-1 bg-[#050608]">
+                      <Image
+                        src={card.screen}
+                        alt={`${card.name} production interface`}
+                        fill
+                        sizes="280px"
+                        className="object-cover object-top"
+                        priority
+                      />
+                      <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#050608] via-[#050608]/85 to-transparent">
+                        <div className="text-[10px] font-mono uppercase tracking-wider" style={{ color: card.accent }}>
+                          {card.badge}
+                        </div>
+                        <div className="text-[11px] font-sans text-white/90 truncate mt-0.5">
+                          {card.subtitle}
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                </Link>
-              </motion.div>
-            )}
-          </AnimatePresence>
+                ))}
+              </CardSwap>
+            </div>
+
+            {/* Clean Deck Stepper Bar */}
+            <div className="mt-4 flex items-center justify-between w-full max-w-[280px] text-[10px] font-mono text-typography-muted">
+              <button
+                type="button"
+                onClick={() => {
+                  proceduralAudio.tick();
+                  swapRef.current?.prev();
+                }}
+                className="p-1.5 rounded-md border border-white/10 hover:border-white/30 hover:text-white transition-colors cursor-pointer"
+                aria-label="Previous card"
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+              </button>
+
+              <Link
+                href={`/projects/${activeDeckCard.id}`}
+                onClick={() => proceduralAudio.tick()}
+                className="hover:text-accent-android transition-colors truncate px-2"
+              >
+                0{(deckIndex % HERO_APPS.length) + 1} / 0{HERO_APPS.length} · {activeDeckCard.name} ↗
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => {
+                  proceduralAudio.tick();
+                  swapRef.current?.next();
+                }}
+                className="p-1.5 rounded-md border border-white/10 hover:border-white/30 hover:text-white transition-colors cursor-pointer"
+                aria-label="Next card"
+              >
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
         </motion.div>
       </div>
 
