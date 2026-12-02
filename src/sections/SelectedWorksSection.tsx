@@ -7,6 +7,7 @@ import { ArrowRight, ArrowUpRight, Github, Play, Layers, CheckCircle2 } from "lu
 import { PROJECTS, Project } from "@/data/projects";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { Magnetic } from "@/components/ui/Magnetic";
+import SpotlightCard from "@/components/reactbits/SpotlightCard";
 
 type FilterCategory = "all" | "ai" | "systems" | "commercial";
 
@@ -109,8 +110,8 @@ export const SelectedWorksSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Interactive 12-Column Split Index (Left List / Right Full Inspection Stage) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-white/[0.08]">
+      {/* Interactive 12-Column Split Index (Left List / Right Sticky Inspection Stage) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-white/[0.08] items-start">
         {/* Left 6 Cols: Interactive Project Index */}
         <div className="lg:col-span-6 divide-y divide-white/[0.08]">
           {visibleProjects.map((project, idx) => {
@@ -183,10 +184,16 @@ export const SelectedWorksSection: React.FC = () => {
           })}
         </div>
 
-        {/* Right 6 Cols: Full Untruncated Inspection Stage */}
+        {/* Right 6 Cols: Full Untruncated Sticky Inspection Stage */}
         {activeProject && (
-          <div className="lg:col-span-6 lg:border-l border-t lg:border-t-0 border-white/[0.08] p-5 sm:p-7 flex flex-col justify-between bg-[#080A0F]/90">
-            <div>
+          <div className="lg:col-span-6 lg:sticky lg:top-20 lg:border-l border-t lg:border-t-0 border-white/[0.08] p-4 sm:p-6">
+            <SpotlightCard
+              spotlightColor="rgba(61, 220, 132, 0.14)"
+              intensity={0.14}
+              borderGlow={0.35}
+              className="!p-5 sm:!p-6 !rounded-xl !bg-[#080A0F]/95 border border-white/[0.08] flex flex-col justify-between"
+            >
+              <div>
               {/* Stage Header */}
               <div className="flex items-center justify-between gap-3 pb-3 border-b border-white/[0.08]">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-accent-android">
@@ -331,6 +338,7 @@ export const SelectedWorksSection: React.FC = () => {
                 )}
               </div>
             </div>
+            </SpotlightCard>
           </div>
         )}
       </div>

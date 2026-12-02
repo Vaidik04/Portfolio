@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Check, Copy, ArrowRight, Github, Linkedin, Play } from "lucide-react";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { Magnetic } from "@/components/ui/Magnetic";
+import BlurText from "@/components/reactbits/BlurText";
 
 export const HomeBeaconTeaser: React.FC = () => {
   const [copied, setCopied] = useState(false);
@@ -28,7 +29,16 @@ export const HomeBeaconTeaser: React.FC = () => {
         </div>
 
         <h2 className="swiss-heading font-heading font-bold text-white max-w-3xl">
-          Always up for hard problems and honest conversations.
+          <BlurText
+            text="Always up for hard problems and honest conversations."
+            trigger="view"
+            animateBy="words"
+            delay={45}
+            stepDuration={0.3}
+            blur={6}
+            distance={14}
+            className="inline-flex flex-wrap"
+          />
         </h2>
 
         <p className="mt-6 text-sm sm:text-base text-typography-muted font-sans max-w-xl leading-relaxed">
@@ -40,7 +50,7 @@ export const HomeBeaconTeaser: React.FC = () => {
             <Link
               href="/contact"
               onClick={() => proceduralAudio.tick()}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-white text-[#050608] hover:bg-accent-android font-mono font-bold text-xs uppercase tracking-wider transition-colors"
+              className="btn-chrome-sweep inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-white text-[#050608] hover:bg-accent-android font-mono font-bold text-xs uppercase tracking-wider transition-colors"
             >
               <span>Open Inquiry Form</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -51,7 +61,7 @@ export const HomeBeaconTeaser: React.FC = () => {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-md border border-white/15 bg-white/[0.03] hover:border-white/35 text-xs font-mono text-white transition-colors cursor-pointer"
+              className="obsidian-glass inline-flex items-center gap-2 px-5 py-3.5 rounded-md border border-white/15 hover:border-white/35 text-xs font-mono text-white transition-colors cursor-pointer"
             >
               {copied ? (
                 <>

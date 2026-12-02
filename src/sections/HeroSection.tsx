@@ -3,11 +3,13 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { ArrowDown, ArrowUpRight, X } from "lucide-react";
 import { useWorldStore } from "@/store/useWorldStore";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { Magnetic } from "@/components/ui/Magnetic";
+import BlurText from "@/components/reactbits/BlurText";
+import DecryptedText from "@/components/reactbits/DecryptedText";
 
 const HERO_APPS = [
   {
@@ -67,7 +69,15 @@ export const HeroSection: React.FC = () => {
               isDisconnected ? "bg-accent-android animate-ping" : "bg-sky-400"
             }`}
           />
-          <span>Vaidik Gandhi · Bhopal, India</span>
+          <span>
+            <DecryptedText
+              text="Vaidik Gandhi · Bhopal, India"
+              speed={28}
+              sequential
+              animateOn="view"
+              className="text-typography-muted"
+            />
+          </span>
         </div>
 
         <span className="text-[11px] font-mono text-typography-faint tabular-mono">
@@ -79,17 +89,26 @@ export const HeroSection: React.FC = () => {
       <div className="my-auto py-4 sm:py-6 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center pointer-events-auto">
         {/* Left 7 Cols */}
         <div className="md:col-span-7 flex flex-col">
-          <motion.h1
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-            className="swiss-display font-heading font-bold text-white"
-          >
-            Quietly focused.{" "}
-            <span className="text-typography-muted font-normal block sm:inline">
+          <h1 className="swiss-display font-heading font-bold text-white">
+            <BlurText
+              text="Quietly focused."
+              trigger="load"
+              animateBy="words"
+              delay={55}
+              stepDuration={0.32}
+              blur={8}
+              distance={16}
+              className="inline-flex flex-wrap"
+            />{" "}
+            <motion.span
+              initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.65, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="font-editorial-serif text-slate-300/85 tracking-[-0.01em] text-[1.06em] block sm:inline"
+            >
               Restlessly curious.
-            </span>
-          </motion.h1>
+            </motion.span>
+          </h1>
 
           <motion.p
             initial={{ opacity: 0, y: 12 }}
@@ -150,7 +169,7 @@ export const HeroSection: React.FC = () => {
                   proceduralAudio.tick();
                   document.getElementById("selected-works")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-white text-[#050608] hover:bg-accent-android font-mono font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                className="btn-chrome-sweep inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-white text-[#050608] hover:bg-accent-android font-mono font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
               >
                 <span>All Engineering Works</span>
                 <ArrowDown className="w-3.5 h-3.5" />
@@ -177,43 +196,53 @@ export const HeroSection: React.FC = () => {
           transition={{ duration: 0.6, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
           className="md:col-span-5 flex flex-col items-center md:items-end justify-center relative"
         >
-          {showPreview && (
-            <div className="w-full max-w-[320px] sm:max-w-[340px] rounded-2xl border border-white/15 bg-[#080A0F]/95 backdrop-blur-xl p-2.5 shadow-2xl">
-              <div className="flex items-center justify-between px-1.5 py-1.5 text-[10px] font-mono">
-                <span className="truncate font-semibold text-white">{activeApp.name}</span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    proceduralAudio.tick();
-                    setShowPreview(false);
-                  }}
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-white/10 hover:border-white/30 text-typography-muted hover:text-white cursor-pointer"
-                >
-                  <X className="w-3 h-3" />
-                  <span>Close</span>
-                </button>
-              </div>
-
-              <Link
-                href={`/projects/${activeApp.id}`}
-                onClick={() => proceduralAudio.tick()}
-                className="group relative block aspect-[9/15] w-full rounded-xl overflow-hidden border border-white/10 bg-[#050608]"
+          <AnimatePresence mode="wait">
+            {showPreview && (
+              <motion.div
+                key={activeApp.id}
+                initial={{ opacity: 0, y: 14, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 10, scale: 0.96 }}
+                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                className="obsidian-glass-strong w-full max-w-[320px] sm:max-w-[340px] rounded-2xl p-2.5 shadow-2xl"
               >
-                <Image
-                  src={activeApp.screen}
-                  alt={`${activeApp.name} live interface`}
-                  fill
-                  sizes="300px"
-                  className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
-                  priority
-                />
-                <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#050608] via-[#050608]/80 to-transparent flex items-center justify-between text-[10px] font-mono">
-                  <span className="text-typography-muted truncate pr-2">{activeApp.subtitle}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-white flex-shrink-0" />
+                <div className="flex items-center justify-between px-1.5 py-1.5 text-[10px] font-mono">
+                  <span className="truncate font-semibold text-white">{activeApp.name}</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      proceduralAudio.tick();
+                      setShowPreview(false);
+                    }}
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-white/10 hover:border-white/30 text-typography-muted hover:text-white cursor-pointer"
+                  >
+                    <X className="w-3 h-3" />
+                    <span>Close</span>
+                  </button>
                 </div>
-              </Link>
-            </div>
-          )}
+
+                <Link
+                  href={`/projects/${activeApp.id}`}
+                  data-cursor="CASE STUDY"
+                  onClick={() => proceduralAudio.tick()}
+                  className="group relative block aspect-[9/15] w-full rounded-xl overflow-hidden border border-white/10 bg-[#050608]"
+                >
+                  <Image
+                    src={activeApp.screen}
+                    alt={`${activeApp.name} live interface`}
+                    fill
+                    sizes="300px"
+                    className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                    priority
+                  />
+                  <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#050608] via-[#050608]/80 to-transparent flex items-center justify-between text-[10px] font-mono">
+                    <span className="text-typography-muted truncate pr-2">{activeApp.subtitle}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-white flex-shrink-0" />
+                  </div>
+                </Link>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.div>
       </div>
 

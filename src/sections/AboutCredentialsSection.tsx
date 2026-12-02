@@ -6,6 +6,8 @@ import Image from "next/image";
 import { ArrowRight, ExternalLink, GraduationCap, MapPin, Building2, Award } from "lucide-react";
 import { CERTIFICATES } from "@/data/certificates";
 import { proceduralAudio } from "@/lib/proceduralAudio";
+import { ScrollWordReveal } from "@/components/ui/ScrollWordReveal";
+import TiltedCard from "@/components/reactbits/TiltedCard";
 
 export const AboutCredentialsSection: React.FC = () => {
   const [avatarMode, setAvatarMode] = useState<"authentic" | "avatar">("authentic");
@@ -42,9 +44,10 @@ export const AboutCredentialsSection: React.FC = () => {
         {/* Left 7 Cols: Personal Story + Verified Credentials */}
         <div className="lg:col-span-7 py-7 lg:pr-10 flex flex-col justify-between gap-8">
           <div className="space-y-4 text-sm sm:text-base text-typography-muted font-sans leading-relaxed">
-            <p>
-              I&apos;m <strong className="text-white font-semibold">Vaidik Gandhi</strong>—quietly focused by nature, and restlessly curious whenever something doesn&apos;t make sense yet. When things get messy or unfamiliar, I don&apos;t panic; I break the problem down step by step until I actually understand it from the inside out.
-            </p>
+            <ScrollWordReveal
+              text="I'm Vaidik Gandhi—quietly focused by nature, and restlessly curious whenever something doesn't make sense yet. When things get messy or unfamiliar, I don't panic; I break the problem down step by step until I actually understand it from the inside out."
+              className="text-base sm:text-lg font-sans leading-relaxed"
+            />
             <p>
               What keeps me up at 2 AM isn&apos;t buzzwords—it&apos;s figuring out hard problems nobody handed me a manual for, pushing myself past what I knew yesterday, and seeing something real work in the hands of ordinary people around me in Bhopal.
             </p>
@@ -163,20 +166,31 @@ export const AboutCredentialsSection: React.FC = () => {
             </div>
 
             <div className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-start gap-5">
-              <div className="relative w-52 h-52 sm:w-60 sm:h-60 rounded-xl overflow-hidden border border-white/15 bg-[#080A0F] flex-shrink-0 shadow-xl">
-                <Image
-                  src={
-                    avatarMode === "authentic"
-                      ? "/assets/vaidik_portrait_square.jpg"
-                      : "/assets/vaidik_3d_avatar_square.jpg"
-                  }
-                  alt="Vaidik Gandhi"
-                  fill
-                  sizes="240px"
-                  className="object-cover object-top"
-                  priority
-                />
-              </div>
+              <TiltedCard
+                containerHeight={240}
+                containerWidth={240}
+                rotateAmplitude={5}
+                scaleOnHover={1.015}
+                glare={0.1}
+                showTooltip={false}
+                radius={12}
+                className="flex-shrink-0 border border-white/15 bg-[#080A0F] rounded-xl overflow-hidden"
+              >
+                <div className="relative w-60 h-60">
+                  <Image
+                    src={
+                      avatarMode === "authentic"
+                        ? "/assets/vaidik_portrait_square.jpg"
+                        : "/assets/vaidik_3d_avatar_square.jpg"
+                    }
+                    alt="Vaidik Gandhi"
+                    fill
+                    sizes="240px"
+                    className="object-cover object-top"
+                    priority
+                  />
+                </div>
+              </TiltedCard>
 
               <div className="space-y-2 text-xs">
                 <div className="font-heading font-bold text-base text-white">Vaidik Gandhi</div>

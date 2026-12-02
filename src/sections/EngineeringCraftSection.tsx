@@ -19,6 +19,8 @@ import {
 import { useWorldStore } from "@/store/useWorldStore";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { Magnetic } from "@/components/ui/Magnetic";
+import CountUp from "@/components/reactbits/CountUp";
+import SpotlightCard from "@/components/reactbits/SpotlightCard";
 
 interface StackLayer {
   num: string;
@@ -243,6 +245,32 @@ export const EngineeringCraftSection: React.FC = () => {
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
+      </div>
+
+      {/* Verified Quantitative Benchmarks Strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 py-5 border-b border-white/[0.08]">
+        {[
+          { label: "Paise Ledger Drift", to: 0, suffix: " paise", detail: "64-bit Long fixed-point" },
+          { label: "ESC/POS Thermal Print", to: 240, suffix: "ms", detail: "Direct Bluetooth SPP" },
+          { label: "PBKDF2 Key Stretching", to: 64000, suffix: "x", detail: "StrongBox AES-256-GCM" },
+          { label: "Android Network Perms", to: 0, suffix: " perms", detail: "Air-gapped manifest" },
+        ].map((item) => (
+          <SpotlightCard
+            key={item.label}
+            spotlightColor="rgba(61, 220, 132, 0.14)"
+            intensity={0.12}
+            borderGlow={0.25}
+            className="!p-4 !rounded-lg !bg-[#080A0F]/80 border border-white/[0.08]"
+          >
+            <div className="text-[10px] font-mono uppercase tracking-wider text-typography-faint">
+              {item.label}
+            </div>
+            <div className="text-xl sm:text-2xl font-heading font-bold text-white mt-1 tabular-mono">
+              <CountUp to={item.to} suffix={item.suffix} separator="," duration={1.4} />
+            </div>
+            <div className="text-[11px] font-mono text-typography-muted mt-0.5">{item.detail}</div>
+          </SpotlightCard>
+        ))}
       </div>
 
       {/* PART A: Interactive Offline Resilience Demo ("Pull the Plug") */}
