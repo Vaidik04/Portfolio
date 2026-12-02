@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono, Noto_Sans_Devanagari } from "next/font/google";
+import { Space_Grotesk, Inter, JetBrains_Mono, Noto_Sans_Devanagari, Instrument_Serif } from "next/font/google";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { ServiceWorkerSentinel } from "@/components/offline/ServiceWorkerSentinel";
+import { DockNav } from "@/components/navbar/DockNav";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -25,6 +26,14 @@ const jetbrainsMono = JetBrains_Mono({
 const notoSansDevanagari = Noto_Sans_Devanagari({
   subsets: ["devanagari"],
   variable: "--font-devanagari",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  variable: "--font-serif",
   display: "swap",
 });
 
@@ -143,7 +152,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} ${notoSansDevanagari.variable} scroll-smooth dark`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} ${notoSansDevanagari.variable} ${instrumentSerif.variable} scroll-smooth dark`}
     >
       <head>
         <script
@@ -155,11 +164,20 @@ export default function RootLayout({
         {/* Fine Architectural Film Grain Texture */}
         <div className="noise-overlay" />
 
+        {/* Subtle Desktop Architectural Container Blueprint Rails */}
+        <div
+          aria-hidden="true"
+          className="hidden xl:block pointer-events-none fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-7xl border-x border-white/[0.04] z-[2]"
+        />
+
         {/* Subtle Desktop Interactive Cursor */}
         <CustomCursor />
 
         {/* Real Offline Service Worker & Connectivity Sentinel */}
         <ServiceWorkerSentinel />
+
+        {/* Desktop Floating Quick-Launcher Dock */}
+        <DockNav />
 
         {children}
       </body>

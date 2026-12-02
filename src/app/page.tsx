@@ -95,7 +95,7 @@ export default function Home() {
       <Navbar />
 
       {/* 5. 5-Act Personal Portfolio Flow */}
-      <main className="relative z-10 flex flex-col min-h-screen pointer-events-none w-full max-w-full overflow-x-hidden">
+      <main className="relative z-10 flex flex-col min-h-screen pointer-events-none w-full max-w-full overflow-x-clip">
         <HeroSection />
         <SelectedWorksSection />
         <EngineeringCraftSection />
