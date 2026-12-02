@@ -16,13 +16,13 @@ export const FooterSection: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div className="flex flex-col gap-1">
           <span className="font-heading font-bold text-sm text-white">Vaidik Gandhi</span>
-          <span className="text-[11px] text-typography-faint inline-flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent-android" />
-            <span>Systems &amp; Applied AI Engineer · Bhopal, India · 0 KB Tracking</span>
+          <span className="text-[11px] text-typography-faint inline-flex items-center gap-2 whitespace-nowrap">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent-android flex-shrink-0" />
+            <span>Systems &amp; Applied AI Engineer · Bhopal, IN · 0 KB Tracking</span>
           </span>
         </div>
 
-        <nav className="flex flex-wrap items-center gap-5 text-[11px]">
+        <nav className="flex flex-wrap items-center gap-4 lg:gap-5 text-[11px] whitespace-nowrap">
           <Link href="/projects" className="hover:text-white transition-colors">
             Works
           </Link>

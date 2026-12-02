@@ -217,8 +217,8 @@ const BlurText = ({
   className = '',
   animateBy = 'words',
   direction = 'top',
-  threshold = 0.1,
-  rootMargin = '0px',
+  threshold = 0.01,
+  rootMargin = '120px 0px',
   animationFrom,
   animationTo,
   easing,
@@ -411,17 +411,18 @@ const BlurText = ({
 
   return (
     <MotionConfig reducedMotion="user">
-      <p
-        ref={ref}
+      <span
+        ref={ref as React.RefObject<HTMLSpanElement>}
+        aria-label={text}
         className={`blur-text flex flex-wrap ${trigger === 'click' ? 'cursor-pointer' : ''} ${className}`}
         style={{ color }}
         onPointerEnter={trigger === 'hover' ? handleEnter : undefined}
         onClick={trigger === 'click' ? replay : undefined}
       >
-        <span className="sr-only select-none">{text}</span>
         {groups.map((indices, w) => (
           <span
             key={`word-${w}`}
+            aria-hidden="true"
             className="inline-flex"
             style={wordStyle(w)}
             onPointerEnter={focusOnHover ? () => setFocusWord(w) : undefined}
@@ -430,7 +431,7 @@ const BlurText = ({
             {indices.map(renderPiece)}
           </span>
         ))}
-      </p>
+      </span>
     </MotionConfig>
   );
 };

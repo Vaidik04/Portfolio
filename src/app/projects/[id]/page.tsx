@@ -131,45 +131,76 @@ export default function ProjectCaseStudyPage({ params }: { params: { id: string 
             </div>
           </div>
 
-          {/* Featured Production Phone Screen Spotlight */}
-          {(project.heroImage || (project.screenshots && project.screenshots.length > 0)) && (
-            <div className="flex-shrink-0 w-[240px] sm:w-[260px] mx-auto lg:mx-0">
-              <div
-                className="relative rounded-[2.2rem] p-2.5 border shadow-2xl bg-[#090B12]"
-                style={{
-                  borderColor: `${project.accentColor || "#7C5CFF"}50`,
-                  boxShadow: `0 0 40px ${project.accentColor || "#7C5CFF"}25`,
-                }}
-              >
-                {/* Punch-hole camera dot */}
-                <div className="absolute top-4 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-black z-20" />
-                {/* Screen frame */}
-                <div className="relative aspect-[9/19.5] rounded-[1.8rem] overflow-hidden bg-black border border-white/10">
-                  <Image
-                    src={project.heroImage || project.screenshots?.[0] || project.icon}
-                    alt={`${project.name} Active Screen`}
-                    fill
-                    priority
-                    sizes="260px"
-                    className="object-cover object-top"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 py-2 px-3 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex items-center justify-between text-[10px] font-mono">
-                    <span className="text-white/80 font-semibold">Native Release</span>
-                    <span className="font-bold" style={{ color: project.accentColor || "#7C5CFF" }}>
-                      Verified UI
-                    </span>
+          {/* Featured Screen Phone Mockup (when real raster screenshots exist) OR Architectural Spec Card */}
+          {(() => {
+            const realScreens = (project.screenshots || []).filter((s) => !s.endsWith(".svg"));
+            const heroScreen =
+              project.heroImage && !project.heroImage.endsWith(".svg")
+                ? project.heroImage
+                : realScreens[0];
+
+            if (heroScreen) {
+              return (
+                <div className="flex-shrink-0 w-[240px] sm:w-[260px] mx-auto lg:mx-0">
+                  <div
+                    className="relative rounded-[2.2rem] p-2.5 border shadow-2xl bg-[#090B12]"
+                    style={{
+                      borderColor: `${project.accentColor || "#7C5CFF"}50`,
+                      boxShadow: `0 0 40px ${project.accentColor || "#7C5CFF"}25`,
+                    }}
+                  >
+                    <div className="absolute top-4 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-black z-20" />
+                    <div className="relative aspect-[9/19.5] rounded-[1.8rem] overflow-hidden bg-black border border-white/10">
+                      <Image
+                        src={heroScreen}
+                        alt={`${project.name} Active Screen`}
+                        fill
+                        priority
+                        sizes="260px"
+                        className="object-cover object-top"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 h-14 px-3 pb-2 bg-gradient-to-t from-black via-black/85 to-transparent flex items-end justify-between text-[10px] font-mono">
+                        <span className="text-white/90 font-semibold">Native Release</span>
+                        <span className="font-bold" style={{ color: project.accentColor || "#3DDC84" }}>
+                          Verified UI
+                        </span>
+                      </div>
+                    </div>
                   </div>
                 </div>
+              );
+            }
+
+            return (
+              <div className="w-full lg:w-[340px] flex-shrink-0 obsidian-glass-strong rounded-2xl p-5 border border-white/10">
+                <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-typography-faint pb-3 border-b border-white/[0.08] mb-4">
+                  <span>Architecture Spec</span>
+                  <span className="text-accent-android">{project.badge}</span>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  {project.keyMetrics.slice(0, 4).map((metric) => (
+                    <div key={metric.label}>
+                      <div className="text-[10px] font-mono uppercase text-typography-faint">
+                        {metric.label}
+                      </div>
+                      <div className="text-xs sm:text-sm font-heading font-bold text-white mt-0.5 tabular-mono">
+                        {metric.value}
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
         </div>
 
-        {/* Fictional Sample Data Note */}
-        <div className="my-4 p-3 rounded-xl bg-surface-1 border border-border text-xs font-mono text-text-muted flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-          <span>Privacy & Data Sovereignty Note: All customer names, ledger entries, and amounts shown in these case studies are strictly fictional sample data.</span>
-        </div>
+        {/* Sample Data Notice strictly for finance/legal apps */}
+        {["girvi", "jewelbill", "advokosh", "arthnirnay"].includes(project.id) && (
+          <div className="my-4 p-3 rounded-xl bg-surface-1 border border-border text-xs font-mono text-text-muted flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+            <span>Privacy &amp; Data Sovereignty Note: Sample figures or demo entries shown in screenshots/simulations are synthetic and stay strictly on-device.</span>
+          </div>
+        )}
 
         {/* Problem Statement & Hard Constraint */}
         <section className="py-8 border-b border-border">
@@ -247,15 +278,21 @@ export default function ProjectCaseStudyPage({ params }: { params: { id: string 
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {project.highlights.map((h, i) => (
-              <div
-                key={i}
-                className="flex items-start gap-3 text-xs sm:text-sm text-text-muted bg-surface-1 p-3.5 sm:p-4 rounded-xl border border-border"
-              >
-                <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
-                <span>{h}</span>
-              </div>
-            ))}
+            {project.highlights.map((h, i) => {
+              const isLastOdd =
+                project.highlights.length % 2 === 1 && i === project.highlights.length - 1;
+              return (
+                <div
+                  key={i}
+                  className={`flex items-start gap-3 text-xs sm:text-sm text-text-muted bg-surface-1 p-3.5 sm:p-4 rounded-xl border border-border ${
+                    isLastOdd ? "md:col-span-2" : ""
+                  }`}
+                >
+                  <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+                  <span>{h}</span>
+                </div>
+              );
+            })}
           </div>
         </section>
 

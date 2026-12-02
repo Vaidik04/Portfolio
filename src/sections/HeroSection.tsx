@@ -42,10 +42,10 @@ const HERO_APPS = [
   },
   {
     id: "girvi" as const,
-    name: "Girvi · Compound Engine",
+    name: "Girvi · Compound",
     badge: "Room SQLite · Offline-First",
     accent: "#22D3EE",
-    subtitle: "Deterministic Compound Interest & Vault Audit",
+    subtitle: "Compound Interest & Vault Audit",
     screen: "/assets/apps/girvi/03_calculator_compound.png",
   },
 ];
@@ -109,7 +109,7 @@ export const HeroSection: React.FC = () => {
         {/* Left 7 Cols */}
         <div className="lg:col-span-7 flex flex-col">
           {/* Rotating Mindset Badge */}
-          <div className="mb-4 inline-flex items-center gap-2 w-fit px-3 py-1 rounded-full obsidian-glass text-[11px] font-mono text-typography-muted whitespace-nowrap">
+          <div className="mb-4 inline-flex items-center gap-2 min-w-[235px] w-fit px-3 py-1 rounded-full obsidian-glass text-[11px] font-mono text-typography-muted whitespace-nowrap">
             <span className="w-1.5 h-1.5 rounded-full bg-accent-android flex-shrink-0" />
             <span className="text-white/60">Focus:</span>
             <RotatingText
@@ -291,11 +291,11 @@ export const HeroSection: React.FC = () => {
                         className="object-cover object-top"
                         priority
                       />
-                      <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#050608] via-[#050608]/85 to-transparent">
-                        <div className="text-[10px] font-mono uppercase tracking-wider" style={{ color: card.accent }}>
+                      <div className="absolute inset-x-0 bottom-0 h-24 p-3 flex flex-col justify-end bg-gradient-to-t from-[#050608] via-[#050608]/95 to-transparent">
+                        <div className="text-[10px] font-mono uppercase tracking-wider font-semibold" style={{ color: card.accent }}>
                           {card.badge}
                         </div>
-                        <div className="text-[11px] font-sans text-white/90 truncate mt-0.5">
+                        <div className="text-[11px] font-sans text-white/95 truncate mt-0.5">
                           {card.subtitle}
                         </div>
                       </div>

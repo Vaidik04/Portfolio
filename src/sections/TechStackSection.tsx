@@ -51,11 +51,11 @@ export const TechStackSection: React.FC = () => {
                     key={skill.name}
                     className="p-3 rounded-xl bg-surface-2 border border-border flex flex-col justify-between"
                   >
-                    <div className="flex items-center justify-between mb-1">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
                       <span className="text-xs font-semibold text-text font-sans">
                         {skill.name}
                       </span>
-                      <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-accent/10 text-accent border border-accent/20 font-semibold uppercase">
+                      <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-accent/10 text-accent border border-accent/20 font-semibold uppercase whitespace-nowrap">
                         {skill.level}
                       </span>
                     </div>

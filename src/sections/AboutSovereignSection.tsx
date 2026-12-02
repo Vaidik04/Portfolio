@@ -11,17 +11,15 @@ export const AboutSovereignSection: React.FC = () => {
   return (
     <section
       id="about"
-      className="relative py-10 sm:py-14 px-4 sm:px-6 max-w-6xl mx-auto w-full z-10 pointer-events-auto overflow-hidden"
+      className="relative py-8 sm:py-10 w-full z-10 pointer-events-auto"
     >
-      {/* Kicker */}
-      <div className="flex flex-col gap-3 mb-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono text-accent-violet w-fit">
-          <Shield className="w-3.5 h-3.5" />
-          <span>Scene 06 · Sovereign Ethos & Identity</span>
+      <div className="flex flex-col gap-2 mb-8">
+        <div className="text-[11px] font-mono uppercase tracking-widest text-accent-android">
+          01 // Identity &amp; Craft
         </div>
-        <h2 className="text-3xl sm:text-5xl font-heading font-extrabold tracking-tight text-typography-primary">
+        <h1 className="swiss-display font-heading font-bold text-white">
           Still early. Building from Bhopal with intent.
-        </h2>
+        </h1>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -120,8 +118,7 @@ export const AboutSovereignSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Image Frame with Full Face Clearly Visible */}
-            <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-[#0A0D14] border border-white/5">
+            <div className="relative w-full max-w-[340px] mx-auto lg:mx-0 aspect-square rounded-2xl overflow-hidden bg-[#0A0D14] border border-white/5">
               <Image
                 src={
                   avatarMode === "authentic"
@@ -130,7 +127,7 @@ export const AboutSovereignSection: React.FC = () => {
                 }
                 alt={avatarMode === "authentic" ? "Vaidik Gandhi · Authentic Portrait" : "Vaidik Gandhi · 3D Lookalike Avatar"}
                 fill
-                sizes="(max-width: 768px) 100vw, 420px"
+                sizes="340px"
                 className="object-cover object-top transition-all duration-500 group-hover:scale-[1.02]"
                 priority
               />

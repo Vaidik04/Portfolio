@@ -101,8 +101,8 @@ export default function Home() {
         <div className="w-full border-y border-white/[0.06] py-3 bg-[#050608]/80 pointer-events-auto overflow-x-clip">
           <ScrollVelocity
             texts={[
-              "NODEMELD · QROUTE · GIRVI · JEWELBILL · ADVOKOSH · STRONGBOX AES-256 · ESC/POS 240MS",
-              "INTEGER PAISE MATH · WI-FI DIRECT MESH · ON-DEVICE EDGE AI · ZERO CLOUD DEPENDENCY",
+              "NODEMELD · QROUTE · GIRVI · JEWELBILL · ADVOKOSH · STRONGBOX AES-256 · ESC/POS 240MS ·",
+              "INTEGER PAISE MATH · WI-FI DIRECT MESH · ON-DEVICE EDGE AI · ZERO CLOUD DEPENDENCY ·",
             ]}
             velocity={28}
             className="font-mono text-xs sm:text-sm tracking-[0.22em] text-white/25"

@@ -58,7 +58,7 @@ export default function ProofPage() {
         {/* Hero Header */}
         <div className="pb-8 border-b border-white/[0.08]">
           <div className="text-[11px] font-mono uppercase tracking-widest text-accent-android mb-2">
-            03 // Telemetry &amp; Deterministic Proof
+            06 // Telemetry &amp; Deterministic Proof
           </div>
           <h1 className="swiss-display font-heading font-bold text-white">
             <BlurText text="Live Proof & Benchmarks" trigger="load" animateBy="words" stepDuration={0.3} blur={6} distance={14} className="inline-flex flex-wrap" />

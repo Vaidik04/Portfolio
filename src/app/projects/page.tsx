@@ -88,7 +88,7 @@ export default function ProjectsPage() {
               <Search className="w-4 h-4 text-text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="Search projects, stack, problem..."
+                placeholder="Search projects or tech..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-10 pr-4 py-2 rounded-full bg-surface-2/80 border border-border text-xs text-text placeholder:text-text-muted focus:outline-none focus:border-accent transition-colors font-sans"
@@ -154,12 +154,28 @@ export default function ProjectsPage() {
 
         {/* Results Count */}
         <div className="text-xs font-mono text-text-muted mb-6 flex items-center justify-between">
-          <span>Showing {filtered.length} of {PROJECTS.length} verified projects</span>
-          <span className="text-[11px] text-accent-android">100% Offline-First Architecture</span>
+          <span>Showing {filtered.length} of {PROJECTS.length} documented projects</span>
+          <span className="text-[11px] text-accent-android">Mobile, Systems &amp; Applied AI</span>
         </div>
 
-        {/* Grid View */}
-        {viewMode === "grid" ? (
+        {filtered.length === 0 ? (
+          <div className="p-10 rounded-xl border border-white/[0.08] bg-[#080A0F] text-center flex flex-col items-center gap-3">
+            <p className="text-sm font-mono text-white">
+              No projects matched &quot;{searchQuery || selectedCategory}&quot;.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                proceduralAudio.tick();
+                setSearchQuery("");
+                setSelectedCategory("all");
+              }}
+              className="px-4 py-2 rounded-md bg-white text-[#050608] hover:bg-accent-android font-mono font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+            >
+              Reset Search &amp; Filters
+            </button>
+          </div>
+        ) : viewMode === "grid" ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filtered.map((project) => {
               const hasPlayStore = Boolean(project.links.playStore);

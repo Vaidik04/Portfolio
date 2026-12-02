@@ -93,15 +93,14 @@ export const DeployBeaconSection: React.FC = () => {
                 Founder @ VaidikTech · Sovereign Android Architect
               </div>
               <div className="text-[11px] font-sans text-typography-muted mt-0.5">
-                LNCT Bhopal &apos;26 · 100% Offline Software
+                B.Tech CSE (AI &amp; ML) &apos;26 · Bhopal, India
               </div>
             </div>
           </div>
 
-          {/* Quick Copy Email Box */}
-          <div className="p-6 rounded-3xl bg-surface border border-white/10 flex flex-col gap-4 shadow-xl">
+          <div className="obsidian-glass-strong p-6 rounded-2xl border border-white/10 flex flex-col gap-4">
             <span className="text-xs font-mono text-typography-muted uppercase tracking-wider">
-              Direct Invariant Communication
+              Direct Email
             </span>
             <div className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-black/40 border border-white/5">
               <div className="flex items-center gap-3">
@@ -125,7 +124,7 @@ export const DeployBeaconSection: React.FC = () => {
               </p>
             )}
             <p className="text-xs text-typography-secondary font-sans leading-relaxed">
-              Air-gapped inbox checked daily. Send architecture requests, code reviews, or contract inquiries.
+              Direct inbox checked daily. Send engineering roles, architecture questions, or collaboration notes.
             </p>
           </div>
 

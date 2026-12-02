@@ -38,59 +38,46 @@ export const LabArchiveSection: React.FC = () => {
   return (
     <section
       id="lab"
-      className="relative py-10 sm:py-14 px-4 sm:px-6 max-w-6xl mx-auto w-full z-10 pointer-events-auto overflow-hidden"
+      className="relative py-8 sm:py-10 w-full z-10 pointer-events-auto"
     >
-      {/* Section Header */}
-      <div className="flex flex-col gap-3 mb-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono text-accent-cyan w-fit">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Scene 04 · The Engineering Constellation</span>
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <p className="text-sm sm:text-base text-typography-secondary font-sans max-w-2xl">
+            Production Android apps, local-first systems, edge AI, and developer tooling across {PROJECTS.length} documented builds.
+          </p>
         </div>
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <h2 className="text-3xl sm:text-5xl font-heading font-extrabold tracking-tight text-typography-primary">
-              The Lab Archive.
-            </h2>
-            <p className="text-sm sm:text-base text-typography-secondary font-sans mt-2 max-w-xl">
-              Every production app, air-gapped mesh experiment, and edge intelligence system built with deterministic engineering principles.
-            </p>
-          </div>
 
-          {/* Quick Stats Pill */}
-          <div className="flex items-center gap-4 text-xs font-mono text-typography-muted">
-            <span className="px-3 py-1.5 rounded-xl bg-surface border border-white/5">
-              <strong className="text-accent-android font-bold">{PROJECTS.length}</strong> Total Systems
-            </span>
-            <span className="px-3 py-1.5 rounded-xl bg-surface border border-white/5">
-              <strong className="text-accent-violet font-bold">100%</strong> Offline-First
-            </span>
-          </div>
+        <div className="flex items-center gap-3 text-xs font-mono text-typography-muted">
+          <span className="px-3 py-1.5 rounded-md bg-white/[0.03] border border-white/[0.08]">
+            <strong className="text-accent-android font-bold">{PROJECTS.length}</strong> Total Systems
+          </span>
         </div>
       </div>
 
       {/* Control Bar: Categories + Search + View Mode */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 p-3 rounded-2xl bg-[#0E1118]/80 border border-white/10 backdrop-blur-xl mb-8">
-        {/* Category Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 p-3 rounded-xl bg-[#080A0F] border border-white/[0.08] mb-8">
+        {/* Wrapping Category Pills (no horizontal collision) */}
+        <div className="flex flex-wrap items-center gap-2">
           {categories.map((cat) => {
             const isActive = activeCategory === cat.id;
             return (
               <button
                 key={cat.id}
+                type="button"
                 onClick={() => {
                   proceduralAudio.tick();
                   setActiveCategory(cat.id);
                 }}
-                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-mono whitespace-nowrap transition-all ${
+                className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-mono whitespace-nowrap transition-colors cursor-pointer border ${
                   isActive
-                    ? "bg-white/15 text-white shadow-sm border border-white/20 font-bold"
-                    : "text-typography-muted hover:text-typography-primary hover:bg-white/[0.04]"
+                    ? "bg-white text-[#050608] border-white font-bold"
+                    : "bg-white/[0.02] border-white/10 text-typography-muted hover:text-white hover:border-white/25"
                 }`}
               >
                 <span>{cat.label}</span>
                 <span
-                  className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                    isActive ? "bg-accent-android text-black font-bold" : "bg-white/5 text-typography-muted"
+                  className={`text-[10px] px-1.5 py-0.5 rounded tabular-mono ${
+                    isActive ? "bg-[#050608]/15 text-[#050608] font-bold" : "bg-white/5 text-typography-faint"
                   }`}
                 >
                   {cat.count}

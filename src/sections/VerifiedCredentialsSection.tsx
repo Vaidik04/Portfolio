@@ -17,41 +17,10 @@ export const VerifiedCredentialsSection: React.FC = () => {
   return (
     <section
       id="credentials"
-      className="relative py-10 sm:py-14 px-4 sm:px-6 max-w-6xl mx-auto w-full z-10 pointer-events-auto overflow-hidden"
+      className="relative py-6 w-full z-10 pointer-events-auto"
     >
-      {/* Header */}
-      <div className="flex flex-col gap-3 mb-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono text-accent-cyan w-fit">
-          <Award className="w-3.5 h-3.5" />
-          <span>Scene 07 · Verified Academic Foundation</span>
-        </div>
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <h2 className="text-3xl sm:text-5xl font-heading font-extrabold tracking-tight text-typography-primary">
-              Credentials & Rigor.
-            </h2>
-            <p className="text-sm sm:text-base text-typography-secondary font-sans mt-2 max-w-xl">
-              Formal examinations certified by Premier Indian Institutes of Technology (IIT Kharagpur, CMI, IIT Ropar) through the Ministry of Education NPTEL initiative.
-            </p>
-          </div>
-
-          {/* Quick Credential Summary */}
-          <div className="flex items-center gap-3 text-xs font-mono text-typography-muted">
-            <span className="px-3 py-1.5 rounded-xl bg-surface border border-white/5">
-              <strong className="text-accent-android font-bold">
-                {CERTIFICATES.filter((c) => c.category === "nptel").length}
-              </strong>{" "}
-              IIT NPTEL
-            </span>
-            <span className="px-3 py-1.5 rounded-xl bg-surface border border-white/5">
-              <strong className="text-accent-violet font-bold">100%</strong> Verified IDs
-            </span>
-          </div>
-        </div>
-      </div>
-
       {/* Tabs */}
-      <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-[#0E1118]/80 border border-white/10 backdrop-blur-xl mb-8 w-fit max-w-full overflow-x-auto scrollbar-none">
+      <div className="flex flex-wrap items-center gap-2 mb-8">
         {[
           { id: "all" as const, label: "All Records", count: CERTIFICATES.length },
           { id: "nptel" as const, label: "Premier IITs NPTEL", count: CERTIFICATES.filter((c) => c.category === "nptel").length },
