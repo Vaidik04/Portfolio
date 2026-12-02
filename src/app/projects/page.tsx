@@ -21,6 +21,7 @@ import {
   Radio,
 } from "lucide-react";
 import { proceduralAudio } from "@/lib/proceduralAudio";
+import BlurText from "@/components/reactbits/BlurText";
 
 export default function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -55,35 +56,28 @@ export default function ProjectsPage() {
 
   return (
     <div className="min-h-screen bg-bg text-text flex flex-col selection:bg-accent selection:text-accent-on relative">
-      {/* Background Ambience */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#05060A]">
-        <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] rounded-full bg-accent-android/5 blur-[160px]" />
-        <div className="absolute bottom-1/3 left-1/4 w-[500px] h-[500px] rounded-full bg-accent-cyan/5 blur-[160px]" />
-      </div>
-
       <Navbar />
 
-      <main className="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-14 w-full">
+      <main className="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-20 w-full">
         {/* Navigation Breadcrumb */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-xs font-mono text-text-muted hover:text-accent transition-colors mb-6"
+          className="inline-flex items-center gap-2 text-xs font-mono text-typography-muted hover:text-accent-android transition-colors mb-6"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Home</span>
         </Link>
 
         {/* Hero Banner */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-border/60">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/[0.08]">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-android/10 border border-accent-android/30 text-accent-android text-xs font-mono uppercase tracking-widest mb-4">
-              <Layers className="w-3.5 h-3.5" />
-              <span>Full Engineering Catalog</span>
+            <div className="text-[11px] font-mono uppercase tracking-widest text-accent-android mb-2">
+              01 // Full Engineering Catalog
             </div>
-            <h1 className="text-4xl sm:text-6xl font-heading font-extrabold tracking-tight text-text">
-              Applications & Systems
+            <h1 className="swiss-display font-heading font-bold text-white">
+              <BlurText text="Applications & Systems" trigger="load" animateBy="words" stepDuration={0.3} blur={6} distance={14} className="inline-flex flex-wrap" />
             </h1>
-            <p className="text-text-muted text-base sm:text-lg max-w-2xl mt-3 font-sans leading-relaxed">
+            <p className="text-typography-muted text-sm sm:text-base max-w-2xl mt-3 font-sans leading-relaxed">
               Verified production Android applications on Google Play, air-gapped wireless mesh protocols, on-device vision systems, and mathematical financial models.
             </p>
           </div>

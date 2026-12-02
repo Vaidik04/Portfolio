@@ -6,15 +6,8 @@ import { Navbar } from "@/components/navbar/Navbar";
 import { FooterSection } from "@/sections/FooterSection";
 import { AboutSovereignSection } from "@/sections/AboutSovereignSection";
 import { ExperienceSection } from "@/sections/ExperienceSection";
-import {
-  ArrowLeft,
-  ShieldCheck,
-  Cpu,
-  Layers,
-  Terminal,
-  ArrowRight,
-  Sparkles,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, ShieldCheck, Cpu, Layers, Terminal } from "lucide-react";
+import SpotlightCard from "@/components/reactbits/SpotlightCard";
 
 export default function AboutPage() {
   const pillars = [
@@ -46,19 +39,13 @@ export default function AboutPage() {
 
   return (
     <div className="min-h-screen bg-bg text-text flex flex-col selection:bg-accent selection:text-accent-on relative">
-      {/* Background Ambience */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#05060A]">
-        <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] rounded-full bg-accent-violet/5 blur-[160px]" />
-        <div className="absolute bottom-1/3 left-1/4 w-[500px] h-[500px] rounded-full bg-accent-android/5 blur-[160px]" />
-      </div>
-
       <Navbar />
 
-      <main className="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-14 w-full">
+      <main className="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-20 w-full">
         {/* Navigation Breadcrumb */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-xs font-mono text-text-muted hover:text-accent transition-colors mb-6"
+          className="inline-flex items-center gap-2 text-xs font-mono text-typography-muted hover:text-accent-android transition-colors mb-6"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Home</span>
@@ -68,38 +55,40 @@ export default function AboutPage() {
         <AboutSovereignSection />
 
         {/* 4 Architectural Engineering Pillars */}
-        <section className="py-10 sm:py-12 border-t border-white/10">
-          <div className="flex flex-col gap-3 mb-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono text-accent-android w-fit">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Core Principles</span>
+        <section className="py-10 sm:py-12 border-t border-white/[0.08]">
+          <div className="flex flex-col gap-2 mb-8">
+            <div className="text-[11px] font-mono uppercase tracking-widest text-accent-android">
+              02 // Core Principles
             </div>
-            <h3 className="text-2xl sm:text-4xl font-heading font-extrabold text-typography-primary tracking-tight">
+            <h3 className="swiss-heading font-heading font-bold text-white">
               Engineering Disciplines
             </h3>
-            <p className="text-xs sm:text-sm text-typography-secondary font-sans max-w-xl">
+            <p className="text-xs sm:text-sm text-typography-muted font-sans max-w-xl">
               Core engineering principles applied across distributed systems, AI pipelines, and production mobile deployments.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {pillars.map((pillar) => {
               const Icon = pillar.icon;
               return (
-                <div
+                <SpotlightCard
                   key={pillar.title}
-                  className="p-6 rounded-3xl bg-[#0E1118]/80 border border-white/10 backdrop-blur-md flex flex-col justify-between hover:border-white/20 transition-all"
+                  spotlightColor="rgba(61, 220, 132, 0.12)"
+                  intensity={0.12}
+                  borderGlow={0.28}
+                  className="!p-6 !rounded-xl !bg-[#080A0F]/85 border border-white/[0.08] flex flex-col justify-between"
                 >
-                  <div className="flex items-center justify-between mb-4">
-                    <h4 className="font-heading font-bold text-lg text-white">
+                  <div className="flex items-center justify-between mb-3">
+                    <h4 className="font-heading font-bold text-base sm:text-lg text-white">
                       {pillar.title}
                     </h4>
-                    <Icon className="w-5 h-5" style={{ color: pillar.accent }} />
+                    <Icon className="w-4 h-4 flex-shrink-0" style={{ color: pillar.accent }} />
                   </div>
-                  <p className="text-xs sm:text-sm text-typography-secondary font-sans leading-relaxed">
+                  <p className="text-xs sm:text-sm text-typography-muted font-sans leading-relaxed">
                     {pillar.desc}
                   </p>
-                </div>
+                </SpotlightCard>
               );
             })}
           </div>
