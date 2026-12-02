@@ -13,6 +13,7 @@ import {
   Calendar,
   Layers,
   ArrowRight,
+  ArrowUpRight,
   Code2,
   Cpu,
   Smartphone,
@@ -71,7 +72,7 @@ export default function ProjectCaseStudyPage({ params }: { params: { id: string 
 
         {/* Project Hero Header with Live Featured Screen Mockup */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-8 border-b border-border">
-          <div className="flex-1 max-w-2xl">
+          <div className="flex-1 min-w-0 max-w-2xl">
             <div className="flex items-center gap-2 mb-3 flex-wrap">
               <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-accent-android/10 text-accent-android border border-accent-android/30 font-semibold uppercase">
                 {project.badge}
@@ -95,7 +96,7 @@ export default function ProjectCaseStudyPage({ params }: { params: { id: string 
                   className="w-full h-full object-contain rounded-xl"
                 />
               </div>
-              <h1 className="text-3xl sm:text-5xl font-heading font-extrabold tracking-tight text-text">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold tracking-tight text-text break-words min-w-0">
                 {project.name}
               </h1>
             </div>
@@ -106,6 +107,17 @@ export default function ProjectCaseStudyPage({ params }: { params: { id: string 
 
             {/* Action CTAs */}
             <div className="flex flex-wrap items-center gap-3">
+              {project.links.demo && (
+                <a
+                  href={project.links.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent-android hover:bg-accent-android-hover text-[#050608] text-xs font-mono font-bold tracking-wide transition-all hover:scale-[1.02]"
+                >
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <span>Live Website</span>
+                </a>
+              )}
               {project.links.playStore && (
                 <a
                   href={project.links.playStore}

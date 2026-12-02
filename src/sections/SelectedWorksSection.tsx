@@ -337,7 +337,18 @@ export const SelectedWorksSection: React.FC = () => {
                 </StarBorder>
               </Magnetic>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                {activeProject.links.demo && (
+                  <a
+                    href={activeProject.links.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-accent-android/30 hover:border-accent-android text-xs font-mono text-accent-android transition-colors"
+                  >
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    <span>Live Site</span>
+                  </a>
+                )}
                 {activeProject.links.github && (
                   <a
                     href={activeProject.links.github}
@@ -370,7 +381,7 @@ export const SelectedWorksSection: React.FC = () => {
       {/* Bottom Archive Gateway */}
       <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono">
         <span className="text-typography-faint">
-          Showing 07 featured works from {PROJECTS.length} documented projects (including ArthNirnay, GridCare, SkyCanvas &amp; Quantum Optimization Suite).
+          Showing 09 featured works from {PROJECTS.length} documented projects (including ArthNirnay, GridCare, SkyCanvas &amp; Quantum Optimization Suite).
         </span>
         <div className="flex flex-wrap items-center gap-4">
           <Link
