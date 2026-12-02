@@ -9,7 +9,9 @@ import { useWorldStore } from "@/store/useWorldStore";
 
 export const DeployBeaconSection: React.FC = () => {
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [formError, setFormError] = useState("");
   const [name, setName] = useState("");
   const [emailInput, setEmailInput] = useState("");
   const [message, setMessage] = useState("");
@@ -17,26 +19,36 @@ export const DeployBeaconSection: React.FC = () => {
   const { openTerminal } = useWorldStore();
   const directEmail = "vaidik.gandhi1@gmail.com";
 
-  const handleCopyEmail = () => {
+  const copyDirectEmail = async () => {
     proceduralAudio.tick();
-    navigator.clipboard.writeText(directEmail);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2200);
+    try {
+      await navigator.clipboard.writeText(directEmail);
+      setCopyError("");
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      setCopyError("Clipboard permission denied. Copy manually: vaidik.gandhi1@gmail.com");
+    }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const submitContactInquiry = (e: React.FormEvent) => {
     e.preventDefault();
-    proceduralAudio.shockwave();
-    try {
-      confetti({
-        particleCount: 80,
-        spread: 70,
-        origin: { y: 0.8 },
-        colors: ["#3DDC84", "#7C5CFF", "#22D3EE", "#F5C26B"],
-      });
-    } catch {
-      // safe fallback if canvas-confetti is not loaded
+    const trimmedName = name.trim();
+    const trimmedEmail = emailInput.trim();
+    const trimmedMessage = message.trim();
+
+    if (!trimmedName || !trimmedEmail.includes("@") || trimmedMessage.length < 10) {
+      setFormError("Enter your name, a valid email address, and at least 10 characters of scope.");
+      return;
     }
+
+    setFormError("");
+    proceduralAudio.shockwave();
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${trimmedName}`);
+    const body = encodeURIComponent(
+      `Name: ${trimmedName}\nReply-To: ${trimmedEmail}\n\n${trimmedMessage}`
+    );
+    window.location.href = `mailto:${directEmail}?subject=${subject}&body=${body}`;
     setSubmitted(true);
   };
 
@@ -100,13 +112,18 @@ export const DeployBeaconSection: React.FC = () => {
               </div>
               <button
                 type="button"
-                onClick={handleCopyEmail}
-                className="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 text-typography-secondary hover:text-white transition-colors flex items-center gap-1.5 text-xs font-mono"
+                onClick={copyDirectEmail}
+                className="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 text-typography-secondary hover:text-white transition-colors flex items-center gap-1.5 text-xs font-mono cursor-pointer"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-accent-android" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copied ? "Copied!" : "Copy"}</span>
+                <span>{copied ? "Copied" : "Copy"}</span>
               </button>
             </div>
+            {copyError && (
+              <p role="alert" className="text-[11px] font-mono text-rose-400">
+                {copyError}
+              </p>
+            )}
             <p className="text-xs text-typography-secondary font-sans leading-relaxed">
               Air-gapped inbox checked daily. Send architecture requests, code reviews, or contract inquiries.
             </p>
@@ -183,17 +200,24 @@ export const DeployBeaconSection: React.FC = () => {
         {/* Right Column: Direct Dispatch Form (6 Cols) */}
         <div className="lg:col-span-6">
           <form
-            onSubmit={handleSubmit}
-            className="p-6 sm:p-8 rounded-3xl bg-surface border border-white/10 flex flex-col gap-4 shadow-xl"
+            onSubmit={submitContactInquiry}
+            noValidate
+            className="obsidian-glass-strong p-6 sm:p-8 rounded-2xl border border-white/10 flex flex-col gap-4"
           >
             <div className="flex items-center justify-between border-b border-white/5 pb-3">
               <span className="font-heading font-bold text-base text-typography-primary">
                 Direct Dispatch Request
               </span>
               <span className="text-[11px] font-mono text-accent-android">
-                ● 24h Response SLA
+                Mailto Draft · Instant
               </span>
             </div>
+
+            {formError && (
+              <div role="alert" className="p-3 rounded-lg border border-rose-500/40 bg-rose-500/10 text-xs font-mono text-rose-300">
+                {formError}
+              </div>
+            )}
 
             {submitted ? (
               <div className="p-8 text-center flex flex-col items-center gap-3">
@@ -201,17 +225,17 @@ export const DeployBeaconSection: React.FC = () => {
                   <Check className="w-6 h-6" />
                 </div>
                 <h4 className="font-heading font-bold text-lg text-white">
-                  Message Dispatched
+                  Mail Draft Prepared
                 </h4>
                 <p className="text-xs font-sans text-typography-secondary max-w-xs">
-                  Thank you. Your inquiry has been routed to Vaidik. You will receive a direct reply shortly.
+                  Your email client should open with a pre-filled draft to {directEmail}. If it did not open, copy the address on the left and send directly.
                 </p>
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
                   className="mt-3 text-xs font-mono text-accent-android hover:underline"
                 >
-                  Send another message
+                  Edit or compose another message
                 </button>
               </div>
             ) : (
@@ -226,7 +250,7 @@ export const DeployBeaconSection: React.FC = () => {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g. AdvoKosh Legal Labs / Sarah Chen"
+                    placeholder="Your name or organization"
                     className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-xs font-mono text-typography-primary placeholder:text-typography-muted/50 focus:outline-none focus:border-accent-android/50"
                   />
                 </div>

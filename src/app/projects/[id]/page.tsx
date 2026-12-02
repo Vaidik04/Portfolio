@@ -24,6 +24,21 @@ export function generateStaticParams() {
   }));
 }
 
+export function generateMetadata({ params }: { params: { id: string } }) {
+  const project = PROJECTS.find((p) => p.id === params.id);
+  if (!project) {
+    return { title: "Project Not Found | Vaidik Gandhi" };
+  }
+  return {
+    title: `${project.name} | Case Study | Vaidik Gandhi`,
+    description: project.tagline,
+    openGraph: {
+      title: `${project.name} | Case Study`,
+      description: project.tagline,
+    },
+  };
+}
+
 export default function ProjectCaseStudyPage({ params }: { params: { id: string } }) {
   const project = PROJECTS.find((p) => p.id === params.id);
   if (!project) notFound();

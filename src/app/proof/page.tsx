@@ -33,9 +33,9 @@ export default function ProofPage() {
       icon: Printer,
     },
     {
-      label: "Field Crash-Free Rate",
-      value: "99.98%",
-      desc: "Rigorous clean architecture, deterministic StateFlow, and zero-leak lifecycle hygiene",
+      label: "Production Play Releases",
+      value: "3 Apps Live",
+      desc: "Girvi, JewelBill, and AdvoKosh shipped on Google Play with offline Room/SQLite storage",
       accent: "#22D3EE",
       icon: Zap,
     },

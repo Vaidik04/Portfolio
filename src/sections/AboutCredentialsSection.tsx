@@ -46,11 +46,11 @@ export const AboutCredentialsSection: React.FC = () => {
         <div className="lg:col-span-7 py-7 lg:pr-10 flex flex-col justify-between gap-8">
           <div className="space-y-4 text-sm sm:text-base text-typography-muted font-sans leading-relaxed">
             <ScrollWordReveal
-              text="I'm Vaidik Gandhi—quietly focused by nature, and restlessly curious whenever something doesn't make sense yet. When things get messy or unfamiliar, I don't panic; I break the problem down step by step until I actually understand it from the inside out."
+              text="I'm Vaidik Gandhi: quietly focused by nature, and restlessly curious whenever something doesn't make sense yet. When things get messy or unfamiliar, I don't panic; I break the problem down step by step until I actually understand it from the inside out."
               className="text-base sm:text-lg font-sans leading-relaxed"
             />
             <p>
-              What keeps me up at 2 AM isn&apos;t buzzwords—it&apos;s figuring out hard problems nobody handed me a manual for, pushing myself past what I knew yesterday, and seeing something real work in the hands of ordinary people around me in Bhopal.
+              What keeps me up at 2 AM isn&apos;t buzzwords. It&apos;s figuring out hard problems nobody handed me a manual for, pushing myself past what I knew yesterday, and seeing something real work in the hands of ordinary people around me in Bhopal.
             </p>
 
             {/* Clean Metadata Row */}

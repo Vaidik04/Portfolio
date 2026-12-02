@@ -69,7 +69,7 @@ val state: StateFlow<NodeState> = _state.asStateFlow()`,
     name: "Air-Gapped Persistence",
     tech: "Room SQLite · WAL Mode · Zero INTERNET Perm",
     summary:
-      "Sensitive ledgers declare zero INTERNET permissions—transactions commit locally in < 4ms with atomic rollback safety.",
+      "Sensitive ledgers declare zero INTERNET permissions; transactions commit locally in < 4ms with atomic rollback safety.",
     filename: "PledgeDao.kt",
     code: `@Dao
 interface PledgeDao {
@@ -99,7 +99,7 @@ SupportOpenHelperFactory(masterBytes, hook)`,
     name: "Silicon Root of Trust",
     tech: "Android StrongBox HSM · Hardware Keystore",
     summary:
-      "Master keys generated inside isolated Secure Element silicon—private key material never enters readable host RAM.",
+      "Master keys are generated inside isolated Secure Element silicon; private key material never enters readable host RAM.",
     filename: "StrongBoxEnclave.kt",
     code: `MasterKey.Builder(context, "vaidik_strongbox_key")
     .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
@@ -147,24 +147,28 @@ export const EngineeringCraftSection: React.FC = () => {
   const fmtINR = (paise: number) =>
     `₹${(paise / 100).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-  const handleCutWire = () => {
+  const toggleAirGapSimulation = () => {
     proceduralAudio.breakerThud();
     setFlickering(true);
     setTimeout(() => setFlickering(false), 450);
     togglePlug();
   };
 
-  const handleSelectLayer = (idx: number) => {
+  const selectStackLayer = (idx: number) => {
     proceduralAudio.tick();
     setActiveLayer(idx);
     setFocusedLayer(idx + 1);
   };
 
-  const handleCopy = () => {
+  const copyLayerSnippet = async () => {
     proceduralAudio.tick();
-    navigator.clipboard.writeText(layer.code);
-    setCopiedCode(true);
-    setTimeout(() => setCopiedCode(false), 1800);
+    try {
+      await navigator.clipboard.writeText(layer.code);
+      setCopiedCode(true);
+      setTimeout(() => setCopiedCode(false), 1800);
+    } catch {
+      setCopiedCode(false);
+    }
   };
 
   const runMathProver = () => {
@@ -304,7 +308,7 @@ export const EngineeringCraftSection: React.FC = () => {
             <Magnetic strength={0.28}>
               <button
                 type="button"
-                onClick={handleCutWire}
+                onClick={toggleAirGapSimulation}
                 className={`inline-flex items-center gap-3 px-6 py-3 rounded-md border font-mono font-bold text-xs uppercase tracking-widest transition-all cursor-pointer ${
                   isActuallyOffline
                     ? "bg-accent-android/15 border-accent-android text-accent-android shadow-[0_0_25px_rgba(61,220,132,0.2)]"
@@ -405,7 +409,7 @@ export const EngineeringCraftSection: React.FC = () => {
                 <button
                   key={item.num}
                   type="button"
-                  onClick={() => handleSelectLayer(idx)}
+                  onClick={() => selectStackLayer(idx)}
                   className={`py-2 px-2 text-center font-mono text-[11px] border-r last:border-r-0 border-white/[0.08] transition-colors cursor-pointer ${
                     selected
                       ? "bg-white text-[#050608] font-bold"
@@ -436,7 +440,7 @@ export const EngineeringCraftSection: React.FC = () => {
                 <span className="text-white/80">{layer.filename}</span>
                 <button
                   type="button"
-                  onClick={handleCopy}
+                  onClick={copyLayerSnippet}
                   className="inline-flex items-center gap-1 hover:text-white transition-colors cursor-pointer"
                 >
                   {copiedCode ? (

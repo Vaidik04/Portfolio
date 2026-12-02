@@ -269,7 +269,7 @@ export const SovereignMonolith: React.FC = () => {
           />
         </mesh>
 
-        {/* Outer Cloud Link Ring — turns crimson & dims when plug is pulled */}
+        {/* Outer Cloud Link Ring: turns crimson and dims when plug is pulled */}
         <mesh ref={cloudRingRef} rotation={[Math.PI / 2.6, 0.25, 0]}>
           <torusGeometry args={[2.35, 0.008, 12, 96]} />
           <meshBasicMaterial

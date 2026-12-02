@@ -28,11 +28,11 @@ export const AboutSovereignSection: React.FC = () => {
         {/* Left Column: Human Narrative & Principles (7 Cols) */}
         <div className="lg:col-span-7 flex flex-col gap-6 text-base sm:text-lg font-sans text-typography-secondary leading-relaxed">
           <p>
-            I&apos;m <strong className="text-white font-semibold">Vaidik Gandhi</strong>—quietly focused, restlessly curious, and happiest when I&apos;m figuring out something nobody handed me a manual for. When things get chaotic or unfamiliar, I slow down, break the problem into pieces, and stay with it until every part makes sense.
+            I&apos;m <strong className="text-white font-semibold">Vaidik Gandhi</strong>: quietly focused, restlessly curious, and happiest when I&apos;m figuring out something nobody handed me a manual for. When things get chaotic or unfamiliar, I slow down, break the problem into pieces, and stay with it until every part makes sense.
           </p>
 
           <p>
-            What drives me at 2 AM isn&apos;t hype—it&apos;s pushing past what I knew yesterday and watching software I built actually work for ordinary people around me in Bhopal, from local shopkeepers and pawnbrokers to advocates—alongside my deeper systems and AI experiments under{" "}
+            What drives me at 2 AM isn&apos;t hype. It&apos;s pushing past what I knew yesterday and watching software I built actually work for ordinary people around me in Bhopal, from local shopkeepers and pawnbrokers to advocates, alongside my deeper systems and AI experiments under{" "}
             <a
               href="https://vaidiktech.app"
               target="_blank"

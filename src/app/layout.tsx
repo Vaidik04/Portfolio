@@ -40,9 +40,9 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vaidiktech.app"),
-  title: "Vaidik Gandhi — Systems & Applied AI Engineer",
+  title: "Vaidik Gandhi | Systems & Applied AI Engineer",
   description:
-    "Personal engineering portfolio of Vaidik Gandhi (B.Tech CSE AI & ML '26). Architecting distributed multi-agent swarms, quantum-inspired routing engines, edge vision systems, and air-gapped mobile software.",
+    "Engineering portfolio of Vaidik Gandhi (B.Tech CSE AI & ML '26): distributed multi-agent swarms, quantum-inspired routing engines, edge vision systems, and air-gapped mobile software.",
   keywords: [
     "Vaidik Gandhi",
     "Systems Engineer",
@@ -64,17 +64,17 @@ export const metadata: Metadata = {
     apple: "/icon.svg",
   },
   openGraph: {
-    title: "Vaidik Gandhi — Systems & Applied AI Engineer",
+    title: "Vaidik Gandhi | Systems & Applied AI Engineer",
     description:
       "Distributed multi-agent networks, quantum-inspired optimization, edge AI, and deterministic offline-first systems.",
     url: "https://vaidiktech.app",
-    siteName: "Vaidik Gandhi — Portfolio",
+    siteName: "Vaidik Gandhi | Portfolio",
     locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vaidik Gandhi — Systems & Applied AI Engineer",
+    title: "Vaidik Gandhi | Systems & Applied AI Engineer",
     description:
       "Distributed multi-agent networks, quantum-inspired optimization, edge AI, and deterministic offline-first systems.",
   },

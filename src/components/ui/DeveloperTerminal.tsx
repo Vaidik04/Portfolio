@@ -54,7 +54,7 @@ export const DeveloperTerminal: React.FC = () => {
 
   const [inputVal, setInputVal] = useState("");
   const [history, setHistory] = useState<Array<{ type: "cmd" | "output" | "success" | "system"; text: string }>>([
-    { type: "system", text: "vaidik@kernel v5.0 — Personal Engineering Shell (LNCT '26 · Bhopal, IN)" },
+    { type: "system", text: "vaidik@kernel v5.0 | Personal Engineering Shell (LNCT '26 · Bhopal, IN)" },
     { type: "output", text: "Type 'help' for navigation & diagnostic commands, or 'whoami'." },
   ]);
 
@@ -135,7 +135,7 @@ export const DeveloperTerminal: React.FC = () => {
       case "whoami":
         newHistory.push({
           type: "output",
-          text: "Vaidik Gandhi — Systems Architect & Applied AI Engineer.\nFounder @ VaidikTech, Bhopal, India.\nB.Tech CSE (AI & ML) Lakshmi Narain College of Technology (LNCT) '26.\nCore: Distributed Swarms, Quantum-Inspired Routing, Air-Gapped Sovereign Hardware Systems.",
+          text: "Vaidik Gandhi - Systems Architect & Applied AI Engineer.\nFounder @ VaidikTech, Bhopal, India.\nB.Tech CSE (AI & ML) Lakshmi Narain College of Technology (LNCT) '26.\nCore: Distributed Swarms, Quantum-Inspired Routing, Air-Gapped Sovereign Hardware Systems.",
         });
         break;
       case "swarmos":

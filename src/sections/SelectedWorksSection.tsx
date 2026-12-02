@@ -124,17 +124,7 @@ export const SelectedWorksSection: React.FC = () => {
             return (
               <div
                 key={project.id}
-                role="button"
-                tabIndex={0}
-                onMouseEnter={() => handleSelectProject(project.id)}
-                onClick={() => handleSelectProject(project.id)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    handleSelectProject(project.id);
-                  }
-                }}
-                className={`relative group py-4 sm:py-5 px-3 sm:px-4 transition-colors cursor-pointer flex items-center justify-between gap-4 ${
+                className={`relative group flex items-center justify-between gap-3 px-3 sm:px-4 transition-colors ${
                   isSelected ? "bg-white/[0.04]" : "hover:bg-white/[0.02]"
                 }`}
               >
@@ -145,7 +135,12 @@ export const SelectedWorksSection: React.FC = () => {
                     className="absolute left-0 inset-y-2 w-[2px] bg-accent-android rounded-full"
                   />
                 )}
-                <div className="flex items-start gap-3.5 sm:gap-5 min-w-0">
+                <button
+                  type="button"
+                  onMouseEnter={() => handleSelectProject(project.id)}
+                  onClick={() => handleSelectProject(project.id)}
+                  className="flex-1 py-4 sm:py-5 text-left flex items-start gap-3.5 sm:gap-5 min-w-0 cursor-pointer focus-visible:outline-none"
+                >
                   <span
                     className={`text-xs font-mono pt-1 tabular-mono transition-colors ${
                       isSelected ? "text-accent-android font-bold" : "text-typography-faint"
@@ -172,14 +167,11 @@ export const SelectedWorksSection: React.FC = () => {
                       {project.tagline}
                     </p>
                   </div>
-                </div>
+                </button>
 
                 <Link
                   href={`/projects/${project.id}`}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    proceduralAudio.tick();
-                  }}
+                  onClick={() => proceduralAudio.tick()}
                   className={`w-8 h-8 rounded-md border flex items-center justify-center flex-shrink-0 transition-colors ${
                     isSelected
                       ? "border-accent-android/60 text-accent-android bg-accent-android/10"

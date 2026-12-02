@@ -57,7 +57,7 @@ export const HeroSection: React.FC = () => {
 
   const isDisconnected = isPlugPulled || isOffline;
 
-  const handleSelectApp = (id: "girvi" | "jewelbill" | "advokosh") => {
+  const selectShowcaseApp = (id: "girvi" | "jewelbill" | "advokosh") => {
     proceduralAudio.tick();
     setActiveAppId(id);
     const targetIdx = HERO_APPS.findIndex((a) => a.id === id);
@@ -147,10 +147,9 @@ export const HeroSection: React.FC = () => {
             transition={{ duration: 0.5, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
             className="mt-5 text-sm sm:text-base text-typography-muted font-sans leading-relaxed max-w-xl"
           >
-            I&apos;m <strong className="text-white font-semibold">Vaidik</strong>—I observe deeply, stay calm when things get chaotic, and can&apos;t leave a hard question alone until I truly understand it. Still early in my journey, building out of Bhopal with intent: figuring out problems without a manual, pushing past yesterday, and making real things work for ordinary people around me.
+            I&apos;m <strong className="text-white font-semibold">Vaidik</strong>. I observe deeply, stay calm when things get chaotic, and can&apos;t leave a hard question alone until I truly understand it. Still early in my journey, building out of Bhopal with intent: figuring out problems without a manual, pushing past yesterday, and making real things work for ordinary people around me.
           </motion.p>
 
-          {/* Flagship Apps Switcher Kept Right in Hero */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -167,7 +166,7 @@ export const HeroSection: React.FC = () => {
                   <button
                     key={app.name}
                     type="button"
-                    onClick={() => handleSelectApp(app.id)}
+                    onClick={() => selectShowcaseApp(app.id)}
                     style={isActive ? { borderColor: `${app.accent}90` } : undefined}
                     className={`relative overflow-hidden flex items-center gap-2 px-3 py-2 rounded-md border text-xs font-mono transition-colors cursor-pointer ${
                       isActive

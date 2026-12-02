@@ -188,7 +188,7 @@ export const CommandPalette: React.FC = () => {
                         {p.name}
                       </span>
                       <span className="text-typography-muted truncate text-[11px] hidden sm:inline">
-                        — {p.tagline}
+                        - {p.tagline}
                       </span>
                     </div>
                     <span className="text-[10px] px-2 py-0.5 rounded bg-white/5 text-typography-muted font-bold uppercase">

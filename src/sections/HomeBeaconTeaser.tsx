@@ -9,13 +9,20 @@ import BlurText from "@/components/reactbits/BlurText";
 
 export const HomeBeaconTeaser: React.FC = () => {
   const [copied, setCopied] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
   const directEmail = "vaidik.gandhi1@gmail.com";
 
-  const handleCopyEmail = () => {
+  const copyDirectEmail = async () => {
     proceduralAudio.tick();
-    navigator.clipboard.writeText(directEmail);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2200);
+    try {
+      await navigator.clipboard.writeText(directEmail);
+      setCopyFailed(false);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      setCopyFailed(true);
+      setTimeout(() => setCopyFailed(false), 2500);
+    }
   };
 
   return (
@@ -42,7 +49,7 @@ export const HomeBeaconTeaser: React.FC = () => {
         </h2>
 
         <p className="mt-6 text-sm sm:text-base text-typography-muted font-sans max-w-xl leading-relaxed">
-          If you&apos;re hiring for a software or AI team, building something ambitious, or want someone calm and curious in your corner—reach out.
+          If you&apos;re hiring for a software or AI team, building something ambitious, or want someone calm and curious in your corner, reach out.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -60,7 +67,7 @@ export const HomeBeaconTeaser: React.FC = () => {
           <Magnetic strength={0.2}>
             <button
               type="button"
-              onClick={handleCopyEmail}
+              onClick={copyDirectEmail}
               className="obsidian-glass inline-flex items-center gap-2 px-5 py-3.5 rounded-md border border-white/15 hover:border-white/35 text-xs font-mono text-white transition-colors cursor-pointer"
             >
               {copied ? (
@@ -68,6 +75,8 @@ export const HomeBeaconTeaser: React.FC = () => {
                   <Check className="w-3.5 h-3.5 text-accent-android" />
                   <span className="text-accent-android">Copied {directEmail}</span>
                 </>
+              ) : copyFailed ? (
+                <span className="text-rose-400">Clipboard blocked: {directEmail}</span>
               ) : (
                 <>
                   <Copy className="w-3.5 h-3.5 text-typography-muted" />

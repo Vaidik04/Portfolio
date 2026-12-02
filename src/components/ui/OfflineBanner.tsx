@@ -37,7 +37,7 @@ export const OfflineBanner: React.FC = () => {
               OFFLINE SENTINEL: AIR-GAPPED // 100% LOCAL
             </span>
             <span className="hidden md:inline text-typography-muted">
-              — Zero remote cloud dependencies. All verified architecture running in local air-gapped cache.
+              - Zero remote cloud dependencies. Local cache active.
             </span>
           </div>
         </motion.div>
