@@ -84,11 +84,11 @@ export const HeroSection: React.FC = () => {
             />
             <span className="text-white/90 font-medium">Vaidik Gandhi</span>
             <span className="text-white/25">/</span>
-            <span>Android &amp; Systems Engineer · Bhopal, IN</span>
+            <span>Systems &amp; Applied AI Engineer · Bhopal, IN</span>
           </div>
 
           <h1 className="swiss-display font-heading font-bold text-white">
-            <span className="block">Offline-first systems</span>
+            <span className="block">Systems &amp; AI</span>
             <span className="font-editorial-serif text-slate-300 tracking-[-0.01em] text-[1.04em] block mt-2">
               built to hold.
             </span>
@@ -96,9 +96,10 @@ export const HeroSection: React.FC = () => {
 
           <p className="mt-6 text-sm sm:text-base text-slate-300/90 font-sans leading-relaxed max-w-[31rem]">
             Quietly focused, restlessly curious. I&apos;m{" "}
-            <strong className="text-white font-semibold">Vaidik</strong>. I build
-            zero-network Android ledgers, exact integer paise math engines, Bluetooth
-            thermal POS tools, and encrypted P2P meshes.
+            <strong className="text-white font-semibold">Vaidik</strong>. I slow down
+            when things get messy, take complex problems apart layer by layer, and
+            build practical software across systems engineering, applied AI, web
+            platforms, and offline-first mobile.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -153,26 +154,26 @@ export const HeroSection: React.FC = () => {
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-widest text-typography-faint">
                   <span>Builder Dossier</span>
-                  <span className="text-accent-android">0 Cloud Safety Net</span>
+                  <span className="text-accent-android">38+ Documented Builds</span>
                 </div>
                 <div className="mt-1.5 text-base sm:text-lg font-heading font-bold text-white tracking-tight">
                   Vaidik Gandhi
                 </div>
                 <p className="mt-1 text-xs text-typography-muted font-sans leading-relaxed">
-                  3 shipped production Android systems, local-first cryptography, and deterministic integer arithmetic.
+                  Systems engineering, applied AI &amp; optimization, full-stack web platforms, and local-first software.
                 </p>
                 <div className="mt-3 flex flex-wrap gap-1.5 text-[10px] font-mono text-slate-300">
+                  <span className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08]">
+                    Next.js / TS
+                  </span>
                   <span className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08]">
                     Kotlin 2.0
                   </span>
                   <span className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08]">
-                    SQLCipher / Room
+                    Python / AI
                   </span>
                   <span className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08]">
-                    BLE SPP
-                  </span>
-                  <span className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08]">
-                    Nearby P2P
+                    SQLite &amp; Crypto
                   </span>
                 </div>
               </div>
