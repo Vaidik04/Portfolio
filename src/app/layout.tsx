@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Syne, Plus_Jakarta_Sans, JetBrains_Mono, Noto_Sans_Devanagari, Instrument_Serif } from "next/font/google";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { ServiceWorkerSentinel } from "@/components/offline/ServiceWorkerSentinel";
-import { DockNav } from "@/components/navbar/DockNav";
 import "./globals.css";
 
 const syne = Syne({
@@ -177,9 +176,6 @@ export default function RootLayout({
 
         {/* Real Offline Service Worker & Connectivity Sentinel */}
         <ServiceWorkerSentinel />
-
-        {/* Desktop Floating Quick-Launcher Dock */}
-        <DockNav />
 
         {children}
       </body>

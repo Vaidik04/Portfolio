@@ -60,6 +60,10 @@ export const CustomCursor: React.FC = () => {
       {activeText ? (
         <motion.div
           style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            width: "fit-content",
             x: smoothX,
             y: smoothY,
             translateX: "-50%",
@@ -68,7 +72,7 @@ export const CustomCursor: React.FC = () => {
           initial={{ opacity: 0, scale: 0.88 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-          className="obsidian-glass-strong rounded-full px-2.5 py-1 flex items-center gap-1.5"
+          className="obsidian-glass-strong rounded-full px-2.5 py-1 inline-flex w-fit items-center gap-1.5"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-accent-android" />
           <span className="text-[9px] font-mono tracking-widest text-white uppercase font-semibold whitespace-nowrap">
