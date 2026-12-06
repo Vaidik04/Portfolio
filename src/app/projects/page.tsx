@@ -179,12 +179,15 @@ export default function ProjectsPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filtered.map((project) => {
               const hasPlayStore = Boolean(project.links.playStore);
+              const hasLiveDemo = Boolean(project.links.demo);
               return (
                 <div
                   key={project.id}
                   className={`p-6 rounded-3xl bg-[#0E1118]/85 backdrop-blur-md border transition-all flex flex-col justify-between group hover:scale-[1.01] ${
                     hasPlayStore
                       ? "border-accent-android/30 hover:border-accent-android shadow-[0_0_20px_rgba(61,220,132,0.1)]"
+                      : hasLiveDemo
+                      ? "border-accent-cyan/30 hover:border-accent-cyan shadow-[0_0_20px_rgba(34,211,238,0.1)]"
                       : "border-white/10 hover:border-white/25"
                   }`}
                 >
@@ -199,7 +202,15 @@ export default function ProjectsPage() {
                           className="w-full h-full object-contain"
                         />
                       </div>
-                      <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white/5 text-typography-muted border border-white/10">
+                      <span
+                        className={`text-[10px] font-mono px-2.5 py-0.5 rounded-full border ${
+                          hasPlayStore
+                            ? "bg-accent-android/10 text-accent-android border-accent-android/30"
+                            : hasLiveDemo
+                            ? "bg-accent-cyan/10 text-accent-cyan border-accent-cyan/30"
+                            : "bg-white/5 text-typography-muted border-white/10"
+                        }`}
+                      >
                         {project.badge}
                       </span>
                     </div>
@@ -259,6 +270,17 @@ export default function ProjectsPage() {
                           title="View on Google Play"
                         >
                           <Play className="w-3.5 h-3.5 fill-current" />
+                        </a>
+                      )}
+                      {project.links.demo && (
+                        <a
+                          href={project.links.demo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-1.5 text-accent-cyan hover:brightness-125 transition-all"
+                          title="Visit Live Website"
+                        >
+                          <Radio className="w-3.5 h-3.5" />
                         </a>
                       )}
                       {project.links.github && (
@@ -331,6 +353,17 @@ export default function ProjectsPage() {
                       title="Google Play"
                     >
                       <Play className="w-3.5 h-3.5 fill-current" />
+                    </a>
+                  )}
+                  {project.links.demo && (
+                    <a
+                      href={project.links.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-1.5 text-accent-cyan hover:brightness-125 transition-all"
+                      title="Visit Live Website"
+                    >
+                      <Radio className="w-3.5 h-3.5" />
                     </a>
                   )}
                   <Link

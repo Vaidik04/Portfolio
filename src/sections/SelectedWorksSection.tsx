@@ -19,16 +19,17 @@ const FEATURED_IDS = [
   "jewelbill",
   "advokosh",
   "nodemeld",
+  "resiltrace",
+  "arthnirnay",
   "vaidiktech",
   "vaidikratnam",
   "qroute",
   "ai-disaster-sos",
-  "jarvis-ai",
 ];
 
 const CATEGORY_LABELS: Record<FilterCategory, string> = {
-  all: "All Selected (09)",
-  systems: "Systems & Mesh",
+  all: "All Selected (10)",
+  systems: "Systems & Tooling",
   ai: "AI & Optimization",
   commercial: "Shipped Products",
 };
@@ -50,7 +51,7 @@ export const SelectedWorksSection: React.FC = () => {
       return featuredProjects.filter((p) => p.category === "ai" || p.id === "qroute");
     }
     if (filter === "systems") {
-      return featuredProjects.filter((p) => p.category === "systems");
+      return featuredProjects.filter((p) => p.category === "systems" || p.category === "tools");
     }
     return featuredProjects.filter((p) => p.category === "commercial");
   }, [featuredProjects, filter]);
@@ -381,7 +382,7 @@ export const SelectedWorksSection: React.FC = () => {
       {/* Bottom Archive Gateway */}
       <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono">
         <span className="text-typography-faint">
-          Showing 09 featured works from {PROJECTS.length} documented projects (including ArthNirnay, GridCare, SkyCanvas &amp; Quantum Optimization Suite).
+          Showing 10 featured works from {PROJECTS.length} documented projects (including GridCare, SkyCanvas &amp; Quantum Optimization Suite).
         </span>
         <div className="flex flex-wrap items-center gap-4">
           <Link
