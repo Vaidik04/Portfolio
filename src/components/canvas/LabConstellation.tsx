@@ -64,7 +64,7 @@ export const LabConstellation: React.FC = () => {
         const p1 = PROJECTS[i];
         const p2 = PROJECTS[j];
         const shared = p1.techStack.filter((t) => p2.techStack.includes(t));
-        if (shared.length >= 2 || (p1.category === p2.category && Math.random() < 0.25)) {
+        if (shared.length >= 2 || (p1.category === p2.category && (i + j) % 4 === 0)) {
           linesArr.push(nodePoints[i].pos[0], nodePoints[i].pos[1], nodePoints[i].pos[2]);
           linesArr.push(nodePoints[j].pos[0], nodePoints[j].pos[1], nodePoints[j].pos[2]);
           nodePoints[i].connections.push(j);
