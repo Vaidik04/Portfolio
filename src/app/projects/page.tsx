@@ -21,7 +21,6 @@ import {
   Radio,
 } from "lucide-react";
 import { proceduralAudio } from "@/lib/proceduralAudio";
-import BlurText from "@/components/reactbits/BlurText";
 
 export default function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -31,6 +30,7 @@ export default function ProjectsPage() {
   const categories = [
     { id: "all", label: `All (${PROJECTS.length})` },
     { id: "playstore", label: `Google Play`, isSpecial: true },
+    { id: "liveweb", label: `Live Web` },
     { id: "commercial", label: `Commercial Sovereign` },
     { id: "systems", label: `Systems & Mesh` },
     { id: "ai", label: `Edge AI & Vision` },
@@ -41,6 +41,8 @@ export default function ProjectsPage() {
     let matchCat = true;
     if (selectedCategory === "playstore") {
       matchCat = Boolean(p.links.playStore);
+    } else if (selectedCategory === "liveweb") {
+      matchCat = Boolean(p.links.demo);
     } else if (selectedCategory !== "all") {
       matchCat = p.category === selectedCategory;
     }
@@ -75,7 +77,7 @@ export default function ProjectsPage() {
               01 // Full Engineering Catalog
             </div>
             <h1 className="swiss-display font-heading font-bold text-white">
-              <BlurText text="Applications & Systems" trigger="load" animateBy="words" stepDuration={0.3} blur={6} distance={14} className="inline-flex flex-wrap" />
+              Applications &amp; Systems
             </h1>
             <p className="text-typography-muted text-sm sm:text-base max-w-2xl mt-3 font-sans leading-relaxed">
               Verified production Android applications on Google Play, air-gapped wireless mesh protocols, on-device vision systems, and mathematical financial models.
@@ -141,7 +143,7 @@ export default function ProjectsPage() {
                 setSelectedCategory(cat.id);
               }}
               style={selectedCategory === cat.id ? { backgroundColor: "#3DDC84", color: "#05060A" } : {}}
-              className={`px-4 py-2 rounded-full text-xs font-mono transition-all whitespace-nowrap ${
+              className={`px-4 py-2 rounded-full text-xs font-mono transition-all whitespace-nowrap flex-shrink-0 cursor-pointer ${
                 selectedCategory === cat.id
                   ? "shadow-sm font-bold"
                   : "bg-surface-1/80 border border-border text-text-muted hover:text-text"

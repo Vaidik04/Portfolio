@@ -7,6 +7,9 @@ import { Mail, Send, Check, Copy, ArrowUpRight, Github, Linkedin, Play, Sparkles
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { useWorldStore } from "@/store/useWorldStore";
 
+const SCOPE_OPTIONS = ["Android / Local-First", "Full-Stack Web", "Applied AI / Systems", "Engineering Role"];
+const TIMELINE_OPTIONS = ["Immediate", "1-3 Months", "Exploring"];
+
 export const DeployBeaconSection: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState("");
@@ -15,6 +18,8 @@ export const DeployBeaconSection: React.FC = () => {
   const [name, setName] = useState("");
   const [emailInput, setEmailInput] = useState("");
   const [message, setMessage] = useState("");
+  const [selectedScopes, setSelectedScopes] = useState<string[]>(["Applied AI / Systems"]);
+  const [timeline, setTimeline] = useState<string>("Immediate");
 
   const { openTerminal } = useWorldStore();
   const directEmail = "vaidik.gandhi1@gmail.com";
@@ -44,12 +49,20 @@ export const DeployBeaconSection: React.FC = () => {
 
     setFormError("");
     proceduralAudio.shockwave();
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${trimmedName}`);
+    const scopeLine = selectedScopes.length > 0 ? selectedScopes.join(", ") : "General";
+    const subject = encodeURIComponent(`[${scopeLine}] Inquiry from ${trimmedName}`);
     const body = encodeURIComponent(
-      `Name: ${trimmedName}\nReply-To: ${trimmedEmail}\n\n${trimmedMessage}`
+      `Name: ${trimmedName}\nReply-To: ${trimmedEmail}\nScope: ${scopeLine}\nTimeline: ${timeline}\n\n${trimmedMessage}`
     );
     window.location.href = `mailto:${directEmail}?subject=${subject}&body=${body}`;
     setSubmitted(true);
+  };
+
+  const toggleScope = (scope: string) => {
+    proceduralAudio.tick();
+    setSelectedScopes((prev) =>
+      prev.includes(scope) ? prev.filter((s) => s !== scope) : [...prev, scope]
+    );
   };
 
   return (
@@ -239,6 +252,62 @@ export const DeployBeaconSection: React.FC = () => {
               </div>
             ) : (
               <>
+                {/* Selectable Scope Chips */}
+                <div className="flex flex-col gap-2">
+                  <span className="text-xs font-mono text-typography-muted">
+                    Scope / Focus
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {SCOPE_OPTIONS.map((scope) => {
+                      const active = selectedScopes.includes(scope);
+                      return (
+                        <button
+                          key={scope}
+                          type="button"
+                          onClick={() => toggleScope(scope)}
+                          className={`px-2.5 py-1.5 rounded-md font-mono text-[11px] border inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                            active
+                              ? "bg-accent-android/15 border-accent-android/60 text-accent-android font-semibold"
+                              : "bg-black/30 border-white/10 text-typography-muted hover:text-white hover:border-white/25"
+                          }`}
+                        >
+                          {active && <Check className="w-3 h-3" />}
+                          <span>{scope}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Timeline Chips */}
+                <div className="flex flex-col gap-2">
+                  <span className="text-xs font-mono text-typography-muted">
+                    Timeline
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {TIMELINE_OPTIONS.map((t) => {
+                      const active = timeline === t;
+                      return (
+                        <button
+                          key={t}
+                          type="button"
+                          onClick={() => {
+                            proceduralAudio.tick();
+                            setTimeline(t);
+                          }}
+                          className={`px-2.5 py-1 rounded-md font-mono text-[11px] border transition-colors cursor-pointer ${
+                            active
+                              ? "bg-[#F4F4F5] text-[#050608] border-[#F4F4F5] font-bold"
+                              : "bg-black/30 border-white/10 text-typography-muted hover:text-white"
+                          }`}
+                        >
+                          {t}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="beacon-name" className="text-xs font-mono text-typography-muted">
                     Your Name / Organization

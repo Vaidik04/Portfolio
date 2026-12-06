@@ -123,7 +123,7 @@ export default function ProjectCaseStudyPage({ params }: { params: { id: string 
                   href={project.links.playStore}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent hover:bg-accent-hover text-accent-on text-xs font-sans font-semibold tracking-wide transition-all shadow-[0_2px_14px_rgba(212,162,76,0.25)] hover:scale-[1.02]"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F4F4F5] hover:bg-white text-[#050608] text-xs font-mono font-bold tracking-wide transition-all hover:-translate-y-0.5"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
                   <span>View on Google Play</span>

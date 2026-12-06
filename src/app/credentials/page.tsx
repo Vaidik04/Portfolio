@@ -6,7 +6,6 @@ import { Navbar } from "@/components/navbar/Navbar";
 import { FooterSection } from "@/sections/FooterSection";
 import { VerifiedCredentialsSection } from "@/sections/VerifiedCredentialsSection";
 import { ArrowLeft } from "lucide-react";
-import BlurText from "@/components/reactbits/BlurText";
 import SpotlightCard from "@/components/reactbits/SpotlightCard";
 
 export default function CredentialsPage() {
@@ -30,7 +29,7 @@ export default function CredentialsPage() {
             05 // Academic Rigor &amp; IIT Certifications
           </div>
           <h1 className="swiss-display font-heading font-bold text-white">
-            <BlurText text="Verified Credentials" trigger="load" animateBy="words" stepDuration={0.3} blur={6} distance={14} className="inline-flex flex-wrap" />
+            Verified Credentials
           </h1>
           <p className="text-typography-muted text-sm sm:text-base max-w-3xl mt-4 font-sans leading-relaxed">
             Formal examinations across Java Systems Programming, Object-Oriented Software Design, Machine Learning, Data Structures, Relational Database Management Systems, and Discrete Mathematics certified by Premier Indian Institutes of Technology (IIT Kharagpur, CMI, IIT Ropar) through the Ministry of Education NPTEL initiative.

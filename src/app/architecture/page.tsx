@@ -7,7 +7,6 @@ import { FooterSection } from "@/sections/FooterSection";
 import { ArchitectureExplodedSection } from "@/sections/ArchitectureExplodedSection";
 import { EngineeringStandardsSection } from "@/sections/EngineeringStandardsSection";
 import { ArrowLeft } from "lucide-react";
-import BlurText from "@/components/reactbits/BlurText";
 import SpotlightCard from "@/components/reactbits/SpotlightCard";
 
 export default function ArchitecturePage() {
@@ -31,7 +30,7 @@ export default function ArchitecturePage() {
             03 // Systems &amp; Cryptographic Architecture
           </div>
           <h1 className="swiss-display font-heading font-bold text-white">
-            <BlurText text="Sovereign Mobile Architecture" trigger="load" animateBy="words" stepDuration={0.3} blur={6} distance={14} className="inline-flex flex-wrap" />
+            Sovereign Mobile Architecture
           </h1>
           <p className="text-typography-muted text-sm sm:text-base max-w-3xl mt-4 font-sans leading-relaxed">
             Architectural patterns, cryptographic hardening, and mathematical precision designed for Indian enterprise reliability, offline continuity, and sovereign data ownership.

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Power,
@@ -20,7 +20,8 @@ import { useWorldStore } from "@/store/useWorldStore";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { Magnetic } from "@/components/ui/Magnetic";
 import CountUp from "@/components/reactbits/CountUp";
-import SpotlightCard from "@/components/reactbits/SpotlightCard";
+import { MagicBento, BentoCell } from "@/components/reactbits/MagicBento";
+import { AnimatedList, type AnimatedListEntry } from "@/components/reactbits/AnimatedList";
 
 interface StackLayer {
   num: string;
@@ -140,17 +141,67 @@ export const EngineeringCraftSection: React.FC = () => {
   const isActuallyOffline = isPlugPulled || isOffline;
   const layer = STACK_LAYERS[activeLayer];
 
-  // Exact HSN 7113 integer paise GST calculation (1.5% CGST + 1.5% SGST)
   const basePaise = RECEIPT_PRESETS[presetIdx].basePaise;
   const halfGstPaise = Math.round((basePaise * 15) / 1000);
   const totalPaise = basePaise + halfGstPaise * 2;
   const fmtINR = (paise: number) =>
     `₹${(paise / 100).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
+  const telemetryStream: AnimatedListEntry[] = useMemo(() => {
+    if (isActuallyOffline) {
+      return [
+        {
+          id: "off-1",
+          title: "Cloud Sync: POST /api/v2/ledger/sync",
+          detail: "ERR_INTERNET_DISCONNECTED · Timed out",
+          meta: "HTTP 504",
+          tone: "rose",
+        },
+        {
+          id: "off-2",
+          title: "Room WAL Commit (Girvi Ledger)",
+          detail: "64-bit Long paise transaction atomic write",
+          meta: "1.8 ms",
+          tone: "emerald",
+        },
+        {
+          id: "off-3",
+          title: "NodeMeld P2P_CLUSTER Beacon",
+          detail: "ECDH P-256 peer relay via Wi-Fi Direct",
+          meta: "0 Cloud",
+          tone: "cyan",
+        },
+      ];
+    }
+    return [
+      {
+        id: "on-1",
+        title: "Service Worker Shell Precached",
+        detail: "Offline fallback routes ready in local cache",
+        meta: "SW OK",
+        tone: "emerald",
+      },
+      {
+        id: "on-2",
+        title: "StrongBox Keystore Enclave Verified",
+        detail: "AES-256-GCM key bound to hardware TEE",
+        meta: "64k KDF",
+        tone: "cyan",
+      },
+      {
+        id: "on-3",
+        title: "Cloud Upstream Probe (Optional)",
+        detail: "Flip Pull the Plug to simulate basement outage",
+        meta: "148 ms",
+        tone: "amber",
+      },
+    ];
+  }, [isActuallyOffline]);
+
   const toggleAirGapSimulation = () => {
     proceduralAudio.breakerThud();
     setFlickering(true);
-    setTimeout(() => setFlickering(false), 450);
+    setTimeout(() => setFlickering(false), 420);
     togglePlug();
   };
 
@@ -189,7 +240,7 @@ export const EngineeringCraftSection: React.FC = () => {
       });
       setRunningBench(false);
       proceduralAudio.shockwave();
-    }, 300);
+    }, 280);
   };
 
   const triggerThermalPrint = () => {
@@ -208,7 +259,6 @@ export const EngineeringCraftSection: React.FC = () => {
       id="engineering-craft"
       className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full z-10 pointer-events-auto border-t border-white/[0.08]"
     >
-      {/* Transient Substation Outage Flicker */}
       {flickering && (
         <div
           aria-hidden="true"
@@ -252,20 +302,14 @@ export const EngineeringCraftSection: React.FC = () => {
       </div>
 
       {/* Verified Quantitative Benchmarks Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 py-5 border-b border-white/[0.08]">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 py-6">
         {[
           { label: "Paise Ledger Drift", to: 0, suffix: " paise", detail: "64-bit Long fixed-point" },
           { label: "ESC/POS Thermal Print", to: 240, suffix: "ms", detail: "Direct Bluetooth SPP" },
           { label: "PBKDF2 Key Stretching", to: 64000, suffix: "x", detail: "StrongBox AES-256-GCM" },
           { label: "Android Network Perms", to: 0, suffix: " perms", detail: "Air-gapped manifest" },
         ].map((item) => (
-          <SpotlightCard
-            key={item.label}
-            spotlightColor="rgba(61, 220, 132, 0.14)"
-            intensity={0.12}
-            borderGlow={0.25}
-            className="!p-4 !rounded-lg !bg-[#080A0F]/80 border border-white/[0.08]"
-          >
+          <BentoCell key={item.label} className="p-4">
             <div className="text-[10px] font-mono uppercase tracking-wider text-typography-faint">
               {item.label}
             </div>
@@ -273,122 +317,207 @@ export const EngineeringCraftSection: React.FC = () => {
               <CountUp to={item.to} suffix={item.suffix} separator="," duration={1.4} />
             </div>
             <div className="text-[11px] font-mono text-typography-muted mt-0.5">{item.detail}</div>
-          </SpotlightCard>
+          </BentoCell>
         ))}
       </div>
 
-      {/* PART A: Interactive Offline Resilience Demo ("Pull the Plug") */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-white/[0.08]">
-        <div className="lg:col-span-5 py-7 lg:pr-8 flex flex-col justify-between gap-5">
-          <div>
-            <div className="flex items-center gap-2 text-[11px] font-mono text-typography-muted mb-2">
-              {isActuallyOffline ? (
-                <>
-                  <WifiOff className="w-3.5 h-3.5 text-accent-android" />
-                  <span className="text-accent-android font-bold uppercase">
-                    {isOffline ? "True Browser Offline Detected" : "Simulated Air-Gap Active"}
-                  </span>
-                </>
-              ) : (
-                <>
-                  <Wifi className="w-3.5 h-3.5 text-sky-400" />
-                  <span>Service Worker Active · Offline Shell Precached</span>
-                </>
-              )}
+      {/* Asymmetric Magic Bento Grid */}
+      <MagicBento>
+        {/* Cell 1 (7 Cols): Air-Gap Outage Simulator + AnimatedList Telemetry Feed */}
+        <BentoCell className="md:col-span-7 p-5 sm:p-6">
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-white/[0.08]">
+            <div>
+              <div className="flex items-center gap-2 text-[11px] font-mono text-typography-muted mb-1.5">
+                {isActuallyOffline ? (
+                  <>
+                    <WifiOff className="w-3.5 h-3.5 text-accent-android" />
+                    <span className="text-accent-android font-bold uppercase">
+                      {isOffline ? "True Browser Offline" : "Simulated Air-Gap Active"}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <Wifi className="w-3.5 h-3.5 text-sky-400" />
+                    <span>Service Worker Active · Offline Shell Precached</span>
+                  </>
+                )}
+              </div>
+              <h3 className="text-xl font-heading font-bold text-white tracking-tight">
+                Cloud goes down. Software doesn&apos;t.
+              </h3>
+              <p className="text-xs text-typography-muted font-sans leading-relaxed mt-1 max-w-xl">
+                Flip the breaker to watch remote SaaS APIs stall while Room WAL, NodeMeld P2P, and local StrongBox encryption keep running.
+              </p>
             </div>
-            <h3 className="text-xl sm:text-2xl font-heading font-bold text-white tracking-tight">
-              Cloud goes down. Software doesn&apos;t.
-            </h3>
-            <p className="text-xs sm:text-sm text-typography-muted font-sans leading-relaxed mt-2">
-              In concrete basements and remote field environments, network links vanish. Flip the breaker to watch remote cloud APIs time out while local NodeMeld sync, Room SQLite, and this portfolio keep running.
-            </p>
-          </div>
 
-          <div>
-            <Magnetic strength={0.28}>
+            <Magnetic strength={0.2}>
               <button
                 type="button"
                 onClick={toggleAirGapSimulation}
-                className={`inline-flex items-center gap-3 px-6 py-3 rounded-md border font-mono font-bold text-xs uppercase tracking-widest transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-md border font-mono font-bold text-[11px] uppercase tracking-wider transition-all cursor-pointer flex-shrink-0 ${
                   isActuallyOffline
-                    ? "bg-accent-android/15 border-accent-android text-accent-android shadow-[0_0_25px_rgba(61,220,132,0.2)]"
+                    ? "bg-accent-android/15 border-accent-android text-accent-android"
                     : "bg-rose-500/10 border-rose-500/50 hover:border-rose-400 text-rose-300"
                 }`}
               >
-                <Power className={`w-4 h-4 ${isActuallyOffline ? "rotate-180" : ""}`} />
-                <span>{isActuallyOffline ? "Restore Connection" : "Pull the Plug"}</span>
+                <Power className={`w-3.5 h-3.5 ${isActuallyOffline ? "rotate-180" : ""}`} />
+                <span>{isActuallyOffline ? "Restore Link" : "Pull the Plug"}</span>
               </button>
             </Magnetic>
           </div>
-        </div>
 
-        {/* Live Telemetry Comparison Columns */}
-        <div className="lg:col-span-7 lg:border-l border-t lg:border-t-0 border-white/[0.08] grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
-          <div className="p-6 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider mb-3">
-                <span className="text-typography-faint">Cloud-Dependent SaaS</span>
-                <span className={isActuallyOffline ? "text-rose-400 font-bold" : "text-typography-muted"}>
-                  {isActuallyOffline ? "HTTP 504 TIMEOUT" : "148ms RTT"}
-                </span>
-              </div>
-              <div className="p-3.5 rounded-md bg-[#080A0F] border border-white/[0.06] font-mono text-[11px] space-y-2">
-                <div className="text-typography-faint border-b border-white/[0.06] pb-1.5">
-                  POST /api/v2/ledger/sync
-                </div>
-                {isActuallyOffline ? (
-                  <>
-                    <div className="flex items-center gap-2 text-rose-400">
-                      <XCircle className="w-3.5 h-3.5 flex-shrink-0" />
-                      <span>ERR_INTERNET_DISCONNECTED</span>
-                    </div>
-                    <div className="text-rose-300/80 text-[10px]">
-                      Transaction blocked; billing &amp; field operations halted.
-                    </div>
-                  </>
-                ) : (
-                  <div className="flex items-center gap-2 text-typography-muted">
-                    <RefreshCw className="w-3 h-3 animate-spin text-sky-400" />
-                    <span>Waiting on AWS ap-south-1...</span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4 font-mono text-[11px]">
+            <div className="p-3 rounded-lg bg-[#050608] border border-white/[0.06] flex items-center justify-between">
+              <span className="text-typography-faint">Cloud SaaS</span>
+              <span className={`inline-flex items-center gap-1.5 ${isActuallyOffline ? "text-rose-400 font-bold" : "text-sky-400"}`}>
+                {isActuallyOffline ? <XCircle className="w-3.5 h-3.5" /> : <RefreshCw className="w-3 h-3 animate-spin" />}
+                <span>{isActuallyOffline ? "HTTP 504 · Halted" : "148ms RTT"}</span>
+              </span>
+            </div>
+            <div className="p-3 rounded-lg bg-[#050608] border border-accent-android/25 flex items-center justify-between">
+              <span className="text-typography-faint">Sovereign Runtime</span>
+              <span className="inline-flex items-center gap-1.5 text-accent-android font-bold">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>0ms Local WAL</span>
+              </span>
+            </div>
+          </div>
+
+          <AnimatedList items={telemetryStream} maxHeight="195px" />
+        </BentoCell>
+
+        {/* Cell 2 (5 Cols): Prover A — 10,000-Op Float Drift vs Long Paise */}
+        <BentoCell className="md:col-span-5 p-5 sm:p-6 justify-between">
+          <div>
+            <div className="text-[10px] font-mono uppercase tracking-widest text-accent-android mb-1.5">
+              Prover A // Deterministic Math
+            </div>
+            <h3 className="text-lg font-heading font-bold text-white">
+              Float Drift vs. 64-bit Long Paise
+            </h3>
+            <p className="text-xs text-typography-muted font-sans mt-1.5 leading-relaxed">
+              Execute 10,000 high-frequency ₹19.99 additions directly in-browser to compare IEEE 754 drift against integer paise exactness.
+            </p>
+
+            <button
+              type="button"
+              onClick={runMathProver}
+              disabled={runningBench}
+              className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-md bg-accent-android text-[#050608] font-mono font-bold text-[11px] uppercase tracking-wider hover:brightness-110 transition-all cursor-pointer"
+            >
+              {runningBench ? (
+                <>
+                  <RefreshCw className="w-3 h-3 animate-spin" />
+                  <span>Running 10k ops...</span>
+                </>
+              ) : (
+                <>
+                  <Play className="w-3 h-3 fill-current" />
+                  <span>Run 10k Ops Test</span>
+                </>
+              )}
+            </button>
+          </div>
+
+          <div className="mt-5 p-4 rounded-xl bg-[#050608] border border-white/[0.08] font-mono text-[11px] space-y-2.5 tabular-mono">
+            {benchResult ? (
+              <>
+                <div>
+                  <div className="flex justify-between text-typography-faint mb-1">
+                    <span>IEEE 754 Float64</span>
+                    <span className="text-rose-400">{benchResult.floatTotal}</span>
                   </div>
-                )}
+                  <div className="h-1.5 w-full rounded-full bg-white/[0.05] overflow-hidden">
+                    <div className="h-full w-[94%] bg-rose-400/80 rounded-full" />
+                  </div>
+                </div>
+                <div>
+                  <div className="flex justify-between text-white font-bold mb-1">
+                    <span>64-bit Long Paise</span>
+                    <span className="text-accent-android">{benchResult.longTotal}</span>
+                  </div>
+                  <div className="h-1.5 w-full rounded-full bg-white/[0.05] overflow-hidden">
+                    <div className="h-full w-full bg-accent-android rounded-full" />
+                  </div>
+                </div>
+                <div className="pt-2 border-t border-white/[0.06] text-[10px] flex justify-between">
+                  <span className="text-accent-android">PASS · 0 Paise Drift</span>
+                  <span className="text-rose-400">Float Err: {benchResult.driftPaise}p</span>
+                </div>
+              </>
+            ) : (
+              <div className="text-typography-faint text-[11px] leading-relaxed">
+                Expected exact sum: ₹1,99,900.00. Click Run to inspect live divergence.
               </div>
+            )}
+          </div>
+        </BentoCell>
+
+        {/* Cell 3 (5 Cols): Prover B — HSN 7113 Split GST & 240ms ESC/POS Tape */}
+        <BentoCell className="md:col-span-5 p-5 sm:p-6 justify-between" accent="rgba(245, 194, 107, 0.2)">
+          <div>
+            <div className="text-[10px] font-mono uppercase tracking-widest text-[#F5C26B] mb-1.5">
+              Prover B // Hardware POS
             </div>
-            <div className="mt-3 text-[11px] font-mono text-typography-faint">
-              Outage state: <span className={isActuallyOffline ? "text-rose-400" : "text-white"}>{isActuallyOffline ? "Halted" : "Online"}</span>
+            <h3 className="text-lg font-heading font-bold text-white">
+              HSN 7113 &amp; 240ms ESC/POS
+            </h3>
+
+            <div className="flex items-center gap-1.5 mt-3">
+              {RECEIPT_PRESETS.map((p, idx) => (
+                <button
+                  key={p.label}
+                  type="button"
+                  onClick={() => {
+                    proceduralAudio.tick();
+                    setPresetIdx(idx);
+                  }}
+                  className={`px-2.5 py-1 rounded text-[10px] font-mono border cursor-pointer transition-colors ${
+                    presetIdx === idx
+                      ? "bg-[#F4F4F5] text-[#050608] border-[#F4F4F5] font-bold"
+                      : "border-white/10 text-typography-muted hover:text-white"
+                  }`}
+                >
+                  {p.label}
+                </button>
+              ))}
             </div>
+
+            <button
+              type="button"
+              onClick={triggerThermalPrint}
+              disabled={printingReceipt}
+              className="mt-3 inline-flex items-center gap-2 px-3.5 py-2 rounded-md border border-[#F5C26B]/50 bg-[#F5C26B]/10 hover:bg-[#F5C26B]/20 text-[#F5C26B] font-mono font-bold text-[11px] uppercase tracking-wider transition-all cursor-pointer"
+            >
+              <Printer className="w-3.5 h-3.5" />
+              <span>{printingReceipt ? "Spooling 58mm..." : "Print 240ms Receipt"}</span>
+            </button>
           </div>
 
-          <div className="p-6 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider mb-3">
-                <span className="text-typography-faint">Local Sovereign Runtime</span>
-                <span className="text-accent-android font-bold">0ms LOCAL I/O</span>
-              </div>
-              <div className="p-3.5 rounded-md bg-[#080A0F] border border-accent-android/25 font-mono text-[11px] space-y-2">
-                <div className="text-typography-faint border-b border-white/[0.06] pb-1.5">
-                  ROOM WAL · SWARM P2P · STRONGBOX
-                </div>
-                <div className="flex items-center gap-2 text-accent-android">
-                  <CheckCircle2 className="w-3.5 h-3.5 flex-shrink-0" />
-                  <span>Committed locally on device silicon</span>
-                </div>
-                <div className="text-typography-muted text-[10px]">
-                  0 KB outbound telemetry · Service Worker active.
-                </div>
-              </div>
+          <div className="mt-5 p-3.5 rounded-xl bg-[#050608] border border-white/[0.08] font-mono text-[10px] space-y-1.5 tabular-mono text-typography-muted">
+            <div className="flex justify-between text-white font-bold border-b border-dashed border-white/15 pb-1.5">
+              <span>JEWELBILL ESC/POS</span>
+              <span className={receiptPrinted ? "text-accent-android" : ""}>
+                {receiptPrinted ? "240ms OK" : "58mm SPP"}
+              </span>
             </div>
-            <div className="mt-3 text-[11px] font-mono text-typography-faint">
-              Outage state: <span className="text-accent-android">100% Operational</span>
+            <div className="flex justify-between">
+              <span>Taxable ({RECEIPT_PRESETS[presetIdx].label}):</span>
+              <span className="text-white">{fmtINR(basePaise)}</span>
+            </div>
+            <div className="flex justify-between">
+              <span>CGST (1.5%) + SGST (1.5%):</span>
+              <span>{fmtINR(halfGstPaise)} × 2</span>
+            </div>
+            <div className="flex justify-between text-[#F5C26B] font-bold pt-1.5 border-t border-dashed border-white/15">
+              <span>NET PAYABLE:</span>
+              <span>{fmtINR(totalPaise)}</span>
             </div>
           </div>
-        </div>
-      </div>
+        </BentoCell>
 
-      {/* PART B: 5-Layer Stack + Live Math Prover + Thermal ESC/POS Simulator */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-white/[0.08]">
-        {/* Left 6 Cols: 5-Layer Architecture & Real Code */}
-        <div className="lg:col-span-6 py-7 lg:pr-8">
+        {/* Cell 4 (7 Cols): 5-Layer Cryptographic & Systems Stack Inspector */}
+        <BentoCell className="md:col-span-7 p-5 sm:p-6">
           <div className="flex items-center justify-between mb-3.5">
             <span className="text-[11px] font-mono uppercase tracking-widest text-typography-muted">
               5-Layer Cryptographic &amp; Systems Stack
@@ -412,8 +541,8 @@ export const EngineeringCraftSection: React.FC = () => {
                   onClick={() => selectStackLayer(idx)}
                   className={`py-2 px-2 text-center font-mono text-[11px] border-r last:border-r-0 border-white/[0.08] transition-colors cursor-pointer ${
                     selected
-                      ? "bg-white text-[#050608] font-bold"
-                      : "bg-[#080A0F] text-typography-muted hover:text-white"
+                      ? "bg-[#F4F4F5] text-[#050608] font-bold"
+                      : "bg-[#050608] text-typography-muted hover:text-white"
                   }`}
                 >
                   L{item.num}
@@ -422,169 +551,43 @@ export const EngineeringCraftSection: React.FC = () => {
             })}
           </div>
 
-          <div className="space-y-3">
-            <div>
-              <div className="flex items-center justify-between flex-wrap gap-2">
-                <h4 className="text-lg font-heading font-bold text-white">
-                  {layer.num} · {layer.name}
-                </h4>
-                <span className="text-[11px] font-mono text-accent-android">{layer.tech}</span>
-              </div>
-              <p className="text-xs sm:text-sm text-typography-muted font-sans mt-1 leading-relaxed">
-                {layer.summary}
-              </p>
-            </div>
-
-            <div className="rounded-md border border-white/[0.08] bg-[#080A0F] overflow-hidden">
-              <div className="flex items-center justify-between px-4 py-2 border-b border-white/[0.06] text-[11px] font-mono text-typography-faint">
-                <span className="text-white/80">{layer.filename}</span>
-                <button
-                  type="button"
-                  onClick={copyLayerSnippet}
-                  className="inline-flex items-center gap-1 hover:text-white transition-colors cursor-pointer"
-                >
-                  {copiedCode ? (
-                    <>
-                      <Check className="w-3 h-3 text-accent-android" />
-                      <span className="text-accent-android">Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
-              </div>
-              <pre className="p-4 text-[11px] font-mono leading-relaxed text-sky-300/90 overflow-x-auto">
-                <code>{layer.code}</code>
-              </pre>
-            </div>
+          <div className="flex items-center justify-between flex-wrap gap-2 mb-1">
+            <h4 className="text-base sm:text-lg font-heading font-bold text-white">
+              {layer.num} · {layer.name}
+            </h4>
+            <span className="text-[11px] font-mono text-accent-android">{layer.tech}</span>
           </div>
-        </div>
+          <p className="text-xs text-typography-muted font-sans leading-relaxed mb-3">
+            {layer.summary}
+          </p>
 
-        {/* Right 6 Cols: Live 10k-Op Float Drift Prover + Thermal ESC/POS Receipt Simulator */}
-        <div className="lg:col-span-6 lg:border-l border-t lg:border-t-0 border-white/[0.08] py-7 lg:pl-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {/* Prover 1: 10,000-Tx Integer Math */}
-          <div className="flex flex-col justify-between">
-            <div>
-              <div className="text-[10px] font-mono uppercase tracking-widest text-accent-android mb-1.5">
-                Prover A // Integer Math
-              </div>
-              <h4 className="text-base font-heading font-bold text-white">
-                Float Drift vs. Long Paise
-              </h4>
-              <p className="text-xs text-typography-muted font-sans mt-1 leading-relaxed">
-                Run 10,000 live iterations to verify zero-allocation integer paise math against IEEE 754 float error.
-              </p>
-
+          <div className="rounded-lg border border-white/[0.08] bg-[#050608] overflow-hidden mt-auto">
+            <div className="flex items-center justify-between px-4 py-2 border-b border-white/[0.06] text-[11px] font-mono text-typography-faint">
+              <span className="text-white/80">{layer.filename}</span>
               <button
                 type="button"
-                onClick={runMathProver}
-                disabled={runningBench}
-                className="btn-chrome-sweep mt-3.5 inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-accent-android text-[#050608] font-mono font-bold text-[11px] uppercase tracking-wider hover:brightness-110 transition-all cursor-pointer"
+                onClick={copyLayerSnippet}
+                className="inline-flex items-center gap-1 hover:text-white transition-colors cursor-pointer"
               >
-                {runningBench ? (
+                {copiedCode ? (
                   <>
-                    <RefreshCw className="w-3 h-3 animate-spin" />
-                    <span>Running...</span>
+                    <Check className="w-3 h-3 text-accent-android" />
+                    <span className="text-accent-android">Copied</span>
                   </>
                 ) : (
                   <>
-                    <Play className="w-3 h-3 fill-current" />
-                    <span>Run 10k Ops Test</span>
+                    <Copy className="w-3 h-3" />
+                    <span>Copy</span>
                   </>
                 )}
               </button>
-
-              <div className="mt-3.5 p-3 rounded-md bg-[#080A0F] border border-white/[0.08] font-mono text-[11px] space-y-1.5 tabular-mono">
-                {benchResult ? (
-                  <>
-                    <div className="flex justify-between gap-2">
-                      <span className="text-typography-faint">Float64:</span>
-                      <span className="text-rose-400">{benchResult.floatTotal}</span>
-                    </div>
-                    <div className="flex justify-between gap-2 font-bold">
-                      <span className="text-white">Paise:</span>
-                      <span className="text-accent-android">{benchResult.longTotal}</span>
-                    </div>
-                    <div className="pt-1.5 border-t border-white/[0.06] text-[10px] text-accent-android flex justify-between">
-                      <span>PASS · 0.0000%</span>
-                      <span className="text-rose-400">Err: {benchResult.driftPaise}p</span>
-                    </div>
-                  </>
-                ) : (
-                  <div className="text-typography-faint text-[10px] leading-relaxed">
-                    10,000 × ₹19.99 expected = ₹1,99,900.00. Click Run to inspect live divergence.
-                  </div>
-                )}
-              </div>
             </div>
+            <pre className="p-4 text-[11px] font-mono leading-relaxed text-sky-300/90 overflow-x-auto">
+              <code>{layer.code}</code>
+            </pre>
           </div>
-
-          {/* Prover 2: HSN 7113 Split GST + 240ms Thermal ESC/POS Tape */}
-          <div className="flex flex-col justify-between sm:border-l sm:border-white/[0.08] sm:pl-6">
-            <div>
-              <div className="text-[10px] font-mono uppercase tracking-widest text-[#F5C26B] mb-1.5">
-                Prover B // Thermal POS
-              </div>
-              <h4 className="text-base font-heading font-bold text-white">
-                HSN 7113 &amp; 240ms ESC/POS
-              </h4>
-
-              <div className="flex items-center gap-1.5 mt-2">
-                {RECEIPT_PRESETS.map((p, idx) => (
-                  <button
-                    key={p.label}
-                    type="button"
-                    onClick={() => {
-                      proceduralAudio.tick();
-                      setPresetIdx(idx);
-                    }}
-                    className={`px-2 py-1 rounded text-[10px] font-mono border cursor-pointer ${
-                      presetIdx === idx
-                        ? "bg-white text-[#050608] border-white font-bold"
-                        : "border-white/10 text-typography-muted hover:text-white"
-                    }`}
-                  >
-                    {p.label}
-                  </button>
-                ))}
-              </div>
-
-              <button
-                type="button"
-                onClick={triggerThermalPrint}
-                disabled={printingReceipt}
-                className="mt-3 inline-flex items-center gap-2 px-3.5 py-2 rounded-md border border-[#F5C26B]/50 bg-[#F5C26B]/10 hover:bg-[#F5C26B]/20 text-[#F5C26B] font-mono font-bold text-[11px] uppercase tracking-wider transition-all cursor-pointer"
-              >
-                <Printer className="w-3 h-3" />
-                <span>{printingReceipt ? "Spooling 58mm..." : "Print 240ms Receipt"}</span>
-              </button>
-
-              {/* Compact 58mm Thermal Strip */}
-              <div className="mt-3.5 p-3 rounded-md bg-[#0E1117] border border-white/[0.08] font-mono text-[10px] space-y-1 tabular-mono text-typography-muted">
-                <div className="flex justify-between text-white font-bold border-b border-dashed border-white/15 pb-1">
-                  <span>JEWELBILL ESC/POS</span>
-                  <span>{receiptPrinted ? "240ms OK" : "58mm SPP"}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Taxable ({RECEIPT_PRESETS[presetIdx].label}):</span>
-                  <span className="text-white">{fmtINR(basePaise)}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>CGST (1.5%) + SGST (1.5%):</span>
-                  <span>{fmtINR(halfGstPaise)} × 2</span>
-                </div>
-                <div className="flex justify-between text-[#F5C26B] font-bold pt-1 border-t border-dashed border-white/15">
-                  <span>NET PAYABLE:</span>
-                  <span>{fmtINR(totalPaise)}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+        </BentoCell>
+      </MagicBento>
     </section>
   );
 };

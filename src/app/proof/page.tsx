@@ -6,7 +6,6 @@ import { Navbar } from "@/components/navbar/Navbar";
 import { FooterSection } from "@/sections/FooterSection";
 import { LiveProofSection } from "@/sections/LiveProofSection";
 import { ArrowLeft, Cpu, ShieldCheck, Zap, Printer, Scale } from "lucide-react";
-import BlurText from "@/components/reactbits/BlurText";
 import SpotlightCard from "@/components/reactbits/SpotlightCard";
 
 export default function ProofPage() {
@@ -61,7 +60,7 @@ export default function ProofPage() {
             06 // Telemetry &amp; Deterministic Proof
           </div>
           <h1 className="swiss-display font-heading font-bold text-white">
-            <BlurText text="Live Proof & Benchmarks" trigger="load" animateBy="words" stepDuration={0.3} blur={6} distance={14} className="inline-flex flex-wrap" />
+            Live Proof &amp; Benchmarks
           </h1>
           <p className="text-typography-muted text-sm sm:text-base max-w-3xl mt-4 font-sans leading-relaxed">
             Software built for Indian enterprise trades must perform under real-world pressure. Inspect live interactive simulators, cryptographic hooks, and zero-drift arithmetic benchmarks.

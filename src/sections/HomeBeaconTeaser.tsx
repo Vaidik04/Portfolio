@@ -5,7 +5,6 @@ import Link from "next/link";
 import { Check, Copy, ArrowRight, Github, Linkedin, Play } from "lucide-react";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { Magnetic } from "@/components/ui/Magnetic";
-import BlurText from "@/components/reactbits/BlurText";
 
 export const HomeBeaconTeaser: React.FC = () => {
   const [copied, setCopied] = useState(false);
@@ -36,16 +35,7 @@ export const HomeBeaconTeaser: React.FC = () => {
         </div>
 
         <h2 className="swiss-heading font-heading font-bold text-white max-w-3xl">
-          <BlurText
-            text="Always up for hard problems and honest conversations."
-            trigger="view"
-            animateBy="words"
-            delay={45}
-            stepDuration={0.3}
-            blur={6}
-            distance={14}
-            className="inline-flex flex-wrap"
-          />
+          Always up for hard problems and honest conversations.
         </h2>
 
         <p className="mt-6 text-sm sm:text-base text-typography-muted font-sans max-w-xl leading-relaxed">

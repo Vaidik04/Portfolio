@@ -1,8 +1,13 @@
 "use client";
 
 import React, { useEffect } from "react";
+import dynamic from "next/dynamic";
 import Lenis from "lenis";
-import { WorldCanvas } from "@/components/canvas/WorldCanvas";
+
+const DynamicWorldCanvas = dynamic(
+  () => import("@/components/canvas/WorldCanvas").then((m) => m.WorldCanvas),
+  { ssr: false }
+);
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import { OfflineBanner } from "@/components/ui/OfflineBanner";
 import { DeveloperTerminal } from "@/components/ui/DeveloperTerminal";
@@ -22,7 +27,8 @@ import { useWorldStore } from "@/store/useWorldStore";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 
 export default function Home() {
-  const { setScrollProgress, setScrollVelocity, setActiveSection, displayMode } = useWorldStore();
+  const { setScrollProgress, setScrollVelocity, setActiveSection, displayMode, manualExploded, scrollProgress } =
+    useWorldStore();
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -74,9 +80,9 @@ export default function Home() {
 
   return (
     <>
-      {/* 1. Unified 3D World Stage (Unmounted cleanly in Fast 2D Mode) */}
-      {displayMode === "experience" ? (
-        <WorldCanvas />
+      {/* 1. Unified 3D World Stage (Lazy-loaded on demand in 3D mode) */}
+      {displayMode === "experience" && (manualExploded || scrollProgress > 0.86) ? (
+        <DynamicWorldCanvas />
       ) : (
         <div
           aria-hidden="true"

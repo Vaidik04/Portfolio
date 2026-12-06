@@ -215,3 +215,54 @@ body {
     display: none;
   }
 }
+
+/* Matte Carbon Bento Surface */
+.obsidian-card {
+  background: var(--surface-1);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.22s var(--ease-editorial), background-color 0.22s var(--ease-editorial);
+}
+
+.obsidian-card:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Mobile Horizontal Scroll-Snap Rail */
+.scroll-snap-rail {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.scroll-snap-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes flowing-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-flowing-marquee {
+  animation: flowing-marquee 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flowing-marquee {
+    animation: none;
+  }
+}

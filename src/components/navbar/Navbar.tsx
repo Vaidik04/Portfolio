@@ -29,7 +29,7 @@ export const Navbar: React.FC = () => {
   const [localTime, setLocalTime] = useState("");
   const lastScrollY = useRef(0);
   const pathname = usePathname();
-  const { soundEnabled, toggleSound, openTerminal, setPaletteOpen, displayMode, setDisplayMode } = useWorldStore();
+  const { soundEnabled, toggleSound, openTerminal, setPaletteOpen, displayMode, setDisplayMode, scrollProgress } = useWorldStore();
 
   useEffect(() => {
     const updateTime = () => {
@@ -244,6 +244,13 @@ export const Navbar: React.FC = () => {
             </button>
           </div>
         </div>
+
+        {/* 1.5px Scroll Progress Thread */}
+        <div
+          aria-hidden="true"
+          className="h-[1.5px] w-full bg-gradient-to-r from-accent-android via-sky-400 to-accent-violet origin-left transition-transform duration-75"
+          style={{ transform: `scaleX(${Math.max(0, Math.min(1, scrollProgress))})` }}
+        />
       </header>
 
       {/* Mobile / Tablet Editorial Drawer */}
@@ -272,6 +279,18 @@ export const Navbar: React.FC = () => {
           </div>
 
           <div className="pt-6 flex flex-col gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                proceduralAudio.tick();
+                setMobileMenuOpen(false);
+                setPaletteOpen(true);
+              }}
+              className="w-full py-3 rounded-md border border-white/15 bg-white/[0.03] text-white font-mono text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <Command className="w-3.5 h-3.5 text-accent-android" />
+              <span>Search Portfolio (⌘K)</span>
+            </button>
             <Link
               href="/contact"
               onClick={handleNavClick}

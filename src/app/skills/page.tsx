@@ -6,7 +6,6 @@ import { Navbar } from "@/components/navbar/Navbar";
 import { FooterSection } from "@/sections/FooterSection";
 import { TechStackSection } from "@/sections/TechStackSection";
 import { ArrowLeft } from "lucide-react";
-import BlurText from "@/components/reactbits/BlurText";
 
 export default function SkillsPage() {
   return (
@@ -27,7 +26,7 @@ export default function SkillsPage() {
             04 // Technical Capabilities
           </div>
           <h1 className="swiss-display font-heading font-bold text-white">
-            <BlurText text="Engineering Stack & Architecture" trigger="load" animateBy="words" stepDuration={0.3} blur={6} distance={14} className="inline-flex flex-wrap" />
+            Engineering Stack &amp; Architecture
           </h1>
           <p className="text-typography-muted text-sm sm:text-base max-w-3xl mt-4 font-sans leading-relaxed">
             Native Android performance, hardware-grade database encryption, air-gapped wireless mesh clustering, computer vision pipelines, and mathematical precision across production, systems, and research projects.
