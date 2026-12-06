@@ -66,13 +66,13 @@ export const FlowingMenu: React.FC<FlowingMenuProps> = ({ items, className = "" 
             {/* Hover Marquee Overlay */}
             <div
               aria-hidden="true"
-              className={`absolute inset-0 flex items-center bg-[#F4F4F5] text-[#050608] transition-all duration-200 pointer-events-none ${
+              className={`absolute inset-0 overflow-hidden flex items-center bg-[#F4F4F5] text-[#050608] transition-all duration-200 pointer-events-none ${
                 isHovered ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
               }`}
             >
-              <div className="flex items-center whitespace-nowrap animate-flowing-marquee font-mono text-xs sm:text-sm font-bold uppercase tracking-wider">
+              <div className="flex w-max shrink-0 items-center whitespace-nowrap animate-flowing-marquee font-mono text-xs sm:text-sm font-bold uppercase tracking-wider">
                 {[0, 1, 2, 3].map((copy) => (
-                  <span key={copy} className="inline-flex items-center gap-4 px-4">
+                  <span key={copy} className="inline-flex shrink-0 items-center gap-4 px-5">
                     <span>{item.label}</span>
                     <span
                       className="w-1.5 h-1.5 rounded-full"
