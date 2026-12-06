@@ -63,6 +63,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: "OWASP MASVS Mobile Security L2", level: "Advanced", highlight: "Zero-Network Audited Builds" },
       { name: "Google Play Console", level: "Proficient", highlight: "Live Commercial App Distribution" },
       { name: "Git & GitHub CI/CD", level: "Expert", highlight: "120+ Public/Private Repositories" },
+      { name: "ADB Fault Injection & ResilTrace", level: "Advanced", highlight: "Offline, Lifecycle & Doze Verification" },
       { name: "Docker & Linux Virtualization", level: "Proficient", highlight: "Containerized Microservice Environments" },
     ],
   },
@@ -85,6 +86,7 @@ export const MARQUEE_TECH = [
   "FastAPI 0.115+",
   "Google Nearby Mesh",
   "WorkManager 2.9+",
+  "ResilTrace CLI",
   "PostgreSQL 16+",
   "Google Play Console",
 ];

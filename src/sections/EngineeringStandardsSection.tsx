@@ -112,6 +112,36 @@ val MIGRATION_2_3 = object : Migration(2, 3) {
       "[SUCCESS] Google Play automated migration suite passed with 100% data integrity.",
     ],
   },
+  {
+    title: "ResilTraceProbe.kt",
+    app: "ResilTrace · Debug-Only Recovery Verification",
+    description:
+      "Exposes Room database and sync-outbox invariants over ADB `content call` without opening TCP sockets. Enforces `FLAG_DEBUGGABLE` at runtime so release APKs refuse instrumentation.",
+    code: `open class ResilTraceProbeProvider : ContentProvider() {
+    override fun call(method: String, arg: String?, extras: Bundle?): Bundle {
+        val ctx = context ?: throw IllegalStateException("Context unavailable")
+        val isDebuggable = (ctx.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        if (!isDebuggable) {
+            throw SecurityException("ResilTraceProbe refuses non-debuggable builds.")
+        }
+
+        val handler = ResilTraceProbeRegistry.handler
+            ?: throw IllegalStateException("No StateProbeHandler registered.")
+
+        val responseJson = when (method) {
+            "inspect_state" -> handler.inspectState(clientId).toJsonString()
+            else -> throw IllegalArgumentException("Unsupported probe method: $method")
+        }
+        return Bundle().apply { putString("resiltrace_json", responseJson) }
+    }
+}`,
+    testOutput: [
+      "[STEP 1/3] fault.inject(offline, airplane_disconnect) -> Room outbox.pendingCount == 1 verified",
+      "[STEP 2/3] app.restart(force_stop_and_launch) + fault.restore(offline) -> CleanupStack armed",
+      "[STEP 3/3] wait_for(outbox.pendingCount == 0) & backend_fixture.countByClientId == 1",
+      "[PASS] Exit code 0: Recovery verified. Evidence written to report.html & result.json.",
+    ],
+  },
 ];
 
 export const EngineeringStandardsSection: React.FC = () => {
