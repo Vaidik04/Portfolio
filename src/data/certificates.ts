@@ -18,26 +18,25 @@ export interface Certificate {
 
 export const CERTIFICATES: Certificate[] = [
   {
-    id: "nptel-java",
-    title: "Programming in Java",
-    issuer: "NPTEL - IIT Kharagpur (Ministry of Education)",
+    id: "nptel-discrete-math",
+    title: "Discrete Mathematics",
+    issuer: "NPTEL - IIT Ropar (Ministry of Education)",
     category: "nptel",
     date: "Jul - Oct 2026",
-    score: "69% (Elite)",
-    badge: "Elite Certificate",
+    score: "87% (Elite + Silver)",
+    badge: "Elite Silver",
     credits: "4 Credits Recommended",
-    credentialId: "NPTEL26CS153S1252600961",
-    fileUrl: "/certificates/Programming In Java.pdf",
+    credentialId: "NPTEL26CS137S252600760",
+    fileUrl: "/certificates/Discrete Mathematics.pdf",
     fileType: "pdf",
     skillsLearned: [
-      "Java 21 & JVM Internal Architecture",
-      "Multithreading & Concurrency Control",
-      "Socket Programming & Raw Byte Streams",
-      "Java Collections Framework & Generics",
-      "Robust OOP Exception Architectures",
-      "Bluetooth ESC/POS Thermal Protocol Foundations"
+      "Propositional & Predicate Logic",
+      "Graph Theory & Planarity",
+      "Combinatorics & Pigeonhole Principle",
+      "Recurrence Relations & Generating Functions",
+      "Set Theory & Boolean Algebra"
     ],
-    description: "12-week comprehensive examination certified with Elite distinction by IIT Kharagpur (69%). Covers multithreaded concurrency, socket I/O streams, JVM bytecode mechanics, and collections — the exact systems foundation powering JewelBill's direct 240ms Bluetooth ESC/POS raw socket printing engine."
+    description: "12-week course on proof techniques, Eulerian and Hamiltonian graphs, combinatorics, recurrence relations, and Boolean algebra certified with Elite Silver distinction by IIT Ropar."
   },
   {
     id: "nptel-oops",
@@ -61,6 +60,28 @@ export const CERTIFICATES: Certificate[] = [
     description: "12-week course on OOP fundamentals, operator overloading, virtual tables, inheritance hierarchies, and memory allocation certified by IIT Kharagpur."
   },
   {
+    id: "nptel-java",
+    title: "Programming in Java",
+    issuer: "NPTEL - IIT Kharagpur (Ministry of Education)",
+    category: "nptel",
+    date: "Jul - Oct 2026",
+    score: "69% (Elite)",
+    badge: "Elite Certificate",
+    credits: "4 Credits Recommended",
+    credentialId: "NPTEL26CS153S1252600961",
+    fileUrl: "/certificates/Programming In Java.pdf",
+    fileType: "pdf",
+    skillsLearned: [
+      "Java 21 & JVM Internal Architecture",
+      "Multithreading & Concurrency Control",
+      "Socket Programming & Raw Byte Streams",
+      "Java Collections Framework & Generics",
+      "Robust OOP Exception Architectures",
+      "Bluetooth ESC/POS Thermal Protocol Foundations"
+    ],
+    description: "12-week comprehensive examination certified with Elite distinction by IIT Kharagpur (69%). Covers multithreaded concurrency, socket I/O streams, JVM bytecode mechanics, and collections — the exact systems foundation powering JewelBill's direct 240ms Bluetooth ESC/POS raw socket printing engine."
+  },
+  {
     id: "nptel-ml",
     title: "Introduction to Machine Learning",
     issuer: "NPTEL - IIT Kharagpur",
@@ -80,27 +101,6 @@ export const CERTIFICATES: Certificate[] = [
       "Dimensionality Reduction (PCA)"
     ],
     description: "12-week course covering regression models, gradient descent optimization, classification trees, neural networks, and dimensionality reduction certified by IIT Kharagpur."
-  },
-  {
-    id: "nptel-dsa-python",
-    title: "Programming, Data Structures and Algorithms Using Python",
-    issuer: "NPTEL - Chennai Mathematical Institute (CMI)",
-    category: "nptel",
-    date: "Jan - Mar 2026",
-    score: "52% (Certified)",
-    badge: "Core DSA",
-    credits: "3 Credits Recommended",
-    credentialId: "NPTEL26CS79S352800281",
-    fileUrl: "/certificates/Programming, Data Structures and Algorithms.pdf",
-    fileType: "pdf",
-    skillsLearned: [
-      "Algorithm Complexity (Big-O)",
-      "Sorting & Binary Search Trees",
-      "Graphs, BFS & DFS Traversals",
-      "Dynamic Programming (Memoization)",
-      "Python Data Structures & Hash Tables"
-    ],
-    description: "8-week curriculum on asymptotic analysis, search trees, graph traversals, memoization, and sorting algorithms certified by CMI."
   },
   {
     id: "nptel-dbms",
@@ -124,25 +124,25 @@ export const CERTIFICATES: Certificate[] = [
     description: "8-week course covering schema normalization, ACID transaction isolation, B+ tree indexing, and SQL execution planning certified by IIT Kharagpur."
   },
   {
-    id: "nptel-discrete-math",
-    title: "Discrete Mathematics",
-    issuer: "NPTEL - IIT Ropar (Ministry of Education)",
+    id: "nptel-dsa-python",
+    title: "Programming, Data Structures and Algorithms Using Python",
+    issuer: "NPTEL - Chennai Mathematical Institute (CMI)",
     category: "nptel",
-    date: "Jul - Oct 2026",
-    score: "87% (Elite + Silver)",
-    badge: "Elite Silver",
-    credits: "4 Credits Recommended",
-    credentialId: "NPTEL26CS137S252600760",
-    fileUrl: "/certificates/Discrete Mathematics.pdf",
+    date: "Jan - Mar 2026",
+    score: "52% (Certified)",
+    badge: "Core DSA",
+    credits: "3 Credits Recommended",
+    credentialId: "NPTEL26CS79S352800281",
+    fileUrl: "/certificates/Programming, Data Structures and Algorithms.pdf",
     fileType: "pdf",
     skillsLearned: [
-      "Propositional & Predicate Logic",
-      "Graph Theory & Planarity",
-      "Combinatorics & Pigeonhole Principle",
-      "Recurrence Relations & Generating Functions",
-      "Set Theory & Boolean Algebra"
+      "Algorithm Complexity (Big-O)",
+      "Sorting & Binary Search Trees",
+      "Graphs, BFS & DFS Traversals",
+      "Dynamic Programming (Memoization)",
+      "Python Data Structures & Hash Tables"
     ],
-    description: "12-week course on proof techniques, Eulerian and Hamiltonian graphs, combinatorics, recurrence relations, and Boolean algebra certified with Elite Silver distinction by IIT Ropar."
+    description: "8-week curriculum on asymptotic analysis, search trees, graph traversals, memoization, and sorting algorithms certified by CMI."
   },
   {
     id: "nptel-c-programming",
