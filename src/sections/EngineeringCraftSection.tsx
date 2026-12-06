@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import {
   Power,
   Wifi,
@@ -531,7 +532,7 @@ export const EngineeringCraftSection: React.FC = () => {
             </Link>
           </div>
 
-          <div className="grid grid-cols-5 border border-white/[0.08] rounded-md overflow-hidden mb-4">
+          <div className="grid grid-cols-5 p-1 bg-[#050608] border border-white/[0.08] rounded-lg mb-4 gap-1">
             {STACK_LAYERS.map((item, idx) => {
               const selected = activeLayer === idx;
               return (
@@ -539,13 +540,20 @@ export const EngineeringCraftSection: React.FC = () => {
                   key={item.num}
                   type="button"
                   onClick={() => selectStackLayer(idx)}
-                  className={`py-2 px-2 text-center font-mono text-[11px] border-r last:border-r-0 border-white/[0.08] transition-colors cursor-pointer ${
+                  className={`relative py-1.5 px-2 text-center font-mono text-[11px] rounded-md transition-colors cursor-pointer ${
                     selected
-                      ? "bg-[#F4F4F5] text-[#050608] font-bold"
-                      : "bg-[#050608] text-typography-muted hover:text-white"
+                      ? "text-[#050608] font-bold"
+                      : "text-typography-muted hover:text-white"
                   }`}
                 >
-                  L{item.num}
+                  {selected && (
+                    <motion.span
+                      layoutId="craftLayerTab"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 bg-[#F4F4F5] rounded-md"
+                    />
+                  )}
+                  <span className="relative z-10">L{item.num}</span>
                 </button>
               );
             })}
@@ -583,7 +591,16 @@ export const EngineeringCraftSection: React.FC = () => {
               </button>
             </div>
             <pre className="p-4 text-[11px] font-mono leading-relaxed text-sky-300/90 overflow-x-auto">
-              <code>{layer.code}</code>
+              <code>
+                {layer.code.split("\n").map((line, i) => (
+                  <span key={i} className="block">
+                    <span className="inline-block w-6 select-none text-typography-faint/60 tabular-mono">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span>{line}</span>
+                  </span>
+                ))}
+              </code>
             </pre>
           </div>
         </BentoCell>

@@ -214,9 +214,21 @@ export const SelectedWorksSection: React.FC = () => {
                     {proj.tagline}
                   </p>
                   {isExpanded && (
-                    <div className="mt-3 flex items-center justify-between gap-2 text-[10px] font-mono text-typography-faint border-t border-white/[0.06] pt-2">
-                      <span className="truncate">{proj.platform}</span>
-                      <span className="text-accent-android flex-shrink-0">Inspect →</span>
+                    <div className="mt-3 space-y-2 border-t border-white/[0.06] pt-2">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        {proj.techStack.slice(0, 2).map((tag) => (
+                          <span
+                            key={tag}
+                            className="px-1.5 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] text-[9px] font-mono text-slate-300"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-typography-faint">
+                        <span className="truncate">{proj.platform}</span>
+                        <span className="text-accent-android flex-shrink-0">Inspect →</span>
+                      </div>
                     </div>
                   )}
                 </div>
@@ -398,27 +410,34 @@ export const SelectedWorksSection: React.FC = () => {
                     </GlareHover>
 
                     {validScreenshots.length > 1 && (
-                      <div className="flex items-center justify-between mt-2.5 text-[10px] font-mono text-typography-faint">
-                        <span>
+                      <div className="mt-3 flex items-center justify-between gap-3">
+                        <span className="text-[10px] font-mono text-typography-faint">
                           Screen {String(screenIdx + 1).padStart(2, "0")} /{" "}
                           {String(Math.min(validScreenshots.length, 5)).padStart(2, "0")}
                         </span>
-                        <div className="flex items-center gap-1">
-                          {validScreenshots.slice(0, 5).map((_, idx) => (
+                        <div className="flex items-center gap-1.5">
+                          {validScreenshots.slice(0, 5).map((src, idx) => (
                             <button
-                              key={idx}
+                              key={src}
                               type="button"
                               onClick={() => {
                                 proceduralAudio.tick();
                                 setScreenIdx(idx);
                               }}
-                              className={`px-2 py-0.5 rounded border cursor-pointer transition-colors ${
+                              aria-label={`View screen ${idx + 1}`}
+                              className={`relative w-8 h-12 rounded-md overflow-hidden border transition-all cursor-pointer ${
                                 screenIdx === idx
-                                  ? "bg-[#F4F4F5] text-[#050608] border-[#F4F4F5] font-bold"
-                                  : "border-white/10 text-typography-muted hover:border-white/30"
+                                  ? "border-accent-android ring-1 ring-accent-android/60 scale-105"
+                                  : "border-white/10 opacity-55 hover:opacity-95 hover:border-white/30"
                               }`}
                             >
-                              0{idx + 1}
+                              <Image
+                                src={src}
+                                alt={`${activeProject.name} thumbnail ${idx + 1}`}
+                                fill
+                                sizes="32px"
+                                className="object-cover object-top"
+                              />
                             </button>
                           ))}
                         </div>

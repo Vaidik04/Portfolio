@@ -19,10 +19,11 @@ import {
   GitBranch,
   FlaskConical,
   BookOpen,
+  Terminal,
 } from "lucide-react";
 
 export const CommandPalette: React.FC = () => {
-  const { paletteOpen, setPaletteOpen } = useWorldStore();
+  const { paletteOpen, setPaletteOpen, openTerminal } = useWorldStore();
   const [query, setQuery] = useState("");
   const router = useRouter();
 
@@ -81,8 +82,23 @@ export const CommandPalette: React.FC = () => {
             className="flex-1 bg-transparent text-sm text-typography-primary focus:outline-none placeholder:text-typography-muted font-sans"
           />
           <button
+            type="button"
+            onClick={() => {
+              proceduralAudio.tick();
+              setPaletteOpen(false);
+              openTerminal();
+            }}
+            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-white/10 bg-white/[0.03] hover:border-sky-400/50 text-[10px] font-mono text-sky-400 cursor-pointer transition-colors"
+            title="Switch to CLI Shell (`)"
+          >
+            <Terminal className="w-3 h-3" />
+            <span>CLI Shell</span>
+          </button>
+          <button
+            type="button"
             onClick={() => setPaletteOpen(false)}
-            className="text-typography-muted hover:text-white"
+            aria-label="Close command palette"
+            className="text-typography-muted hover:text-white cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>

@@ -187,11 +187,12 @@ export const Navbar: React.FC = () => {
                 proceduralAudio.tick();
                 setPaletteOpen(true);
               }}
-              className="hidden sm:flex items-center gap-1.5 px-2.5 h-8 rounded-md border border-white/10 bg-white/[0.02] hover:border-white/25 text-[10px] font-mono text-typography-muted hover:text-white transition-colors"
+              className="hidden sm:flex items-center gap-1.5 px-2.5 h-8 rounded-md border border-white/10 bg-white/[0.02] hover:border-white/25 text-[10px] font-mono text-typography-muted hover:text-white transition-colors cursor-pointer"
               title="Command Palette (Ctrl/Cmd + K)"
             >
-              <Command className="w-3 h-3" />
-              <span>K</span>
+              <Command className="w-3 h-3 text-accent-android" />
+              <span className="hidden md:inline">Search</span>
+              <span className="text-white/50">⌘K</span>
             </button>
 
             {/* Terminal Toggle Button (`) */}

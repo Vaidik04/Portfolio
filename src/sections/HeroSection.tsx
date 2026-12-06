@@ -1,10 +1,10 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, Command, Copy } from "lucide-react";
 import { useWorldStore } from "@/store/useWorldStore";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { Magnetic } from "@/components/ui/Magnetic";
@@ -54,9 +54,21 @@ const FLAGSHIP_INDEX: FlagshipRow[] = [
 ];
 
 export const HeroSection: React.FC = () => {
-  const { setActiveAppId, isPlugPulled, isOffline } = useWorldStore();
+  const { setActiveAppId, isPlugPulled, isOffline, setPaletteOpen } = useWorldStore();
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const isDisconnected = isPlugPulled || isOffline;
+
+  const copyEmail = async () => {
+    proceduralAudio.tick();
+    try {
+      await navigator.clipboard.writeText("vaidik.gandhi1@gmail.com");
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      setCopiedEmail(false);
+    }
+  };
 
   const entryTransition = shouldReduceMotion
     ? { duration: 0 }
@@ -127,6 +139,43 @@ export const HeroSection: React.FC = () => {
                 <ArrowUpRight className="w-3.5 h-3.5 text-accent-android" />
               </Link>
             </Magnetic>
+
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-md border border-white/[0.08] hover:border-white/25 bg-white/[0.02] text-typography-muted hover:text-white font-mono text-[11px] transition-colors cursor-pointer"
+              title="Copy vaidik.gandhi1@gmail.com"
+            >
+              {copiedEmail ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-accent-android" />
+                  <span className="text-accent-android">Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3.5 h-3.5" />
+                  <span>Copy Email</span>
+                </>
+              )}
+            </button>
+          </div>
+
+          {/* Subtle Keyboard Command Hint */}
+          <div className="mt-5 flex items-center gap-3 text-[11px] font-mono text-typography-faint">
+            <button
+              type="button"
+              onClick={() => {
+                proceduralAudio.tick();
+                setPaletteOpen(true);
+              }}
+              className="inline-flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer"
+            >
+              <kbd className="px-1.5 py-0.5 rounded bg-white/[0.05] border border-white/10 text-[10px] text-white/80 inline-flex items-center gap-1">
+                <Command className="w-2.5 h-2.5" />
+                <span>K</span>
+              </kbd>
+              <span>Quick jump across 39 builds &amp; IIT certs</span>
+            </button>
           </div>
         </motion.div>
 
