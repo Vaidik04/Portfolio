@@ -73,8 +73,8 @@ export const AboutCredentialsSection: React.FC = () => {
       {/* Header */}
       <div className="pb-6 border-b border-white/[0.08] flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="max-w-2xl">
-          <div className="text-[11px] font-mono uppercase tracking-widest text-typography-faint mb-2">
-            04 // Who I Am &amp; Core Domains
+          <div className="text-[11px] font-mono uppercase tracking-widest text-accent-android mb-2">
+            02 // Who I Am &amp; How I Think
           </div>
           <h2 className="swiss-heading font-heading font-bold text-white">
             Still early. Building from Bhopal with intent.

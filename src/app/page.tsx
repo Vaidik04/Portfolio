@@ -101,22 +101,22 @@ export default function Home() {
       {/* 4. Hairline Swiss Navigation */}
       <Navbar />
 
-      {/* 5. 5-Act Personal Portfolio Flow */}
+      {/* 5. 5-Act Personal Portfolio Flow (Identity -> Story -> What Curiosity Built -> Craft -> Contact) */}
       <main className="relative z-10 flex flex-col min-h-screen pointer-events-none w-full max-w-full overflow-x-clip">
         <HeroSection />
         <div className="w-full border-y border-white/[0.06] py-3 bg-[#050608]/80 pointer-events-auto overflow-x-clip">
           <ScrollVelocity
             texts={[
-              "NODEMELD · QROUTE · GIRVI · JEWELBILL · ADVOKOSH · STRONGBOX AES-256 · ESC/POS 240MS ·",
-              "INTEGER PAISE MATH · WI-FI DIRECT MESH · ON-DEVICE EDGE AI · ZERO CLOUD DEPENDENCY ·",
+              "VAIDIK GANDHI · BHOPAL, INDIA · QUIETLY FOCUSED · RESTLESSLY CURIOUS · FIRST PRINCIPLES ·",
+              "LEARN BY BUILDING · HONEST SYSTEMS · ZERO SHORTCUTS · REAL-WORLD SOFTWARE ·",
             ]}
-            velocity={28}
+            velocity={26}
             className="font-mono text-xs sm:text-sm tracking-[0.22em] text-white/25"
           />
         </div>
+        <AboutCredentialsSection />
         <SelectedWorksSection />
         <EngineeringCraftSection />
-        <AboutCredentialsSection />
         <HomeBeaconTeaser />
         <FooterSection />
       </main>

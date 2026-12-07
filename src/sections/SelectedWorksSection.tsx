@@ -124,7 +124,7 @@ export const SelectedWorksSection: React.FC = () => {
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-6 border-b border-white/[0.08]">
         <div className="max-w-2xl">
           <div className="text-[11px] font-mono uppercase tracking-widest text-sky-400 mb-2">
-            02 // Selected Engineering Works
+            03 // What Curiosity Led Me to Build
           </div>
           <h2 className="swiss-heading font-heading font-bold text-white">
             AI systems, distributed meshes &amp; shipped software.

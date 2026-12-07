@@ -272,7 +272,7 @@ export const EngineeringCraftSection: React.FC = () => {
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-8 border-b border-white/[0.08]">
         <div className="max-w-2xl">
           <div className="text-[11px] font-mono uppercase tracking-widest text-accent-android mb-2">
-            03 // Engineering Craft &amp; Live Proofs
+            04 // How I Verify &amp; Stress-Test
           </div>
           <h2 className="swiss-heading font-heading font-bold text-white">
             Pull the plug. Verify the math. Print in 240ms.

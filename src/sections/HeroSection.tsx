@@ -10,7 +10,7 @@ import { proceduralAudio } from "@/lib/proceduralAudio";
 import { Magnetic } from "@/components/ui/Magnetic";
 import TiltedCard from "@/components/reactbits/TiltedCard";
 
-const DOMAIN_PILLS = ["AI & ML", "Systems", "Next.js", "Android"];
+const IDENTITY_TRAITS = ["Curious", "First Principles", "Patient", "Independent"];
 
 export const HeroSection: React.FC = () => {
   const { isPlugPulled, isOffline, setPaletteOpen } = useWorldStore();
@@ -50,12 +50,12 @@ export const HeroSection: React.FC = () => {
 
       {/* Main 7 + 5 Asymmetric Editorial & Portrait Monolith */}
       <div className="relative z-10 my-auto py-2 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-center pointer-events-auto">
-        {/* Mobile Compact Portrait Dossier (< lg) so Headline + CTAs + Identity fit above fold */}
+        {/* Mobile Compact Portrait Banner (< lg) */}
         <div className="lg:hidden flex items-center gap-3.5 p-3 rounded-xl border border-white/[0.1] bg-[#090B10]/90">
           <div className="relative w-16 h-16 rounded-lg overflow-hidden border border-white/[0.12] bg-[#14171F] flex-shrink-0">
             <Image
               src="/assets/vaidik_hero_portrait.jpg"
-              alt="Vaidik Gandhi studio portrait"
+              alt="Vaidik Gandhi"
               fill
               sizes="64px"
               className="object-cover object-top"
@@ -65,22 +65,22 @@ export const HeroSection: React.FC = () => {
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-typography-faint">
               <span className="text-white font-semibold truncate">Vaidik Gandhi</span>
-              <span className="text-accent-android flex-shrink-0">CSE &apos;26</span>
+              <span className="text-accent-android flex-shrink-0">Bhopal, IN</span>
             </div>
             <div className="mt-1.5 flex flex-wrap gap-1 text-[10px] font-mono text-slate-300">
-              {DOMAIN_PILLS.map((pill) => (
+              {IDENTITY_TRAITS.map((trait) => (
                 <span
-                  key={pill}
+                  key={trait}
                   className="px-1.5 py-0.5 rounded bg-white/[0.04] border border-white/[0.08]"
                 >
-                  {pill}
+                  {trait}
                 </span>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Left 7 Cols: Single Status Eyebrow, 80px Dual-Font H1, Crisp Lede, 2 CTAs + Inline Utility */}
+        {/* Left 7 Cols: Identity Eyebrow, Personal H1, Human Lede, Story & Contact Actions */}
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -94,22 +94,22 @@ export const HeroSection: React.FC = () => {
               }`}
             />
             <span className="text-white/90 font-medium">
-              Systems Engineer · Applied AI · Local-First &amp; Web
+              Vaidik Gandhi · Thinker &amp; Builder · Bhopal, India
             </span>
           </div>
 
           <h1 className="swiss-display font-heading font-bold text-white">
-            <span className="block">Systems &amp; AI</span>
+            <span className="block">Quietly focused.</span>
             <span className="font-editorial-serif text-slate-300 tracking-[-0.015em] text-[1.04em] block mt-2">
-              built to hold.
+              Restlessly curious.
             </span>
           </h1>
 
           <p className="mt-6 text-sm sm:text-base text-slate-300/90 font-sans leading-relaxed max-w-[33rem]">
-            Quietly focused, restlessly curious. I&apos;m{" "}
-            <strong className="text-white font-semibold">Vaidik</strong>. I take
-            messy systems apart layer by layer and build practical software across
-            applied AI, full-stack web platforms, and offline-first mobile tools.
+            I&apos;m <strong className="text-white font-semibold">Vaidik</strong>. I slow
+            down when things get noisy, like taking unfamiliar problems apart until
+            every layer makes sense, and learn best by building things that genuinely
+            help the people around me.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -118,11 +118,11 @@ export const HeroSection: React.FC = () => {
                 type="button"
                 onClick={() => {
                   proceduralAudio.tick();
-                  document.getElementById("selected-works")?.scrollIntoView({ behavior: "smooth" });
+                  document.getElementById("about-me")?.scrollIntoView({ behavior: "smooth" });
                 }}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[#F4F4F5] hover:bg-white text-[#050608] font-mono font-bold text-xs uppercase tracking-wider border border-white/80 transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
               >
-                <span>Explore Selected Work</span>
+                <span>Who I Am</span>
                 <ArrowDown className="w-3.5 h-3.5" />
               </button>
             </Magnetic>
@@ -133,13 +133,13 @@ export const HeroSection: React.FC = () => {
                 onClick={() => proceduralAudio.tick()}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[#090B10] hover:bg-[#0F121A] border border-white/[0.14] hover:border-white/30 text-white font-mono text-xs uppercase tracking-wider transition-colors"
               >
-                <span>Get in Touch</span>
+                <span>Say Hello</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-accent-android" />
               </Link>
             </Magnetic>
           </div>
 
-          {/* Quiet Inline Email & Command Palette Row */}
+          {/* Quiet Inline Email & Quick Navigation Row */}
           <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-mono text-typography-faint">
             <button
               type="button"
@@ -155,7 +155,7 @@ export const HeroSection: React.FC = () => {
               ) : (
                 <>
                   <Copy className="w-3 h-3" />
-                  <span>Copy vaidik.gandhi1@gmail.com</span>
+                  <span>vaidik.gandhi1@gmail.com</span>
                 </>
               )}
             </button>
@@ -174,7 +174,7 @@ export const HeroSection: React.FC = () => {
                 <Command className="w-2.5 h-2.5" />
                 <span>K</span>
               </kbd>
-              <span>Quick Index</span>
+              <span>Search &amp; Index</span>
             </button>
           </div>
         </motion.div>
@@ -236,7 +236,7 @@ export const HeroSection: React.FC = () => {
                 </button>
               </div>
 
-              {/* Inset Bottom Glass Identity & Domain Strip */}
+              {/* Inset Bottom Glass Identity Strip */}
               <div className="absolute bottom-3.5 inset-x-3.5 z-20">
                 <div className="p-3.5 rounded-xl obsidian-glass-strong">
                   <div className="flex items-center justify-between gap-2">
@@ -245,22 +245,22 @@ export const HeroSection: React.FC = () => {
                         Vaidik Gandhi
                       </div>
                       <div className="text-[10px] font-mono text-typography-muted mt-0.5">
-                        B.Tech CSE (AI &amp; ML) &apos;26
+                        Still early · Building with intent
                       </div>
                     </div>
                     <span className="px-2 py-0.5 rounded-full bg-accent-android/15 border border-accent-android/35 text-[9px] font-mono text-accent-android uppercase tracking-wider inline-flex items-center gap-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-accent-android" />
-                      <span>Open</span>
+                      <span>IST</span>
                     </span>
                   </div>
 
                   <div className="mt-2.5 pt-2.5 border-t border-white/[0.08] flex flex-wrap gap-1.5 text-[10px] font-mono text-slate-300">
-                    {DOMAIN_PILLS.map((pill) => (
+                    {IDENTITY_TRAITS.map((trait) => (
                       <span
-                        key={pill}
+                        key={trait}
                         className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08]"
                       >
-                        {pill}
+                        {trait}
                       </span>
                     ))}
                   </div>
@@ -271,40 +271,40 @@ export const HeroSection: React.FC = () => {
         </motion.div>
       </div>
 
-      {/* Bottom Scannable Clickable Engineering Proof Strip */}
+      {/* Bottom Scannable Personal Principles & Story Strip */}
       <div className="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 border-t border-white/[0.08] pt-5 pointer-events-auto">
         <button
           type="button"
           onClick={() => {
             proceduralAudio.tick();
-            document.getElementById("selected-works")?.scrollIntoView({ behavior: "smooth" });
+            document.getElementById("about-me")?.scrollIntoView({ behavior: "smooth" });
           }}
           className="text-left group cursor-pointer"
         >
           <div className="text-[10px] font-mono uppercase tracking-widest text-typography-faint group-hover:text-accent-android transition-colors">
-            01 // Archive ↓
+            01 // Temperament
           </div>
-          <div className="text-xs sm:text-sm font-mono font-bold text-white mt-1 tabular-mono">
-            39 Builds
+          <div className="text-xs sm:text-sm font-sans font-semibold text-white mt-1">
+            Calm under chaos
           </div>
           <div className="text-[11px] font-sans text-typography-muted">
-            Systems, AI &amp; Web
+            Think slow, inspect every layer
           </div>
         </button>
 
         <Link
-          href="/projects"
+          href="/about"
           onClick={() => proceduralAudio.tick()}
           className="text-left group"
         >
           <div className="text-[10px] font-mono uppercase tracking-widest text-typography-faint group-hover:text-accent-android transition-colors">
-            02 // Live Platforms ↗
+            02 // Habit ↗
           </div>
-          <div className="text-xs sm:text-sm font-mono font-bold text-white mt-1 tabular-mono">
-            3 Apps · 2 Web
+          <div className="text-xs sm:text-sm font-sans font-semibold text-white mt-1">
+            Learn by building
           </div>
-          <div className="text-[11px] font-sans text-typography-muted truncate">
-            Play Store · vaidiktech · ratnam
+          <div className="text-[11px] font-sans text-typography-muted">
+            Action first, no shortcuts
           </div>
         </Link>
 
@@ -317,31 +317,34 @@ export const HeroSection: React.FC = () => {
           className="text-left group cursor-pointer"
         >
           <div className="text-[10px] font-mono uppercase tracking-widest text-typography-faint group-hover:text-accent-android transition-colors">
-            03 // Arithmetic ↓
+            03 // Roots
           </div>
-          <div className="text-xs sm:text-sm font-mono font-bold text-accent-android mt-1 tabular-mono">
-            0 Paise Drift
+          <div className="text-xs sm:text-sm font-sans font-semibold text-white mt-1">
+            Bhopal, India
           </div>
           <div className="text-[11px] font-sans text-typography-muted">
-            64-bit Long &amp; AES-256
+            B.Tech CSE (AI &amp; ML) &apos;26
           </div>
         </button>
 
-        <Link
-          href="/credentials"
-          onClick={() => proceduralAudio.tick()}
-          className="text-left group"
+        <button
+          type="button"
+          onClick={() => {
+            proceduralAudio.tick();
+            document.getElementById("selected-works")?.scrollIntoView({ behavior: "smooth" });
+          }}
+          className="text-left group cursor-pointer"
         >
-          <div className="text-[10px] font-mono uppercase tracking-widest text-typography-faint group-hover:text-sky-400 transition-colors">
-            04 // Credentials ↗
+          <div className="text-[10px] font-mono uppercase tracking-widest text-typography-faint group-hover:text-accent-android transition-colors">
+            04 // Proof ↓
           </div>
-          <div className="text-xs sm:text-sm font-mono font-bold text-white mt-1 tabular-mono">
-            IIT / NPTEL
+          <div className="text-xs sm:text-sm font-mono font-bold text-accent-android mt-1">
+            See what curiosity built
           </div>
           <div className="text-[11px] font-sans text-typography-muted">
-            Proctored Silver &amp; Gold
+            39 projects &amp; experiments
           </div>
-        </Link>
+        </button>
       </div>
     </section>
   );
