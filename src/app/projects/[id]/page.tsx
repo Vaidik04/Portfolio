@@ -28,14 +28,23 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { id: string } }) {
   const project = PROJECTS.find((p) => p.id === params.id);
   if (!project) {
-    return { title: "Project Not Found | Vaidik Gandhi" };
+    return { title: "Project Not Found" };
   }
+  const ogImage =
+    project.heroImage && !project.heroImage.endsWith(".svg")
+      ? project.heroImage
+      : "/assets/vaidik_hero_portrait.jpg";
+
   return {
-    title: `${project.name} | Case Study | Vaidik Gandhi`,
-    description: project.tagline,
+    title: `${project.name} — Case Study`,
+    description: `${project.tagline} Engineered by Vaidik Gandhi (${project.platform}).`,
+    alternates: {
+      canonical: `/projects/${project.id}`,
+    },
     openGraph: {
-      title: `${project.name} | Case Study`,
+      title: `${project.name} | Vaidik Gandhi`,
       description: project.tagline,
+      images: [{ url: ogImage, alt: project.name }],
     },
   };
 }

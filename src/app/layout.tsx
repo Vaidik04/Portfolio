@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Syne, Plus_Jakarta_Sans, JetBrains_Mono, Noto_Sans_Devanagari, Instrument_Serif } from "next/font/google";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { ServiceWorkerSentinel } from "@/components/offline/ServiceWorkerSentinel";
+import { getSiteUrl } from "@/lib/siteUrl";
 import "./globals.css";
 
 const syne = Syne({
@@ -37,46 +38,84 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
+const SITE_URL = getSiteUrl();
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://vaidiktech.app"),
-  title: "Vaidik Gandhi | Systems & Applied AI Engineer",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Vaidik Gandhi | Systems, Applied AI & Full-Stack Engineer",
+    template: "%s | Vaidik Gandhi",
+  },
   description:
-    "Engineering portfolio of Vaidik Gandhi (B.Tech CSE AI & ML '26): distributed multi-agent swarms, quantum-inspired routing engines, edge vision systems, and air-gapped mobile software.",
+    "Official portfolio of Vaidik Gandhi (B.Tech CSE AI & ML '26, Bhopal, India). Founder of VaidikTech, builder of Girvi, JewelBill, AdvoKosh, NodeMeld, QRoute, vaidiktech.app, and vaidikratnam.com.",
   keywords: [
     "Vaidik Gandhi",
+    "Vaidik Gandhi Bhopal",
+    "Vaidik Gandhi LNCT",
+    "Vaidik Gandhi VaidikTech",
+    "Vaidik04",
     "Systems Engineer",
     "Applied AI Engineer",
-    "Machine Learning Portfolio",
+    "Full-Stack Engineer",
+    "VaidikTech",
+    "VaidikRatnam",
+    "Girvi",
+    "JewelBill",
+    "AdvoKosh",
     "NodeMeld",
     "ArthNirnay",
     "QRoute",
-    "GridCare",
-    "VaidikTech",
-    "Distributed Systems",
-    "Quantum Optimization",
-    "Kotlin",
-    "Python",
-    "LNCT Bhopal",
   ],
-  authors: [{ name: "Vaidik Gandhi" }],
+  authors: [{ name: "Vaidik Gandhi", url: SITE_URL }],
+  creator: "Vaidik Gandhi",
+  publisher: "Vaidik Gandhi",
+  alternates: {
+    canonical: "/",
+  },
+  verification: {
+    google: "googlebb8d5800deb7fb67",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   icons: {
     icon: "/icon.svg",
     apple: "/icon.svg",
   },
   openGraph: {
-    title: "Vaidik Gandhi | Systems & Applied AI Engineer",
+    title: "Vaidik Gandhi | Systems, Applied AI & Full-Stack Engineer",
     description:
-      "Distributed multi-agent networks, quantum-inspired optimization, edge AI, and deterministic offline-first systems.",
-    url: "https://vaidiktech.app",
-    siteName: "Vaidik Gandhi | Portfolio",
+      "Official portfolio of Vaidik Gandhi: distributed multi-agent networks, quantum-inspired routing, full-stack Next.js platforms, and offline-first Android software.",
+    url: SITE_URL,
+    siteName: "Vaidik Gandhi",
     locale: "en_IN",
-    type: "website",
+    type: "profile",
+    firstName: "Vaidik",
+    lastName: "Gandhi",
+    username: "Vaidik04",
+    images: [
+      {
+        url: "/assets/vaidik_hero_portrait.jpg",
+        width: 800,
+        height: 800,
+        alt: "Vaidik Gandhi — Systems & Applied AI Engineer",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vaidik Gandhi | Systems & Applied AI Engineer",
+    title: "Vaidik Gandhi | Systems, Applied AI & Full-Stack Engineer",
     description:
-      "Distributed multi-agent networks, quantum-inspired optimization, edge AI, and deterministic offline-first systems.",
+      "Official engineering portfolio of Vaidik Gandhi: systems engineering, applied AI, full-stack web platforms, and local-first software.",
+    images: ["/assets/vaidik_hero_portrait.jpg"],
   },
 };
 
@@ -84,19 +123,48 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Person",
-      "@id": "https://vaidiktech.app/#person",
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      "url": SITE_URL,
       "name": "Vaidik Gandhi",
-      "jobTitle": "Systems Architect, Applied AI Engineer & Founder",
+      "description": "Official engineering portfolio of Vaidik Gandhi",
+      "publisher": { "@id": `${SITE_URL}/#person` },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE_URL}/#profilepage`,
+      "url": SITE_URL,
+      "name": "Vaidik Gandhi | Systems, Applied AI & Full-Stack Engineer",
+      "mainEntity": { "@id": `${SITE_URL}/#person` },
+      "isPartOf": { "@id": `${SITE_URL}/#website` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      "name": "Vaidik Gandhi",
+      "alternateName": ["Vaidik", "Vaidik04", "Vaidik Gandhi Bhopal"],
+      "givenName": "Vaidik",
+      "familyName": "Gandhi",
+      "email": "mailto:vaidik.gandhi1@gmail.com",
+      "image": `${SITE_URL}/assets/vaidik_hero_portrait.jpg`,
+      "jobTitle": "Systems, Applied AI & Full-Stack Engineer · Founder of VaidikTech",
+      "description":
+        "Software engineer and founder of VaidikTech from Bhopal, India, building applied AI systems, full-stack web platforms, and offline-first Android applications.",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Bhopal, Madhya Pradesh, India",
+      },
       "worksFor": {
         "@type": "Organization",
         "name": "VaidikTech",
         "url": "https://vaidiktech.app",
       },
-      "url": "https://vaidiktech.app",
+      "url": SITE_URL,
       "sameAs": [
-        "https://in.linkedin.com/in/vaidik-gandhi-395b11378",
         "https://github.com/Vaidik04",
+        "https://in.linkedin.com/in/vaidik-gandhi-395b11378",
+        "https://vaidiktech.app",
+        "https://vaidikratnam.com",
         "https://play.google.com/store/apps/dev?id=vaidiktech",
       ],
       "alumniOf": {
@@ -107,9 +175,8 @@ const jsonLd = {
         "Distributed Systems Architecture",
         "Multi-Agent AI & Swarm Intelligence",
         "Quantum-Inspired Combinatorial Optimization",
-        "Air-Gapped Sovereign Systems",
-        "Native Android Development",
-        "Cryptographic Hardware Security",
+        "Full-Stack Next.js & TypeScript Engineering",
+        "Offline-First Android & Cryptographic Keystore Security",
       ],
     },
     {
