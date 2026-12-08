@@ -9,6 +9,8 @@ import { useWorldStore } from "@/store/useWorldStore";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { Magnetic } from "@/components/ui/Magnetic";
 import TiltedCard from "@/components/reactbits/TiltedCard";
+import BlurText from "@/components/reactbits/BlurText";
+import ShinyText from "@/components/reactbits/ShinyText";
 
 const IDENTITY_TRAITS = ["Curious", "First Principles", "Patient", "Independent"];
 
@@ -123,16 +125,36 @@ export const HeroSection: React.FC = () => {
                 isDisconnected ? "bg-accent-android animate-ping" : "bg-accent-android"
               }`}
             />
-            <span className="text-white/90 font-medium">
-              Vaidik Gandhi · Thinker &amp; Builder · Bhopal, IN
-            </span>
+            <ShinyText
+              text="Vaidik Gandhi · Thinker & Builder · Bhopal, IN"
+              color="#94A3B8"
+              shineColor="#3DDC84"
+              speed={3.2}
+              className="font-medium"
+            />
           </div>
 
           <h1 className="swiss-display font-heading font-bold text-white">
-            <span className="block">Quietly focused.</span>
-            <span className="font-editorial-serif text-slate-300 tracking-[-0.015em] text-[1.04em] block mt-2">
-              Restlessly curious.
-            </span>
+            <BlurText
+              text="Quietly focused."
+              trigger="load"
+              delay={60}
+              animateBy="words"
+              direction="bottom"
+              blur={8}
+              distance={22}
+              className="block"
+            />
+            <BlurText
+              text="Restlessly curious."
+              trigger="load"
+              delay={75}
+              animateBy="words"
+              direction="bottom"
+              blur={8}
+              distance={22}
+              className="font-editorial-serif text-slate-300 tracking-[-0.015em] text-[1.04em] mt-2"
+            />
           </h1>
 
           <p className="mt-5 text-sm sm:text-base text-slate-300/90 font-sans leading-relaxed max-w-[30rem]">
@@ -199,8 +221,12 @@ export const HeroSection: React.FC = () => {
               ? { duration: 0 }
               : { duration: 0.52, delay: 0.08, ease: [0.16, 1, 0.3, 1] }
           }
-          className="hidden lg:flex lg:col-span-5 justify-end"
+          className="hidden lg:flex lg:col-span-5 justify-end relative"
         >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-4 rounded-3xl bg-[radial-gradient(circle_at_60%_35%,rgba(61,220,132,0.14),rgba(34,211,238,0.06)_45%,transparent_72%)] blur-2xl opacity-80"
+          />
           <TiltedCard
             containerHeight={450}
             containerWidth={390}
