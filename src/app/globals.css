@@ -3,54 +3,33 @@
 @tailwind utilities;
 
 :root {
-  /* Dark-First Developer Flex Colour System */
-  --bg: #07080C;
-  --surface-1: #0D0F16;
-  --surface-2: #141722;
-  --surface-3: #1B1F2E;
-  --border: rgba(255, 255, 255, 0.09);
-  --border-hover: rgba(108, 124, 255, 0.36);
+  /* Carbon & Electric Cobalt / Ice Blue Palette */
+  --bg: #06080D;
+  --surface-1: #0B101B;
+  --surface-2: #111827;
+  --surface-3: #1A2336;
+  --border: rgba(226, 232, 240, 0.11);
+  --border-hover: rgba(56, 189, 248, 0.36);
 
-  --text: #EDEEF2;
-  --text-muted: #9AA0B4;
-  --text-faint: #5F657A;
+  --text: #F8FAFC;
+  --text-muted: #94A3B8;
+  --text-faint: #64748B;
 
-  --accent: #6C7CFF;
-  --accent-hover: #8592FF;
-  --accent-press: #5364EB;
-  --accent-on: #EDEEF2;
-  --accent-cyan: #38E1FF;
+  --accent: #3B82F6;
+  --accent-hover: #38BDF8;
+  --accent-press: #2563EB;
+  --accent-on: #06080D;
 
   --danger: #F43F5E;
-  --success: #38E1FF;
+  --success: #38BDF8;
   --warning: #F59E0B;
 
-  /* Editorial Motion Tokens (300-700ms ease-out) */
+  /* Editorial Motion Tokens */
   --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 180ms;
-  --duration-medium: 320ms;
-  --duration-slow: 560ms;
-}
-
-html.light {
-  color-scheme: light;
-  --bg: #F6F7FB;
-  --surface-1: #FAFBFE;
-  --surface-2: #ECEFF7;
-  --surface-3: #E1E6F2;
-  --border: rgba(17, 20, 32, 0.1);
-  --border-hover: rgba(79, 95, 232, 0.35);
-
-  --text: #111420;
-  --text-muted: #4A5168;
-  --text-faint: #676F88;
-
-  --accent: #4F5FE8;
-  --accent-hover: #3F4FD6;
-  --accent-press: #3240B8;
-  --accent-on: #F6F7FB;
-  --accent-cyan: #0891B2;
+  --ease-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 160ms;
+  --duration-medium: 260ms;
+  --duration-slow: 480ms;
 }
 
 html {
@@ -115,9 +94,9 @@ body {
   background: var(--accent);
 }
 
-/* Accessible Focus Indicator (Cyan #38E1FF ring) */
+/* Accessible Focus Indicator */
 :focus-visible {
-  outline: 2px solid var(--accent-cyan);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -192,10 +171,10 @@ body {
 .obsidian-glass-strong {
   position: relative;
   overflow: hidden;
-  background: color-mix(in srgb, var(--surface-1) 86%, transparent);
-  -webkit-backdrop-filter: blur(24px);
-  backdrop-filter: blur(24px);
-  box-shadow: 0 20px 50px -20px rgba(7, 8, 12, 0.65), inset 0 1px 1px var(--border);
+  background: rgba(11, 16, 27, 0.82);
+  -webkit-backdrop-filter: blur(28px);
+  backdrop-filter: blur(28px);
+  box-shadow: 0 20px 50px -20px rgba(2, 6, 18, 0.88), inset 0 1px 1px rgba(226, 232, 240, 0.12);
 }
 
 .obsidian-glass-strong::before {

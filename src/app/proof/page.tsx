@@ -15,7 +15,7 @@ export default function ProofPage() {
       value: "0.00000%",
       provenance: "REPRODUCIBLE",
       desc: "Integer-Paise 64-bit Long arithmetic eliminating cumulative decimal rounding loss",
-      accent: "#E8B968",
+      accent: "#38BDF8",
       icon: Scale,
     },
     {
@@ -23,7 +23,7 @@ export default function ProofPage() {
       value: "256-bit AES-GCM",
       provenance: "MEASURED",
       desc: "Hardware-backed Android Keystore StrongBox with 64,000 PBKDF2 iterations",
-      accent: "#A78BFA",
+      accent: "#818CF8",
       icon: ShieldCheck,
     },
     {
@@ -39,7 +39,7 @@ export default function ProofPage() {
       value: "3 Apps Live",
       provenance: "MEASURED",
       desc: "Girvi, JewelBill, and AdvoKosh shipped on Google Play with offline Room/SQLite storage",
-      accent: "#F5CE85",
+      accent: "#3B82F6",
       icon: Zap,
     },
   ];

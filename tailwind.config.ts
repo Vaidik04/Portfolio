@@ -26,20 +26,20 @@ const config: Config = {
           muted: "var(--text-muted)",
           faint: "var(--text-faint)",
         },
-        obsidian: {
-          DEFAULT: "var(--bg)",
-          secondary: "var(--surface-1)",
-          card: "var(--surface-2)",
-          elevated: "var(--surface-3)",
+        carbon: {
+          DEFAULT: "#06080D",
+          secondary: "#0B101B",
+          card: "#111827",
+          elevated: "#1A2336",
         },
         accent: {
           DEFAULT: "var(--accent)",
           hover: "var(--accent-hover)",
           press: "var(--accent-press)",
           on: "var(--accent-on)",
-          android: "var(--accent)",
-          cyan: "var(--accent-cyan)",
-          violet: "var(--accent)",
+          android: "#38BDF8",
+          cyan: "#3B82F6",
+          violet: "#818CF8",
           gold: "#F5C26B",
         },
         brand: {

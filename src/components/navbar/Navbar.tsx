@@ -4,22 +4,23 @@ import React, { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import { Volume2, VolumeX, ArrowUpRight, Menu, X, Terminal, Sparkles, Zap, Command, Sun, Moon } from "lucide-react";
+import { Volume2, VolumeX, ArrowUpRight, Menu, X, Terminal, Sparkles, Zap, Command } from "lucide-react";
 import { useWorldStore } from "@/store/useWorldStore";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 
 interface NavItem {
+  num: string;
   name: string;
   href: string;
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { name: "Work", href: "/projects" },
-  { name: "Architecture", href: "/architecture" },
-  { name: "Lab", href: "/lab" },
-  { name: "Live Proof", href: "/proof" },
-  { name: "About", href: "/about" },
-  { name: "Credentials", href: "/credentials" },
+  { num: "01", name: "Works", href: "/projects" },
+  { num: "02", name: "Arch", href: "/architecture" },
+  { num: "03", name: "Lab", href: "/lab" },
+  { num: "04", name: "Proof", href: "/proof" },
+  { num: "05", name: "About", href: "/about" },
+  { num: "06", name: "Certs", href: "/credentials" },
 ];
 
 export const Navbar: React.FC = () => {
@@ -29,11 +30,7 @@ export const Navbar: React.FC = () => {
   const [localTime, setLocalTime] = useState("");
   const lastScrollY = useRef(0);
   const pathname = usePathname();
-  const { soundEnabled, toggleSound, openTerminal, setPaletteOpen, displayMode, setDisplayMode, theme, toggleTheme, hydratePreferences, scrollProgress } = useWorldStore();
-
-  useEffect(() => {
-    hydratePreferences();
-  }, [hydratePreferences]);
+  const { soundEnabled, toggleSound, openTerminal, setPaletteOpen, displayMode, setDisplayMode, scrollProgress } = useWorldStore();
 
   useEffect(() => {
     const updateTime = () => {
@@ -83,8 +80,8 @@ export const Navbar: React.FC = () => {
           visible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
         } ${
           scrolled
-            ? "bg-[var(--bg)]/90 backdrop-blur-xl border-[var(--border)]"
-            : "bg-[var(--bg)]/60 backdrop-blur-md border-[var(--border)]"
+            ? "bg-[#06080D]/92 backdrop-blur-xl border-[#E2E8F0]/[0.11]"
+            : "bg-[#06080D]/60 backdrop-blur-md border-[#E2E8F0]/[0.07]"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-4">
@@ -124,8 +121,8 @@ export const Navbar: React.FC = () => {
             </span>
           </Link>
 
-          {/* Center: Clean Navigation */}
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6">
+          {/* Center: Swiss Hairline Index */}
+          <nav className="hidden lg:flex items-center gap-6">
             {NAV_ITEMS.map((item) => {
               const isActive =
                 pathname === item.href ||
@@ -136,15 +133,16 @@ export const Navbar: React.FC = () => {
                   key={item.name}
                   href={item.href}
                   onClick={handleNavClick}
-                  className={`relative py-1 text-xs font-mono tracking-wide transition-colors flex items-center ${
+                  className={`relative py-1 text-xs font-mono tracking-wide transition-colors flex items-center gap-1.5 ${
                     isActive
-                      ? "text-[var(--text)] font-semibold"
-                      : "text-[var(--text-muted)] hover:text-[var(--text)]"
+                      ? "text-white"
+                      : "text-typography-muted hover:text-white"
                   }`}
                 >
+                  <span className="text-[10px] text-typography-faint tabular-mono">{item.num}</span>
                   <span>{item.name}</span>
                   {isActive && (
-                    <span className="absolute -bottom-[19px] inset-x-0 h-[2px] bg-[var(--accent)]" />
+                    <span className="absolute -bottom-[19px] inset-x-0 h-[1.5px] bg-accent-android" />
                   )}
                 </Link>
               );
@@ -212,17 +210,6 @@ export const Navbar: React.FC = () => {
               <Terminal className="w-3.5 h-3.5" />
             </button>
 
-            {/* Theme Toggle (Dark / Light) */}
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="w-8 h-8 rounded-md border border-[var(--border)] bg-[var(--surface-1)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--border-hover)] flex items-center justify-center transition-colors cursor-pointer"
-              title={theme === "dark" ? "Switch to Light Theme" : "Switch to Dark Theme"}
-              aria-label="Toggle color theme"
-            >
-              {theme === "dark" ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
-            </button>
-
             {/* Audio Toggle */}
             <button
               type="button"
@@ -283,10 +270,11 @@ export const Navbar: React.FC = () => {
                   href={item.href}
                   onClick={handleNavClick}
                   className={`py-4 flex items-center justify-between transition-colors ${
-                    isActive ? "text-[var(--accent)]" : "text-[var(--text)] hover:text-[var(--accent)]"
+                    isActive ? "text-accent-android" : "text-white hover:text-accent-android"
                   }`}
                 >
                   <span className="text-2xl font-heading font-bold tracking-tight">{item.name}</span>
+                  <span className="text-xs font-mono text-typography-faint">{item.num}</span>
                 </Link>
               );
             })}

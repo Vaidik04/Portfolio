@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight, Command, Terminal } from "lucide-react";
 import { proceduralAudio } from "@/lib/proceduralAudio";
@@ -9,27 +9,6 @@ import { PROJECTS } from "@/data/projects";
 
 export const FooterSection: React.FC = () => {
   const { setPaletteOpen, openTerminal } = useWorldStore();
-  const [istTime, setIstTime] = useState("");
-
-  useEffect(() => {
-    const update = () => {
-      try {
-        setIstTime(
-          new Intl.DateTimeFormat("en-IN", {
-            timeZone: "Asia/Kolkata",
-            hour: "2-digit",
-            minute: "2-digit",
-            hour12: false,
-          }).format(new Date())
-        );
-      } catch {
-        setIstTime("");
-      }
-    };
-    update();
-    const id = setInterval(update, 15000);
-    return () => clearInterval(id);
-  }, []);
 
   const scrollToTop = () => {
     proceduralAudio.tick();
@@ -37,81 +16,58 @@ export const FooterSection: React.FC = () => {
   };
 
   return (
-    <footer className="relative py-10 px-4 sm:px-6 lg:px-8 max-w-[1280px] mx-auto w-full border-t border-[var(--border)] text-xs font-mono text-[var(--text-faint)] z-10 pointer-events-auto">
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-[var(--border)]">
-        {/* Col 1: Identity, Status & Live IST Badge */}
+    <footer className="relative py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full border-t border-white/[0.08] text-xs font-mono text-typography-faint z-10 pointer-events-auto">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/[0.06]">
+        {/* Col 1: Identity & Availability */}
         <div className="md:col-span-5 flex flex-col justify-between gap-3">
           <div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="font-heading font-bold text-base text-[var(--text)]">
-                Vaidik Gandhi
-              </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-[var(--accent-cyan)]/10 border border-[var(--accent-cyan)]/35 text-[10px] text-[var(--accent-cyan)] inline-flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-cyan)]" />
+            <div className="flex items-center gap-2.5">
+              <span className="font-heading font-bold text-base text-white">Vaidik Gandhi</span>
+              <span className="px-2 py-0.5 rounded-full bg-accent-android/10 border border-accent-android/30 text-[10px] text-accent-android inline-flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent-android" />
                 <span>Open to Work</span>
               </span>
-              {istTime && (
-                <span className="px-2 py-0.5 rounded-full bg-[var(--surface-2)] border border-[var(--border)] text-[10px] text-[var(--text-muted)] tabular-mono">
-                  Bhopal · {istTime} IST
-                </span>
-              )}
             </div>
-            <p className="mt-2 text-xs font-sans text-[var(--text-muted)] max-w-sm leading-relaxed">
-              Native, offline-first Android apps and resilient software systems engineered from Bhopal, India.
+            <p className="mt-2 text-xs font-sans text-typography-muted max-w-sm leading-relaxed">
+              Systems engineering, applied AI, offline-first Android ledgers, and full-stack web platforms built from Bhopal, India.
             </p>
           </div>
-          <div className="text-[11px]">
-            vaidik.gandhi1@gmail.com · Offline-Ready Service Worker
+          <div className="text-[11px] text-typography-faint">
+            0 KB Analytics · Offline-Ready Service Worker Shell
           </div>
         </div>
 
-        {/* Col 2: Navigation & Live Web */}
+        {/* Col 2: Routes & Live Web Platforms */}
         <div className="md:col-span-4 grid grid-cols-2 gap-4 text-[11px]">
           <div className="flex flex-col gap-2">
-            <span className="text-[10px] uppercase tracking-widest text-[var(--text-muted)] mb-1">
-              Navigate
-            </span>
-            <Link href="/projects" className="hover:text-[var(--text)] transition-colors">
-              Work ({PROJECTS.length})
-            </Link>
-            <Link href="/architecture" className="hover:text-[var(--text)] transition-colors">
-              Architecture
-            </Link>
-            <Link href="/lab" className="hover:text-[var(--text)] transition-colors">
-              Lab
-            </Link>
-            <Link href="/proof" className="hover:text-[var(--text)] transition-colors">
-              Live Proof
-            </Link>
+            <span className="text-[10px] uppercase tracking-widest text-white/60 mb-1">Navigate</span>
+            <Link href="/projects" className="hover:text-white transition-colors">Works ({PROJECTS.length})</Link>
+            <Link href="/lab" className="hover:text-white transition-colors">R&amp;D Lab</Link>
+            <Link href="/architecture" className="hover:text-white transition-colors">Architecture</Link>
+            <Link href="/proof" className="hover:text-white transition-colors">Live Proof</Link>
           </div>
           <div className="flex flex-col gap-2">
-            <span className="text-[10px] uppercase tracking-widest text-[var(--text-muted)] mb-1">
-              Connect
-            </span>
+            <span className="text-[10px] uppercase tracking-widest text-white/60 mb-1">Live Web</span>
             <a
-              href="https://github.com/Vaidik04"
+              href="https://vaidiktech.app"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[var(--text)] transition-colors inline-flex items-center gap-1"
+              className="hover:text-accent-android transition-colors inline-flex items-center gap-1"
             >
-              <span>GitHub</span>
+              <span>vaidiktech.app</span>
               <ArrowUpRight className="w-3 h-3" />
             </a>
             <a
-              href="https://in.linkedin.com/in/vaidik-gandhi-395b11378"
+              href="https://vaidikratnam.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[var(--text)] transition-colors inline-flex items-center gap-1"
+              className="hover:text-[#F5C26B] transition-colors inline-flex items-center gap-1"
             >
-              <span>LinkedIn</span>
+              <span>vaidikratnam.com</span>
               <ArrowUpRight className="w-3 h-3" />
             </a>
-            <Link href="/credentials" className="hover:text-[var(--text)] transition-colors">
-              Credentials
-            </Link>
-            <Link href="/contact" className="hover:text-[var(--text)] transition-colors">
-              Contact
-            </Link>
+            <Link href="/credentials" className="hover:text-white transition-colors">Credentials</Link>
+            <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
           </div>
         </div>
 
@@ -124,10 +80,10 @@ export const FooterSection: React.FC = () => {
                 proceduralAudio.tick();
                 setPaletteOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[var(--surface-1)] border border-[var(--border)] hover:border-[var(--border-hover)] text-[11px] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
+              className="px-2.5 py-1.5 rounded-md border border-white/10 hover:border-white/30 bg-white/[0.02] text-typography-muted hover:text-white transition-colors inline-flex items-center gap-1.5 cursor-pointer text-[11px]"
             >
-              <Command className="w-3 h-3 text-[var(--accent)]" />
-              <span>⌘K</span>
+              <Command className="w-3 h-3 text-accent-android" />
+              <span>Palette (⌘K)</span>
             </button>
             <button
               type="button"
@@ -135,27 +91,28 @@ export const FooterSection: React.FC = () => {
                 proceduralAudio.tick();
                 openTerminal();
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[var(--surface-1)] border border-[var(--border)] hover:border-[var(--border-hover)] text-[11px] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
+              className="px-2.5 py-1.5 rounded-md border border-white/10 hover:border-sky-400/40 bg-white/[0.02] text-typography-muted hover:text-sky-400 transition-colors inline-flex items-center gap-1.5 cursor-pointer text-[11px]"
             >
-              <Terminal className="w-3 h-3 text-[var(--accent-cyan)]" />
-              <span>CLI</span>
+              <Terminal className="w-3 h-3" />
+              <span>CLI (`)</span>
             </button>
           </div>
 
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 text-[11px] hover:text-[var(--accent)] transition-colors cursor-pointer"
+            className="obsidian-glass inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-white/10 hover:border-white/30 text-white transition-colors cursor-pointer"
+            aria-label="Scroll to top"
           >
-            <span>Back to top</span>
-            <ArrowUp className="w-3 h-3" />
+            <span>Back to Top</span>
+            <ArrowUp className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
 
-      <div className="pt-5 flex flex-wrap items-center justify-between gap-2 text-[10px]">
-        <span>© {new Date().getFullYear()} Vaidik Gandhi</span>
-        <span>Built with Next.js, TypeScript, Tailwind &amp; Three.js</span>
+      <div className="pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-typography-faint">
+        <span>© 2026 Vaidik Gandhi · Built with Next.js, TypeScript &amp; Tailwind CSS</span>
+        <span>Bhopal, India (IST)</span>
       </div>
     </footer>
   );

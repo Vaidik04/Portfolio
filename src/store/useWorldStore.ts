@@ -16,19 +16,12 @@ export type SectionId =
   | "contact";
 
 export type DisplayMode = "experience" | "fast";
-export type ThemeMode = "dark" | "light";
 
 export interface WorldState {
-  // Theme: "dark" (#07080C) or "light" (#F6F7FB)
-  theme: ThemeMode;
-  setTheme: (theme: ThemeMode) => void;
-  toggleTheme: () => void;
-
-  // Display Mode: "experience" (3D WebGL) or "fast" (2D Editorial)
+  // Display Mode: "experience" (Full 3D WebGPU/WebGL2 World) or "fast" (2D Editorial High-Speed)
   displayMode: DisplayMode;
   setDisplayMode: (mode: DisplayMode) => void;
   toggleDisplayMode: () => void;
-  hydratePreferences: () => void;
 
   // The Big Idea: "Pull the Plug" Signature State
   isPlugPulled: boolean;
@@ -112,25 +105,6 @@ export interface WorldState {
 }
 
 export const useWorldStore = create<WorldState>((set, get) => ({
-  theme: "dark",
-  setTheme: (theme) => {
-    proceduralAudio.tick();
-    if (typeof document !== "undefined") {
-      document.documentElement.classList.toggle("light", theme === "light");
-      document.documentElement.classList.toggle("dark", theme === "dark");
-    }
-    if (typeof window !== "undefined") {
-      try {
-        localStorage.setItem("vaidik_theme", theme);
-      } catch {}
-    }
-    set({ theme });
-  },
-  toggleTheme: () => {
-    const next: ThemeMode = get().theme === "dark" ? "light" : "dark";
-    get().setTheme(next);
-  },
-
   displayMode: "experience",
   setDisplayMode: (displayMode) => {
     proceduralAudio.tick();
@@ -151,29 +125,6 @@ export const useWorldStore = create<WorldState>((set, get) => ({
       } catch {}
     }
     set({ displayMode: next });
-  },
-  hydratePreferences: () => {
-    if (typeof window === "undefined") return;
-    try {
-      const savedTheme = localStorage.getItem("vaidik_theme");
-      if (savedTheme === "light" || savedTheme === "dark") {
-        document.documentElement.classList.toggle("light", savedTheme === "light");
-        document.documentElement.classList.toggle("dark", savedTheme === "dark");
-        set({ theme: savedTheme });
-      }
-      const savedMode = localStorage.getItem("vaidik_display_mode");
-      if (savedMode === "experience" || savedMode === "fast") {
-        set({ displayMode: savedMode });
-        return;
-      }
-      // Default to 2D on low-power devices, small screens, or reduced-motion
-      const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-      const smallScreen = window.innerWidth < 768;
-      const lowCores = typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4;
-      if (reducedMotion || smallScreen || lowCores) {
-        set({ displayMode: "fast" });
-      }
-    } catch {}
   },
 
   isPlugPulled: false,
