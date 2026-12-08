@@ -14,7 +14,7 @@ const IDENTITY_MENU: FlowingMenuItem[] = [
     marquee: "Bhopal · LNCT CSE '26 · First Principles · Self-Taught Craft",
     meta: "/about",
     href: "/about",
-    accent: "#3DDC84",
+    accent: "#E8B968",
   },
   {
     num: "02",

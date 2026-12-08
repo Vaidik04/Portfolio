@@ -80,8 +80,8 @@ export const Navbar: React.FC = () => {
           visible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
         } ${
           scrolled
-            ? "bg-[#080E18]/90 backdrop-blur-xl border-[#9BAABD]/[0.15]"
-            : "bg-[#080E18]/55 backdrop-blur-md border-[#9BAABD]/[0.1]"
+            ? "bg-[#070709]/92 backdrop-blur-xl border-[#F7F4EF]/[0.11]"
+            : "bg-[#070709]/60 backdrop-blur-md border-[#F7F4EF]/[0.07]"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-4">

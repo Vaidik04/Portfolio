@@ -112,10 +112,10 @@ export const HeroSection: React.FC = () => {
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
         >
           <Aurora
-            colorStops={["#36CDBB", "#58D9E8", "#19263A"]}
-            amplitude={0.8}
-            blend={0.6}
-            speed={0.42}
+            colorStops={["#E8B968", "#D97706", "#1B1B24"]}
+            amplitude={0.78}
+            blend={0.62}
+            speed={0.4}
             height={0.55}
             glow={0.85}
             layers={2}
@@ -134,8 +134,8 @@ export const HeroSection: React.FC = () => {
           <DotGrid
             dotSize={3}
             gap={26}
-            baseColor="#19263A"
-            activeColor="#36CDBB"
+            baseColor="#1E1C18"
+            activeColor="#E8B968"
             proximity={145}
             shockRadius={260}
             shockStrength={4}
@@ -208,17 +208,17 @@ export const HeroSection: React.FC = () => {
           <div className="mb-5 inline-flex flex-wrap items-center gap-2 w-fit max-w-full px-3 sm:px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-white/[0.03] border border-white/[0.09] backdrop-blur-md text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.15em] text-typography-muted">
             <span
               className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
-                isDisconnected ? "bg-accent-android animate-ping" : "bg-accent-android shadow-[0_0_8px_#3DDC84]"
+                isDisconnected ? "bg-accent-android animate-ping" : "bg-[#E8B968] shadow-[0_0_8px_#E8B968]"
               }`}
             />
             <ShinyText
               text="Vaidik Gandhi · Bhopal, IN"
-              color="#94A3B8"
-              shineColor="#3DDC84"
+              color="#A9A297"
+              shineColor="#E8B968"
               speed={3.2}
               className="font-medium"
             />
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-android/10 border border-accent-android/30 text-accent-android text-[10px] font-mono tracking-wider min-w-[96px] justify-center overflow-hidden">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#E8B968]/10 border border-[#E8B968]/35 text-[#E8B968] text-[10px] font-mono tracking-wider min-w-[96px] justify-center overflow-hidden">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
                   key={FOCUS_TOPICS[focusIdx]}
@@ -270,9 +270,9 @@ export const HeroSection: React.FC = () => {
                   proceduralAudio.tick();
                   document.getElementById("about-me")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="btn-chrome-sweep inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-gradient-to-r from-white via-[#F4F4F5] to-[#D4D4D8] text-[#050608] font-mono font-bold text-xs uppercase tracking-wider shadow-[0_0_32px_-8px_rgba(61,220,132,0.55)] transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
+                className="btn-chrome-sweep inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-gradient-to-r from-[#F7F4EF] via-[#F7F4EF] to-[#E5DEC9] text-[#070709] font-mono font-bold text-xs uppercase tracking-wider shadow-[0_0_32px_-8px_rgba(232,185,104,0.5)] transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-accent-android" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#E8B968]" />
                 <span>Who I Am</span>
                 <ArrowDown className="w-3.5 h-3.5" />
               </button>
@@ -283,16 +283,16 @@ export const HeroSection: React.FC = () => {
                 as={Link}
                 href="/contact"
                 onClick={() => proceduralAudio.tick()}
-                color="#3DDC84"
-                trailColor="#22D3EE"
+                color="#E8B968"
+                trailColor="#F5CE85"
                 duration={4.2}
                 radius={999}
-                backgroundColor="rgba(9, 11, 16, 0.85)"
-                borderColor="rgba(255, 255, 255, 0.14)"
-                className="!px-5 sm:!px-6 !py-3 sm:!py-3.5 font-mono text-xs uppercase tracking-wider text-white backdrop-blur-md hover:!bg-[#0F121A] transition-colors"
+                backgroundColor="rgba(13, 13, 17, 0.88)"
+                borderColor="rgba(247, 244, 239, 0.14)"
+                className="!px-5 sm:!px-6 !py-3 sm:!py-3.5 font-mono text-xs uppercase tracking-wider text-[#F7F4EF] backdrop-blur-md hover:!bg-[#131319] transition-colors"
               >
                 <span>Say Hello</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-accent-android" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#E8B968]" />
               </StarBorder>
             </Magnetic>
           </div>
@@ -333,7 +333,7 @@ export const HeroSection: React.FC = () => {
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-4 rounded-3xl bg-[radial-gradient(circle_at_60%_35%,rgba(61,220,132,0.14),rgba(34,211,238,0.06)_45%,transparent_72%)] blur-2xl opacity-80"
+            className="pointer-events-none absolute -inset-4 rounded-3xl bg-[radial-gradient(circle_at_60%_35%,rgba(232,185,104,0.14),rgba(245,206,133,0.05)_45%,transparent_72%)] blur-2xl opacity-85"
           />
           <TiltedCard
             containerHeight={450}
@@ -347,14 +347,14 @@ export const HeroSection: React.FC = () => {
             radius={16}
             className="w-[390px] h-[450px] rounded-2xl border border-white/[0.12] bg-[#090B10] overflow-hidden shadow-[0_28px_80px_-28px_rgba(0,0,0,0.95)]"
           >
-            <div className="relative w-[390px] h-[450px] bg-[#181A20]">
+            <div className="relative w-[390px] h-[450px] bg-[#131319]">
               {/* Top Specular Edge & Futuristic Corner Reticles */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-[1px] z-30 bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[1px] z-30 bg-gradient-to-r from-transparent via-[#E8B968]/70 to-transparent"
               />
-              <span aria-hidden="true" className="pointer-events-none absolute top-2.5 left-2.5 w-2.5 h-2.5 border-t border-l border-accent-android/60 z-30 rounded-tl-sm" />
-              <span aria-hidden="true" className="pointer-events-none absolute top-2.5 right-2.5 w-2.5 h-2.5 border-t border-r border-cyan-400/60 z-30 rounded-tr-sm" />
+              <span aria-hidden="true" className="pointer-events-none absolute top-2.5 left-2.5 w-2.5 h-2.5 border-t border-l border-[#E8B968]/70 z-30 rounded-tl-sm" />
+              <span aria-hidden="true" className="pointer-events-none absolute top-2.5 right-2.5 w-2.5 h-2.5 border-t border-r border-[#F5CE85]/60 z-30 rounded-tr-sm" />
               <Image
                 src="/assets/vaidik_hero_portrait.jpg"
                 alt="Vaidik Gandhi studio portrait"
@@ -430,16 +430,16 @@ export const HeroSection: React.FC = () => {
             key={app.id}
             href={app.href}
             onClick={() => proceduralAudio.tick()}
-            className="group relative flex items-center gap-3 rounded-xl bg-[#0C1422]/85 hover:bg-[#101B2B] border border-[#9BAABD]/[0.13] hover:border-[#9BAABD]/30 backdrop-blur-md px-3.5 py-2.5 sm:py-3 transition-all min-w-0 overflow-hidden"
+            className="group relative flex items-center gap-3 rounded-xl bg-[#0D0D11]/88 hover:bg-[#131319] border border-[#F7F4EF]/[0.1] hover:border-[#E8B968]/35 backdrop-blur-md px-3.5 py-2.5 sm:py-3 transition-all min-w-0 overflow-hidden"
           >
             <span
               aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-[1.5px] opacity-65 group-hover:opacity-100 transition-opacity"
+              className="absolute inset-x-0 top-0 h-[1.5px] opacity-70 group-hover:opacity-100 transition-opacity"
               style={{
                 background: `linear-gradient(90deg, transparent, ${app.accent}, transparent)`,
               }}
             />
-            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-lg overflow-hidden border border-white/10 bg-[#080E18] flex-shrink-0">
+            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-lg overflow-hidden border border-white/10 bg-[#070709] flex-shrink-0">
               <Image
                 src={app.icon}
                 alt={`${app.name} icon`}
@@ -450,17 +450,17 @@ export const HeroSection: React.FC = () => {
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs sm:text-sm font-heading font-bold text-[#F3F6FA] truncate">
+                <span className="text-xs sm:text-sm font-heading font-bold text-[#F7F4EF] truncate">
                   {app.name}
                 </span>
                 <span
-                  className="text-[9px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#080E18]/80 border border-white/10 flex-shrink-0"
+                  className="text-[9px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#070709]/80 border border-white/10 flex-shrink-0"
                   style={{ color: app.accent }}
                 >
                   Published
                 </span>
               </div>
-              <div className="text-[11px] font-mono text-[#9BAABD] truncate mt-0.5">
+              <div className="text-[11px] font-mono text-[#A9A297] truncate mt-0.5">
                 {app.subtitle}
               </div>
             </div>

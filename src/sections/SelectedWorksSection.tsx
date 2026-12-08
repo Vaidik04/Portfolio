@@ -72,15 +72,15 @@ export const SelectedWorksSection: React.FC = () => {
   return (
     <section
       id="selected-works"
-      className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-[1280px] mx-auto w-full z-10 pointer-events-auto border-t border-[#9BAABD]/[0.13]"
+      className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-[1280px] mx-auto w-full z-10 pointer-events-auto border-t border-[#F7F4EF]/[0.1]"
     >
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#9BAABD]/[0.13]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#F7F4EF]/[0.1]">
         <div>
-          <div className="text-[11px] font-mono uppercase tracking-widest text-[#36CDBB] mb-2">
+          <div className="text-[11px] font-mono uppercase tracking-widest text-[#E8B968] mb-2">
             03 // Published Products
           </div>
-          <h2 className="swiss-heading font-heading font-bold text-[#F3F6FA]">
+          <h2 className="swiss-heading font-heading font-bold text-[#F7F4EF]">
             Three launched Android apps.
           </h2>
         </div>
@@ -88,7 +88,7 @@ export const SelectedWorksSection: React.FC = () => {
         <Link
           href="/projects"
           onClick={() => proceduralAudio.tick()}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F3F6FA] hover:bg-[#36CDBB] text-[#080E18] font-mono font-bold text-xs uppercase tracking-wider self-start sm:self-auto transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F7F4EF] hover:bg-[#E8B968] text-[#070709] font-mono font-bold text-xs uppercase tracking-wider self-start sm:self-auto transition-colors"
         >
           <span>All {PROJECTS.length} Builds</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -100,7 +100,7 @@ export const SelectedWorksSection: React.FC = () => {
         {FLAGSHIPS.map((app, idx) => (
           <article
             key={app.id}
-            className="group relative rounded-2xl bg-[#0C1422]/90 border border-[#9BAABD]/[0.14] hover:border-[#9BAABD]/30 backdrop-blur-md p-5 flex flex-col justify-between gap-4 overflow-hidden transition-colors"
+            className="group relative rounded-2xl bg-[#0D0D11]/90 border border-[#F7F4EF]/[0.11] hover:border-[#E8B968]/35 backdrop-blur-md p-5 flex flex-col justify-between gap-4 overflow-hidden transition-colors"
           >
             <span
               aria-hidden="true"
@@ -112,7 +112,7 @@ export const SelectedWorksSection: React.FC = () => {
 
             <div>
               <div className="flex items-center gap-3">
-                <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-white/15 bg-[#080E18] flex-shrink-0">
+                <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-white/15 bg-[#070709] flex-shrink-0">
                   <Image
                     src={app.icon}
                     alt={`${app.name} icon`}
@@ -128,13 +128,13 @@ export const SelectedWorksSection: React.FC = () => {
                   >
                     {app.num} // {app.domain}
                   </div>
-                  <h3 className="text-lg font-heading font-bold text-[#F3F6FA] truncate">
+                  <h3 className="text-lg font-heading font-bold text-[#F7F4EF] truncate">
                     {app.name}
                   </h3>
                 </div>
               </div>
 
-              <p className="mt-3 text-xs sm:text-sm text-[#9BAABD] font-sans leading-relaxed line-clamp-2">
+              <p className="mt-3 text-xs sm:text-sm text-[#A9A297] font-sans leading-relaxed line-clamp-2">
                 {app.tagline}
               </p>
             </div>
@@ -146,7 +146,7 @@ export const SelectedWorksSection: React.FC = () => {
                 proceduralAudio.tick();
                 setLightboxIdx(idx);
               }}
-              className="group/shot relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-[#9BAABD]/20 bg-[#080E18] text-left cursor-pointer"
+              className="group/shot relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-[#F7F4EF]/15 bg-[#070709] text-left cursor-pointer"
             >
               <Image
                 src={app.screen}
@@ -155,9 +155,9 @@ export const SelectedWorksSection: React.FC = () => {
                 sizes="(max-width: 768px) 92vw, 380px"
                 className="object-cover object-top transition-transform duration-300 group-hover/shot:scale-[1.03]"
               />
-              <div className="absolute inset-x-0 bottom-0 px-3 py-2 bg-gradient-to-t from-[#080E18] via-[#080E18]/80 to-transparent flex items-center justify-between text-[10px] font-mono text-[#F3F6FA]">
+              <div className="absolute inset-x-0 bottom-0 px-3 py-2 bg-gradient-to-t from-[#070709] via-[#070709]/80 to-transparent flex items-center justify-between text-[10px] font-mono text-[#F7F4EF]">
                 <span>{app.screenLabel}</span>
-                <ZoomIn className="w-3.5 h-3.5 text-[#36CDBB]" />
+                <ZoomIn className="w-3.5 h-3.5 text-[#E8B968]" />
               </div>
             </button>
 
@@ -176,7 +176,7 @@ export const SelectedWorksSection: React.FC = () => {
                 href={app.playUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[#9BAABD] hover:text-[#F3F6FA] transition-colors"
+                className="inline-flex items-center gap-1.5 text-[#A9A297] hover:text-[#F7F4EF] transition-colors"
               >
                 <Play className="w-3 h-3 fill-current" />
                 <span>Play Store</span>
@@ -187,29 +187,29 @@ export const SelectedWorksSection: React.FC = () => {
       </div>
 
       {/* Compact Destination Row */}
-      <div className="mt-6 pt-5 border-t border-[#9BAABD]/[0.13] flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
-        <span className="text-[#9BAABD]">
+      <div className="mt-6 pt-5 border-t border-[#F7F4EF]/[0.1] flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
+        <span className="text-[#A9A297]">
           Explore the 3D stack, {PROJECTS.length}-project R&amp;D archive, or live benchmarks.
         </span>
         <div className="flex flex-wrap items-center gap-5">
           <Link
             href="/architecture"
             onClick={() => proceduralAudio.tick()}
-            className="text-[#F3F6FA] hover:text-[#36CDBB] transition-colors"
+            className="text-[#F7F4EF] hover:text-[#E8B968] transition-colors"
           >
             3D Architecture →
           </Link>
           <Link
             href="/lab"
             onClick={() => proceduralAudio.tick()}
-            className="text-[#9BAABD] hover:text-[#F3F6FA] transition-colors"
+            className="text-[#A9A297] hover:text-[#F7F4EF] transition-colors"
           >
             R&amp;D Lab →
           </Link>
           <Link
             href="/proof"
             onClick={() => proceduralAudio.tick()}
-            className="text-[#36CDBB] hover:underline"
+            className="text-[#E8B968] hover:underline"
           >
             Live Proof →
           </Link>

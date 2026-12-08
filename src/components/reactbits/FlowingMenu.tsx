@@ -76,7 +76,7 @@ export const FlowingMenu: React.FC<FlowingMenuProps> = ({ items, className = "" 
                     <span>{item.label}</span>
                     <span
                       className="w-1.5 h-1.5 rounded-full"
-                      style={{ backgroundColor: item.accent || "#3DDC84" }}
+                      style={{ backgroundColor: item.accent || "#E8B968" }}
                     />
                     <span className="font-normal opacity-80">{item.marquee}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />

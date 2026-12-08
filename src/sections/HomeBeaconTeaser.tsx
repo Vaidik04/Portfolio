@@ -29,18 +29,18 @@ export const HomeBeaconTeaser: React.FC = () => {
       id="contact"
       className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full z-10 pointer-events-auto"
     >
-      <div className="relative border-t border-white/[0.08] pt-12 pb-6 overflow-hidden">
+      <div className="relative border-t border-[#F7F4EF]/[0.1] pt-12 pb-6 overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none -top-12 left-1/3 absolute w-[480px] h-[220px] rounded-full bg-[radial-gradient(circle,rgba(61,220,132,0.12),rgba(34,211,238,0.04)_50%,transparent_75%)] blur-3xl"
+          className="pointer-events-none -top-12 left-1/3 absolute w-[480px] h-[220px] rounded-full bg-[radial-gradient(circle,rgba(232,185,104,0.13),rgba(245,206,133,0.04)_50%,transparent_75%)] blur-3xl"
         />
-        <div className="relative z-10 text-[11px] font-mono uppercase tracking-widest text-accent-android mb-3">
+        <div className="relative z-10 text-[11px] font-mono uppercase tracking-widest text-[#E8B968] mb-3">
           05 // Contact
         </div>
 
-        <h2 className="relative z-10 swiss-heading font-heading font-bold text-white max-w-3xl">
+        <h2 className="relative z-10 swiss-heading font-heading font-bold text-[#F7F4EF] max-w-3xl">
           Say hello.
-          <span className="block text-typography-muted font-normal mt-1">
+          <span className="block text-[#A9A297] font-normal mt-1">
             Always up for hard problems and honest conversations.
           </span>
         </h2>
@@ -50,7 +50,7 @@ export const HomeBeaconTeaser: React.FC = () => {
             <Link
               href="/contact"
               onClick={() => proceduralAudio.tick()}
-              className="btn-chrome-sweep inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-[#050608] hover:bg-accent-android font-mono font-bold text-xs uppercase tracking-wider shadow-[0_0_28px_-8px_rgba(61,220,132,0.5)] transition-colors"
+              className="btn-chrome-sweep inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#F7F4EF] text-[#070709] hover:bg-[#E8B968] font-mono font-bold text-xs uppercase tracking-wider shadow-[0_0_28px_-8px_rgba(232,185,104,0.5)] transition-colors"
             >
               <span>Open Inquiry Form</span>
               <ArrowRight className="w-3.5 h-3.5" />

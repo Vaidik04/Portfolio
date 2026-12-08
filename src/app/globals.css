@@ -3,25 +3,25 @@
 @tailwind utilities;
 
 :root {
-  /* Sovereign Digital Engineering Navy & Teal Palette */
-  --bg: #080E18;
-  --surface-1: #0C1422;
-  --surface-2: #101B2B;
-  --surface-3: #19263A;
-  --border: rgba(155, 170, 189, 0.13);
-  --border-hover: rgba(155, 170, 189, 0.28);
+  /* Obsidian & Warm Gold / Amber Editorial Palette */
+  --bg: #070709;
+  --surface-1: #0D0D11;
+  --surface-2: #131319;
+  --surface-3: #1B1B24;
+  --border: rgba(247, 244, 239, 0.11);
+  --border-hover: rgba(232, 185, 104, 0.35);
 
-  --text: #F3F6FA;
-  --text-muted: #9BAABD;
-  --text-faint: #6E8096;
+  --text: #F7F4EF;
+  --text-muted: #A9A297;
+  --text-faint: #756F65;
 
-  --accent: #36CDBB;
-  --accent-hover: #58D9E8;
-  --accent-press: #2AB3A2;
-  --accent-on: #080E18;
+  --accent: #E8B968;
+  --accent-hover: #F5CE85;
+  --accent-press: #D19E4A;
+  --accent-on: #070709;
 
   --danger: #F43F5E;
-  --success: #36CDBB;
+  --success: #E8B968;
   --warning: #F59E0B;
 
   /* Editorial Motion Tokens */
@@ -171,10 +171,10 @@ body {
 .obsidian-glass-strong {
   position: relative;
   overflow: hidden;
-  background: rgba(12, 20, 34, 0.78);
+  background: rgba(13, 13, 17, 0.8);
   -webkit-backdrop-filter: blur(28px);
   backdrop-filter: blur(28px);
-  box-shadow: 0 20px 50px -20px rgba(4, 8, 15, 0.85), inset 0 1px 1px rgba(155, 170, 189, 0.14);
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(247, 244, 239, 0.12);
 }
 
 .obsidian-glass-strong::before {

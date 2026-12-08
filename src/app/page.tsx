@@ -87,7 +87,7 @@ export default function Home() {
       ) : (
         <div
           aria-hidden="true"
-          className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#080E18]"
+          className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#070709]"
         />
       )}
 
@@ -105,7 +105,7 @@ export default function Home() {
 
       {/* 5. Minimal 4-Act Personal Portfolio Flow with Tactile ClickSpark */}
       <ClickSpark
-        sparkColor={["#3DDC84", "#22D3EE", "#F4F4F5"]}
+        sparkColor={["#E8B968", "#F5CE85", "#F7F4EF"]}
         sparkSize={9}
         sparkRadius={18}
         sparkCount={8}
@@ -113,7 +113,7 @@ export default function Home() {
       >
         <main className="relative z-10 flex flex-col min-h-screen pointer-events-none w-full max-w-full overflow-x-clip">
           <HeroSection />
-          <div className="w-full border-y border-[#9BAABD]/[0.12] py-3 bg-[#0C1422]/85 pointer-events-auto overflow-x-clip">
+          <div className="w-full border-y border-[#F7F4EF]/[0.09] py-3 bg-[#0D0D11]/85 pointer-events-auto overflow-x-clip">
             <ScrollVelocity
               texts={[
                 "VAIDIK GANDHI · BHOPAL, INDIA · QUIETLY FOCUSED · RESTLESSLY CURIOUS · FIRST PRINCIPLES ·",
