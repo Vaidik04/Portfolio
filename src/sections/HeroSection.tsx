@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Check, Command, Copy } from "lucide-react";
 import { useWorldStore } from "@/store/useWorldStore";
 import { proceduralAudio } from "@/lib/proceduralAudio";
@@ -11,14 +11,26 @@ import { Magnetic } from "@/components/ui/Magnetic";
 import TiltedCard from "@/components/reactbits/TiltedCard";
 import BlurText from "@/components/reactbits/BlurText";
 import ShinyText from "@/components/reactbits/ShinyText";
+import DotGrid from "@/components/reactbits/DotGrid";
+import StarBorder from "@/components/reactbits/StarBorder";
 
 const IDENTITY_TRAITS = ["Curious", "First Principles", "Patient", "Independent"];
+const FOCUS_TOPICS = ["Systems", "Applied AI", "Local-First", "First Principles"];
 
 export const HeroSection: React.FC = () => {
   const { isPlugPulled, isOffline, setPaletteOpen } = useWorldStore();
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [spotlight, setSpotlight] = useState({ x: 50, y: 35 });
+  const [focusIdx, setFocusIdx] = useState(0);
   const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (shouldReduceMotion) return;
+    const id = setInterval(() => {
+      setFocusIdx((prev) => (prev + 1) % FOCUS_TOPICS.length);
+    }, 2400);
+    return () => clearInterval(id);
+  }, [shouldReduceMotion]);
   const sectionRef = useRef<HTMLElement>(null);
   const isDisconnected = isPlugPulled || isOffline;
 
@@ -58,11 +70,33 @@ export const HeroSection: React.FC = () => {
       }}
       className="relative min-h-[100dvh] flex flex-col justify-between pt-16 sm:pt-24 pb-5 lg:pb-7 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full z-10 pointer-events-auto"
     >
-      {/* Subtle 48px Architectural Coordinate Backdrop + Cursor-Reactive Spotlight */}
+      {/* Interactive WebGL DotGrid + Coordinate Backdrop + Cursor Spotlight */}
       <div
         aria-hidden="true"
         className="hero-coord-grid pointer-events-none absolute inset-0 z-0"
       />
+      {!shouldReduceMotion && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 opacity-85"
+        >
+          <DotGrid
+            dotSize={3}
+            gap={26}
+            baseColor="#1C2430"
+            activeColor="#3DDC84"
+            proximity={145}
+            shockRadius={260}
+            shockStrength={4}
+            glow={0.65}
+            fade={0.35}
+            opacity={0.7}
+            intro={false}
+            mouseInteraction
+            clickShock
+          />
+        </div>
+      )}
       {!shouldReduceMotion && (
         <div
           aria-hidden="true"
@@ -119,7 +153,7 @@ export const HeroSection: React.FC = () => {
           transition={entryTransition}
           className="lg:col-span-7 flex flex-col"
         >
-          <div className="mb-5 flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.15em] text-typography-muted">
+          <div className="mb-5 flex flex-wrap items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.15em] text-typography-muted">
             <span
               className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
                 isDisconnected ? "bg-accent-android animate-ping" : "bg-accent-android"
@@ -132,6 +166,20 @@ export const HeroSection: React.FC = () => {
               speed={3.2}
               className="font-medium"
             />
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-accent-android/10 border border-accent-android/30 text-accent-android text-[10px] font-mono tracking-wider min-w-[96px] justify-center overflow-hidden">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={FOCUS_TOPICS[focusIdx]}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 6, filter: "blur(4px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, filter: "blur(4px)" }}
+                  transition={{ duration: 0.25, ease: "easeOut" }}
+                  className="inline-block whitespace-nowrap"
+                >
+                  {FOCUS_TOPICS[focusIdx]}
+                </motion.span>
+              </AnimatePresence>
+            </span>
           </div>
 
           <h1 className="swiss-display font-heading font-bold text-white">
@@ -178,14 +226,21 @@ export const HeroSection: React.FC = () => {
             </Magnetic>
 
             <Magnetic strength={0.16}>
-              <Link
+              <StarBorder
+                as={Link}
                 href="/contact"
                 onClick={() => proceduralAudio.tick()}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[#090B10] hover:bg-[#0F121A] border border-white/[0.14] hover:border-white/30 text-white font-mono text-xs uppercase tracking-wider transition-colors"
+                color="#3DDC84"
+                trailColor="#22D3EE"
+                duration={4.2}
+                radius={6}
+                backgroundColor="#090B10"
+                borderColor="rgba(255, 255, 255, 0.14)"
+                className="!px-5 !py-3 font-mono text-xs uppercase tracking-wider text-white hover:!bg-[#0F121A] transition-colors"
               >
                 <span>Say Hello</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-accent-android" />
-              </Link>
+              </StarBorder>
             </Magnetic>
           </div>
 
