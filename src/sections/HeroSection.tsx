@@ -1,77 +1,36 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Check, Command, Copy } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowDown, ArrowUpRight, Check, Copy } from "lucide-react";
 import { useWorldStore } from "@/store/useWorldStore";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { Magnetic } from "@/components/ui/Magnetic";
 import TiltedCard from "@/components/reactbits/TiltedCard";
-import BlurText from "@/components/reactbits/BlurText";
-import ShinyText from "@/components/reactbits/ShinyText";
-import DotGrid from "@/components/reactbits/DotGrid";
 import StarBorder from "@/components/reactbits/StarBorder";
-import Aurora from "@/components/reactbits/Aurora";
+
+const DynamicHero3DField = dynamic(
+  () => import("@/components/canvas/Hero3DField").then((m) => m.Hero3DField),
+  { ssr: false }
+);
 
 const IDENTITY_TRAITS = ["Curious", "First Principles", "Patient", "Independent"];
-const FOCUS_TOPICS = ["Systems", "Applied AI", "Offline-First Android", "First Principles"];
-
-const HERO_FLAGSHIPS = [
-  {
-    id: "girvi",
-    name: "Girvi (गिरवी)",
-    subtitle: "Pawn & Loan Ledger",
-    icon: "/assets/apps/girvi/logo.png",
-    accent: "#F59E0B",
-    badge: "AMBER · LEDGER",
-    href: "/projects/girvi",
-  },
-  {
-    id: "jewelbill",
-    name: "JewelBill",
-    subtitle: "Jewellery GST & POS",
-    icon: "/assets/apps/jewelbill/logo.png",
-    accent: "#F5C26B",
-    badge: "GOLD · RETAIL POS",
-    href: "/projects/jewelbill",
-  },
-  {
-    id: "advokosh",
-    name: "AdvoKosh",
-    subtitle: "Advocate Practice Suite",
-    icon: "/assets/apps/advokosh/logo.png",
-    accent: "#3B82F6",
-    badge: "BLUE · LEGAL",
-    href: "/projects/advokosh",
-  },
-];
 
 export const HeroSection: React.FC = () => {
-  const { isPlugPulled, isOffline, setPaletteOpen } = useWorldStore();
+  const { displayMode, scrollProgress, theme } = useWorldStore();
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [spotlight, setSpotlight] = useState({ x: 50, y: 35 });
-  const [focusIdx, setFocusIdx] = useState(0);
+  const [isDesktop, setIsDesktop] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (shouldReduceMotion) return;
-    const id = setInterval(() => {
-      setFocusIdx((prev) => (prev + 1) % FOCUS_TOPICS.length);
-    }, 2400);
-    return () => clearInterval(id);
-  }, [shouldReduceMotion]);
-  const sectionRef = useRef<HTMLElement>(null);
-  const isDisconnected = isPlugPulled || isOffline;
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-
-  const parallaxY = useTransform(scrollYProgress, [0, 1], [0, -36]);
-  const parallaxOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.25]);
+    const check = () => setIsDesktop(window.innerWidth >= 1024);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
 
   const copyEmail = async () => {
     proceduralAudio.tick();
@@ -84,112 +43,59 @@ export const HeroSection: React.FC = () => {
     }
   };
 
-  const entryTransition = shouldReduceMotion
-    ? { duration: 0 }
-    : { duration: 0.45, ease: [0.16, 1, 0.3, 1] as const };
+  const easeOut = [0.16, 1, 0.3, 1] as const;
 
   return (
     <section
-      ref={sectionRef}
       id="hero"
-      onMouseMove={(e) => {
-        if (shouldReduceMotion) return;
-        const rect = e.currentTarget.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width) * 100;
-        const y = ((e.clientY - rect.top) / rect.height) * 100;
-        setSpotlight({ x, y });
-      }}
-      className="relative min-h-[100dvh] flex flex-col justify-between pt-16 sm:pt-24 pb-5 lg:pb-7 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full z-10 pointer-events-auto"
+      className="relative min-h-[100dvh] flex flex-col justify-between pt-20 sm:pt-24 pb-8 px-4 sm:px-6 lg:px-8 max-w-[1280px] mx-auto w-full z-10 pointer-events-none"
     >
-      {/* Volumetric WebGL Aurora + Interactive DotGrid + Coordinate Backdrop */}
+      {/* Coordinate Grid + Optional Lightweight 3D Instanced Field (2D/Reduced-Motion safe) */}
       <div
         aria-hidden="true"
         className="hero-coord-grid pointer-events-none absolute inset-0 z-0"
       />
-      {!shouldReduceMotion && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
-        >
-          <Aurora
-            colorStops={["#E8B968", "#D97706", "#1B1B24"]}
-            amplitude={0.78}
-            blend={0.62}
-            speed={0.4}
-            height={0.55}
-            glow={0.85}
-            layers={2}
-            opacity={0.28}
-            dpr={1.5}
-            intro={false}
-            mouseInteraction
-          />
-        </div>
-      )}
-      {!shouldReduceMotion && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 opacity-80"
-        >
-          <DotGrid
-            dotSize={3}
-            gap={26}
-            baseColor="#1E1C18"
-            activeColor="#E8B968"
-            proximity={145}
-            shockRadius={260}
-            shockStrength={4}
-            glow={0.65}
-            fade={0.35}
-            opacity={0.7}
-            dpr={1.5}
-            intro={false}
-            mouseInteraction
-            clickShock
-          />
-        </div>
-      )}
-      {!shouldReduceMotion && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300 hidden lg:block"
-          style={{
-            background: `radial-gradient(620px circle at ${spotlight.x}% ${spotlight.y}%, rgba(61, 220, 132, 0.075), rgba(34, 211, 238, 0.03) 40%, transparent 72%)`,
-          }}
-        />
-      )}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-10 right-[4%] w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(61,220,132,0.06)_0%,rgba(255,255,255,0.025)_42%,transparent_72%)] blur-2xl z-0 hidden lg:block"
+        className="pointer-events-none absolute -top-16 right-[8%] w-[460px] h-[460px] rounded-full blur-3xl z-0"
+        style={{
+          background:
+            theme === "dark"
+              ? "radial-gradient(circle, rgba(108, 124, 255, 0.14) 0%, rgba(56, 225, 255, 0.05) 45%, transparent 72%)"
+              : "radial-gradient(circle, rgba(79, 95, 232, 0.1) 0%, rgba(8, 145, 178, 0.04) 45%, transparent 72%)",
+        }}
       />
+      {displayMode === "experience" && isDesktop && !shouldReduceMotion && (
+        <DynamicHero3DField scrollProgress={scrollProgress} />
+      )}
 
-      {/* Main 7 + 5 Asymmetric Editorial & Portrait Monolith */}
-      <motion.div
-        style={shouldReduceMotion ? undefined : { y: parallaxY, opacity: parallaxOpacity }}
-        className="relative z-10 my-auto py-2 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-center pointer-events-auto"
-      >
-        {/* Mobile Compact Portrait Banner (< lg) */}
-        <div className="lg:hidden flex items-center gap-3.5 p-3 rounded-xl border border-white/[0.1] bg-[#090B10]/90">
-          <div className="relative w-16 h-16 rounded-lg overflow-hidden border border-white/[0.12] bg-[#14171F] flex-shrink-0">
+      {/* Main 12-Column Asymmetric Hero */}
+      <div className="relative z-10 my-auto py-4 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pointer-events-auto">
+        {/* Mobile Compact Portrait Card (< lg) */}
+        <div className="lg:hidden flex items-center gap-3.5 p-3 rounded-xl border border-[var(--border)] bg-[var(--surface-1)]/90 backdrop-blur-md">
+          <div className="relative w-14 h-14 rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--surface-2)] flex-shrink-0">
             <Image
               src="/assets/vaidik_hero_portrait.jpg"
               alt="Vaidik Gandhi"
               fill
-              sizes="64px"
+              sizes="56px"
               className="object-cover object-top"
               priority
             />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-typography-faint">
-              <span className="text-white font-semibold truncate">Vaidik Gandhi</span>
-              <span className="text-accent-android flex-shrink-0">Bhopal, IN</span>
+            <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
+              <span className="text-[var(--text)] font-semibold truncate">Vaidik Gandhi</span>
+              <span className="inline-flex items-center gap-1.5 text-[var(--accent-cyan)] flex-shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-cyan)]" />
+                <span>Open to Work</span>
+              </span>
             </div>
-            <div className="mt-1.5 flex flex-wrap gap-1 text-[10px] font-mono text-slate-300">
+            <div className="mt-1.5 flex flex-wrap gap-1 text-[10px] font-mono text-[var(--text-muted)]">
               {IDENTITY_TRAITS.map((trait) => (
                 <span
                   key={trait}
-                  className="px-1.5 py-0.5 rounded bg-white/[0.04] border border-white/[0.08]"
+                  className="px-1.5 py-0.5 rounded bg-[var(--surface-2)] border border-[var(--border)]"
                 >
                   {trait}
                 </span>
@@ -198,68 +104,30 @@ export const HeroSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Left 7 Cols: Identity Eyebrow, Personal H1, 1-Sentence Lede, CTAs */}
+        {/* Left 7 Cols: Section Label, Headline, Value Prop, 2 CTAs */}
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={entryTransition}
+          transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.45, ease: easeOut }}
           className="lg:col-span-7 flex flex-col"
         >
-          <div className="mb-5 inline-flex flex-wrap items-center gap-2 w-fit max-w-full px-3 sm:px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-white/[0.03] border border-white/[0.09] backdrop-blur-md text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.15em] text-typography-muted">
-            <span
-              className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
-                isDisconnected ? "bg-accent-android animate-ping" : "bg-[#E8B968] shadow-[0_0_8px_#E8B968]"
-              }`}
-            />
-            <ShinyText
-              text="Vaidik Gandhi · Bhopal, IN"
-              color="#A9A297"
-              shineColor="#E8B968"
-              speed={3.2}
-              className="font-medium"
-            />
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#E8B968]/10 border border-[#E8B968]/35 text-[#E8B968] text-[10px] font-mono tracking-wider min-w-[96px] justify-center overflow-hidden">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={FOCUS_TOPICS[focusIdx]}
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 6, filter: "blur(4px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, filter: "blur(4px)" }}
-                  transition={{ duration: 0.25, ease: "easeOut" }}
-                  className="inline-block whitespace-nowrap"
-                >
-                  {FOCUS_TOPICS[focusIdx]}
-                </motion.span>
-              </AnimatePresence>
-            </span>
+          <div className="mb-5 inline-flex items-center gap-2.5 w-fit px-3.5 py-1.5 rounded-full bg-[var(--surface-1)] border border-[var(--border)] text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--text-muted)]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-cyan)] shadow-[0_0_8px_var(--accent-cyan)]" />
+            <span>01 // Vaidik Gandhi · Bhopal, IN</span>
           </div>
 
-          <h1 className="swiss-display font-heading font-bold text-white">
-            <BlurText
-              text="Quietly focused."
-              trigger="load"
-              delay={60}
-              animateBy="words"
-              direction="bottom"
-              blur={8}
-              distance={22}
-              className="block"
-            />
-            <BlurText
-              text="Restlessly curious."
-              trigger="load"
-              delay={75}
-              animateBy="words"
-              direction="bottom"
-              blur={8}
-              distance={22}
-              className="font-editorial-serif text-slate-300 tracking-[-0.015em] text-[1.04em] mt-2"
-            />
+          <h1
+            aria-label="Quietly focused. Restlessly curious."
+            className="swiss-display font-heading font-bold text-[var(--text)]"
+          >
+            <span className="block">Quietly focused.</span>
+            <span className="font-editorial-serif text-[var(--accent)] tracking-[-0.015em] text-[1.03em] block mt-1.5">
+              Restlessly curious.
+            </span>
           </h1>
 
-          <p className="mt-5 text-sm sm:text-base text-[#F3F6FA]/90 font-sans leading-relaxed max-w-[30rem]">
-            I&apos;m <strong className="text-white font-semibold">Vaidik Gandhi</strong>. I build
-            native, offline-first Android apps that run businesses.
+          <p className="mt-5 text-base sm:text-lg text-[var(--text-muted)] font-sans leading-relaxed max-w-[34rem]">
+            I build native, offline-first Android apps that run businesses.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -268,12 +136,11 @@ export const HeroSection: React.FC = () => {
                 type="button"
                 onClick={() => {
                   proceduralAudio.tick();
-                  document.getElementById("about-me")?.scrollIntoView({ behavior: "smooth" });
+                  document.getElementById("selected-works")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="btn-chrome-sweep inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-gradient-to-r from-[#F7F4EF] via-[#F7F4EF] to-[#E5DEC9] text-[#070709] font-mono font-bold text-xs uppercase tracking-wider shadow-[0_0_32px_-8px_rgba(232,185,104,0.5)] transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[#EDEEF2] font-mono font-semibold text-xs uppercase tracking-wider shadow-[0_12px_32px_-10px_rgba(108,124,255,0.55)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#E8B968]" />
-                <span>Who I Am</span>
+                <span>View Work</span>
                 <ArrowDown className="w-3.5 h-3.5" />
               </button>
             </Magnetic>
@@ -283,36 +150,35 @@ export const HeroSection: React.FC = () => {
                 as={Link}
                 href="/contact"
                 onClick={() => proceduralAudio.tick()}
-                color="#E8B968"
-                trailColor="#F5CE85"
+                color="#6C7CFF"
+                trailColor="#38E1FF"
                 duration={4.2}
                 radius={999}
-                backgroundColor="rgba(13, 13, 17, 0.88)"
-                borderColor="rgba(247, 244, 239, 0.14)"
-                className="!px-5 sm:!px-6 !py-3 sm:!py-3.5 font-mono text-xs uppercase tracking-wider text-[#F7F4EF] backdrop-blur-md hover:!bg-[#131319] transition-colors"
+                backgroundColor="var(--surface-1)"
+                borderColor="var(--border)"
+                className="!px-6 !py-3.5 font-mono text-xs uppercase tracking-wider !text-[var(--text)] hover:!bg-[var(--surface-2)] transition-colors"
               >
                 <span>Say Hello</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#E8B968]" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-[var(--accent-cyan)]" />
               </StarBorder>
             </Magnetic>
           </div>
 
-          {/* Quiet Inline Email */}
-          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-mono text-typography-faint">
+          <div className="mt-6 flex items-center gap-3 text-xs font-mono text-[var(--text-faint)]">
             <button
               type="button"
               onClick={copyEmail}
-              className="inline-flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 hover:text-[var(--text)] transition-colors cursor-pointer"
               title="Copy direct email"
             >
               {copiedEmail ? (
                 <>
-                  <Check className="w-3 h-3 text-accent-android" />
-                  <span className="text-accent-android">Copied to clipboard</span>
+                  <Check className="w-3.5 h-3.5 text-[var(--accent-cyan)]" />
+                  <span className="text-[var(--accent-cyan)]">Copied vaidik.gandhi1@gmail.com</span>
                 </>
               ) : (
                 <>
-                  <Copy className="w-3 h-3" />
+                  <Copy className="w-3.5 h-3.5" />
                   <span>vaidik.gandhi1@gmail.com</span>
                 </>
               )}
@@ -320,93 +186,61 @@ export const HeroSection: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Right 5 Cols: Desktop Framed Studio Portrait Monolith */}
+        {/* Right 5 Cols: Interactive 3D Framed Portrait */}
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={
-            shouldReduceMotion
-              ? { duration: 0 }
-              : { duration: 0.52, delay: 0.08, ease: [0.16, 1, 0.3, 1] }
+            shouldReduceMotion ? { duration: 0 } : { duration: 0.5, delay: 0.08, ease: easeOut }
           }
-          className="hidden lg:flex lg:col-span-5 justify-end relative"
+          className="hidden lg:flex lg:col-span-5 justify-end"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-4 rounded-3xl bg-[radial-gradient(circle_at_60%_35%,rgba(232,185,104,0.14),rgba(245,206,133,0.05)_45%,transparent_72%)] blur-2xl opacity-85"
-          />
           <TiltedCard
-            containerHeight={450}
-            containerWidth={390}
-            imageHeight={450}
-            imageWidth={390}
+            containerHeight={440}
+            containerWidth={380}
+            imageHeight={440}
+            imageWidth={380}
             rotateAmplitude={6}
             scaleOnHover={1.015}
-            glare={0.14}
+            glare={0.12}
             showTooltip={false}
-            radius={16}
-            className="w-[390px] h-[450px] rounded-2xl border border-white/[0.12] bg-[#090B10] overflow-hidden shadow-[0_28px_80px_-28px_rgba(0,0,0,0.95)]"
+            radius={18}
+            className="w-[380px] h-[440px] rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] overflow-hidden shadow-[0_28px_80px_-28px_rgba(7,8,12,0.85)]"
           >
-            <div className="relative w-[390px] h-[450px] bg-[#131319]">
-              {/* Top Specular Edge & Futuristic Corner Reticles */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-[1px] z-30 bg-gradient-to-r from-transparent via-[#E8B968]/70 to-transparent"
-              />
-              <span aria-hidden="true" className="pointer-events-none absolute top-2.5 left-2.5 w-2.5 h-2.5 border-t border-l border-[#E8B968]/70 z-30 rounded-tl-sm" />
-              <span aria-hidden="true" className="pointer-events-none absolute top-2.5 right-2.5 w-2.5 h-2.5 border-t border-r border-[#F5CE85]/60 z-30 rounded-tr-sm" />
+            <div className="relative w-[380px] h-[440px] bg-[var(--surface-2)]">
               <Image
                 src="/assets/vaidik_hero_portrait.jpg"
                 alt="Vaidik Gandhi studio portrait"
                 fill
-                sizes="390px"
+                sizes="380px"
                 className="object-cover object-top"
                 priority
               />
 
-              {/* Seamless Bottom Charcoal-to-Obsidian Fade */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] z-10 bg-gradient-to-t from-[#050608] via-[#050608]/65 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%] z-10 bg-gradient-to-t from-[#07080C] via-[#07080C]/65 to-transparent"
               />
 
-              {/* Top Corner Micro-Badges */}
-              <div className="absolute top-3.5 inset-x-3.5 z-20 flex items-center justify-between gap-2 text-[10px] font-mono">
-                <span className="px-2.5 py-1 rounded-full obsidian-glass text-white/85 tracking-wider">
-                  01 // BHOPAL, IN
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    proceduralAudio.tick();
-                    setPaletteOpen(true);
-                  }}
-                  className="px-2.5 py-1 rounded-full obsidian-glass text-white/80 hover:text-accent-android transition-colors inline-flex items-center gap-1 cursor-pointer"
-                >
-                  <Command className="w-2.5 h-2.5" />
-                  <span>K</span>
-                </button>
-              </div>
-
-              {/* Inset Bottom Glass Identity Strip */}
+              {/* Single Clear Status Strip */}
               <div className="absolute bottom-3.5 inset-x-3.5 z-20">
-                <div className="p-3.5 rounded-xl obsidian-glass-strong">
+                <div className="p-3.5 rounded-xl bg-[#0D0F16]/85 backdrop-blur-xl border border-white/[0.1]">
                   <div className="flex items-center justify-between gap-2">
                     <div>
-                      <div className="font-heading font-bold text-sm text-white leading-tight">
+                      <div className="font-heading font-bold text-sm text-[#EDEEF2] leading-tight">
                         Vaidik Gandhi
                       </div>
-                      <div className="text-[10px] font-mono text-typography-muted mt-0.5">
-                        Still early · Building with intent
+                      <div className="text-[10px] font-mono text-[#9AA0B4] mt-0.5">
+                        Systems &amp; Android Engineer
                       </div>
                     </div>
-                    <span className="px-2 py-0.5 rounded-full bg-accent-android/15 border border-accent-android/35 text-[9px] font-mono text-accent-android uppercase tracking-wider inline-flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-accent-android" />
-                      <span>IST</span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#38E1FF]/10 border border-[#38E1FF]/35 text-[9px] font-mono text-[#38E1FF] uppercase tracking-wider inline-flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#38E1FF]" />
+                      <span>Open to Work</span>
                     </span>
                   </div>
 
-                  <div className="mt-2.5 pt-2.5 border-t border-white/[0.08] flex flex-wrap gap-1.5 text-[10px] font-mono text-slate-300">
+                  <div className="mt-2.5 pt-2.5 border-t border-white/[0.08] flex flex-wrap gap-1.5 text-[10px] font-mono text-[#9AA0B4]">
                     {IDENTITY_TRAITS.map((trait) => (
                       <span
                         key={trait}
@@ -421,51 +255,6 @@ export const HeroSection: React.FC = () => {
             </div>
           </TiltedCard>
         </motion.div>
-      </motion.div>
-
-      {/* Bottom Three-Product Published Android Strip (All 3 Prominently Visible) */}
-      <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4 pt-3 pointer-events-auto">
-        {HERO_FLAGSHIPS.map((app) => (
-          <Link
-            key={app.id}
-            href={app.href}
-            onClick={() => proceduralAudio.tick()}
-            className="group relative flex items-center gap-3 rounded-xl bg-[#0D0D11]/88 hover:bg-[#131319] border border-[#F7F4EF]/[0.1] hover:border-[#E8B968]/35 backdrop-blur-md px-3.5 py-2.5 sm:py-3 transition-all min-w-0 overflow-hidden"
-          >
-            <span
-              aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-[1.5px] opacity-70 group-hover:opacity-100 transition-opacity"
-              style={{
-                background: `linear-gradient(90deg, transparent, ${app.accent}, transparent)`,
-              }}
-            />
-            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-lg overflow-hidden border border-white/10 bg-[#070709] flex-shrink-0">
-              <Image
-                src={app.icon}
-                alt={`${app.name} icon`}
-                fill
-                sizes="40px"
-                className="object-cover"
-              />
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs sm:text-sm font-heading font-bold text-[#F7F4EF] truncate">
-                  {app.name}
-                </span>
-                <span
-                  className="text-[9px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#070709]/80 border border-white/10 flex-shrink-0"
-                  style={{ color: app.accent }}
-                >
-                  Published
-                </span>
-              </div>
-              <div className="text-[11px] font-mono text-[#A9A297] truncate mt-0.5">
-                {app.subtitle}
-              </div>
-            </div>
-          </Link>
-        ))}
       </div>
     </section>
   );

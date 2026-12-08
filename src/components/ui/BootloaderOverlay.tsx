@@ -5,10 +5,10 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { PROJECTS } from "@/data/projects";
 
 const BOOT_LINES = [
-  { code: "SYS.01", text: "VAIDIKTECH SOVEREIGN RUNTIME // INITIALIZING", tone: "text-[#F5CE85]" },
-  { code: "SEC.02", text: "OFFLINE-FIRST LEDGER & CRYPTO PRIMITIVES", tone: "text-[#E8B968]" },
-  { code: "APP.03", text: "GIRVI · JEWELBILL · ADVOKOSH [3 PUBLISHED]", tone: "text-[#F7F4EF]" },
-  { code: "ARC.04", text: `INDEXING ${PROJECTS.length} DOCUMENTED SYSTEMS`, tone: "text-[#A9A297]" },
+  { code: "SYS.01", text: "VAIDIKTECH SOVEREIGN RUNTIME // INITIALIZING", tone: "text-[#38E1FF]" },
+  { code: "SEC.02", text: "OFFLINE-FIRST LEDGER & CRYPTO PRIMITIVES", tone: "text-[#6C7CFF]" },
+  { code: "APP.03", text: "GIRVI · JEWELBILL · ADVOKOSH [3 PUBLISHED]", tone: "text-[#EDEEF2]" },
+  { code: "ARC.04", text: `INDEXING ${PROJECTS.length} DOCUMENTED SYSTEMS`, tone: "text-[#9AA0B4]" },
 ];
 
 export const BootloaderOverlay: React.FC = () => {
@@ -78,7 +78,7 @@ export const BootloaderOverlay: React.FC = () => {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-[100] bg-[#070709] flex flex-col justify-between p-6 sm:p-10 select-none"
+          className="fixed inset-0 z-[100] bg-[#07080C] flex flex-col justify-between p-6 sm:p-10 select-none"
         >
           {/* Subtle Scanline Texture */}
           <div
@@ -86,19 +86,19 @@ export const BootloaderOverlay: React.FC = () => {
             className="pointer-events-none absolute inset-0 opacity-[0.04]"
             style={{
               backgroundImage:
-                "repeating-linear-gradient(0deg, rgba(247,244,239,0.5) 0px, rgba(247,244,239,0.5) 1px, transparent 1px, transparent 4px)",
+                "repeating-linear-gradient(0deg, rgba(237,238,242,0.5) 0px, rgba(237,238,242,0.5) 1px, transparent 1px, transparent 4px)",
             }}
           />
 
-          <div className="relative z-10 flex items-center justify-between text-[11px] font-mono text-[#A9A297]">
+          <div className="relative z-10 flex items-center justify-between text-[11px] font-mono text-[#9AA0B4]">
             <div className="inline-flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#E8B968] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#38E1FF] animate-pulse" />
               <span className="tracking-widest uppercase">VAIDIK GANDHI // ENVIRONMENT</span>
             </div>
             <button
               type="button"
               onClick={dismiss}
-              className="px-3 py-1.5 rounded-md border border-[#F7F4EF]/20 hover:border-[#E8B968] text-[#F7F4EF] hover:text-[#E8B968] transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-md border border-white/15 hover:border-[#6C7CFF] text-[#EDEEF2] hover:text-[#6C7CFF] transition-colors cursor-pointer"
             >
               Skip [ESC]
             </button>
@@ -113,7 +113,7 @@ export const BootloaderOverlay: React.FC = () => {
                 transition={{ duration: 0.18 }}
                 className="flex items-center gap-3"
               >
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#131319] border border-[#F7F4EF]/15 text-[#E8B968]">
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#0D0F16] border border-white/10 text-[#6C7CFF]">
                   {line.code}
                 </span>
                 <span className={line.tone}>{line.text}</span>
@@ -121,18 +121,18 @@ export const BootloaderOverlay: React.FC = () => {
             ))}
 
             <div className="pt-4">
-              <div className="h-[2px] w-full rounded-full bg-[#131319] overflow-hidden">
+              <div className="h-[2px] w-full rounded-full bg-[#0D0F16] overflow-hidden">
                 <motion.div
                   initial={{ width: "8%" }}
                   animate={{ width: `${((step + 1) / BOOT_LINES.length) * 100}%` }}
                   transition={{ duration: 0.25, ease: "easeOut" }}
-                  className="h-full bg-gradient-to-r from-[#E8B968] to-[#F5CE85]"
+                  className="h-full bg-gradient-to-r from-[#6C7CFF] to-[#38E1FF]"
                 />
               </div>
             </div>
           </div>
 
-          <div className="relative z-10 flex items-center justify-between text-[10px] font-mono text-[#756F65]">
+          <div className="relative z-10 flex items-center justify-between text-[10px] font-mono text-[#5F657A]">
             <span>SOVEREIGN DIGITAL ENGINEERING</span>
             <span>PRESS ESC OR CLICK SKIP</span>
           </div>

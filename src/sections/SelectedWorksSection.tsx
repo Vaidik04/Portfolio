@@ -3,67 +3,91 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Play, ZoomIn } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, Play, Cpu, FlaskConical, ShieldCheck, ZoomIn } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { MediaLightbox, type LightboxSlide } from "@/components/ui/MediaLightbox";
 
-interface FlagshipCard {
+interface BentoProduct {
   id: string;
-  num: string;
   name: string;
-  domain: string;
-  tagline: string;
+  devanagari?: string;
+  outcome: string;
   accent: string;
   icon: string;
   screen: string;
   screenLabel: string;
+  chips: string[];
   playUrl: string;
+  featured?: boolean;
 }
 
-const FLAGSHIPS: FlagshipCard[] = [
+const BENTO_PRODUCTS: BentoProduct[] = [
   {
     id: "girvi",
-    num: "01",
-    name: "Girvi (गिरवी)",
-    domain: "Amber · FinTech Ledger",
-    tagline: "Offline pawn & loan ledger with deterministic 64-bit paise math.",
+    name: "Girvi",
+    devanagari: "गिरवी",
+    outcome: "Offline pawn & pledge ledger running real shops with zero-drift 64-bit paise math.",
     accent: "#F59E0B",
     icon: "/assets/apps/girvi/logo.png",
     screen: "/assets/apps/girvi/01_dashboard.png",
     screenLabel: "Business Dashboard",
-    playUrl: "https://play.google.com/store/apps/dev?id=vaidiktech",
+    chips: ["Kotlin", "Room WAL", "64-bit Paise"],
+    playUrl: "https://play.google.com/store/apps/details?id=com.girvi.app",
+    featured: true,
   },
   {
     id: "jewelbill",
-    num: "02",
     name: "JewelBill",
-    domain: "Gold · Jewellery POS",
-    tagline: "Jewellery billing, split GST invoices, and 240ms thermal receipts.",
+    outcome: "Jewellery billing, split GST invoices, and 240ms Bluetooth thermal receipts.",
     accent: "#F5C26B",
     icon: "/assets/apps/jewelbill/logo.png",
     screen: "/assets/apps/jewelbill/04_view_invoice.png",
     screenLabel: "PDF Tax Invoice",
-    playUrl: "https://play.google.com/store/apps/dev?id=vaidiktech",
+    chips: ["Java / Kotlin", "ESC/POS", "Split GST"],
+    playUrl: "https://play.google.com/store/apps/details?id=com.jewellery.invoice",
   },
   {
     id: "advokosh",
-    num: "03",
-    name: "AdvoKosh (एडवोकोश)",
-    domain: "Blue · Legal Suite",
-    tagline: "Encrypted case diary, client trust ledger, and BNS converter.",
+    name: "AdvoKosh",
+    devanagari: "एडवोकोश",
+    outcome: "Encrypted advocate case diary, client trust ledger, and offline BNS converter.",
     accent: "#3B82F6",
     icon: "/assets/apps/advokosh/logo.png",
     screen: "/assets/apps/advokosh/08_bns_converter.png",
     screenLabel: "BNS Section Converter",
-    playUrl: "https://play.google.com/store/apps/dev?id=vaidiktech",
+    chips: ["SQLCipher", "StrongBox", "BNS Bridge"],
+    playUrl: "https://play.google.com/store/apps/details?id=com.advokosh.app",
+  },
+];
+
+const FEATURE_TILES = [
+  {
+    title: "Architecture",
+    subtitle: "Interactive 5-layer Android stack, Room WAL, and Keystore enclave.",
+    href: "/architecture",
+    icon: Cpu,
+  },
+  {
+    title: "Lab",
+    subtitle: `Explore all ${PROJECTS.length} documented builds, prototypes, and experiments.`,
+    href: "/lab",
+    icon: FlaskConical,
+  },
+  {
+    title: "Live Proof",
+    subtitle: "Reproducible math, float drift provers, and measured verification.",
+    href: "/proof",
+    icon: ShieldCheck,
   },
 ];
 
 export const SelectedWorksSection: React.FC = () => {
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const shouldReduceMotion = useReducedMotion();
 
-  const lightboxSlides: LightboxSlide[] = FLAGSHIPS.map((app) => ({
+  const lightboxSlides: LightboxSlide[] = BENTO_PRODUCTS.map((app) => ({
     src: app.screen,
     alt: `${app.name} — ${app.screenLabel}`,
     caption: `${app.name} / ${app.screenLabel}`,
@@ -72,96 +96,128 @@ export const SelectedWorksSection: React.FC = () => {
   return (
     <section
       id="selected-works"
-      className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-[1280px] mx-auto w-full z-10 pointer-events-auto border-t border-[#F7F4EF]/[0.1]"
+      className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-[1280px] mx-auto w-full z-10 pointer-events-auto border-t border-[var(--border)]"
     >
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#F7F4EF]/[0.1]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[var(--border)]">
         <div>
-          <div className="text-[11px] font-mono uppercase tracking-widest text-[#E8B968] mb-2">
-            03 // Published Products
+          <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-[var(--accent)] mb-2">
+            03 // Selected Work
           </div>
-          <h2 className="swiss-heading font-heading font-bold text-[#F7F4EF]">
-            Three launched Android apps.
+          <h2 className="swiss-heading font-heading font-bold text-[var(--text)]">
+            Published Android products.
           </h2>
         </div>
 
         <Link
           href="/projects"
           onClick={() => proceduralAudio.tick()}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F7F4EF] hover:bg-[#E8B968] text-[#070709] font-mono font-bold text-xs uppercase tracking-wider self-start sm:self-auto transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--surface-2)] hover:bg-[var(--accent)] border border-[var(--border)] text-[var(--text)] hover:text-[#EDEEF2] font-mono font-semibold text-xs uppercase tracking-wider self-start sm:self-auto transition-colors"
         >
-          <span>All {PROJECTS.length} Builds</span>
+          <span>Full {PROJECTS.length}-Build Archive</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>
 
-      {/* Balanced 3-Column Flagship Product Grid */}
-      <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
-        {FLAGSHIPS.map((app, idx) => (
-          <article
+      {/* Bento Grid: 1 Large Featured Card + 2 Smaller Cards */}
+      <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        {BENTO_PRODUCTS.map((app, idx) => (
+          <motion.article
             key={app.id}
-            className="group relative rounded-2xl bg-[#0D0D11]/90 border border-[#F7F4EF]/[0.11] hover:border-[#E8B968]/35 backdrop-blur-md p-5 flex flex-col justify-between gap-4 overflow-hidden transition-colors"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1], delay: idx * 0.06 }}
+            className={`group relative rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] p-6 flex flex-col justify-between gap-6 overflow-hidden transition-colors duration-300 ${
+              app.featured ? "lg:col-span-6 lg:row-span-2" : "lg:col-span-6"
+            }`}
           >
-            <span
+            {/* App-Scoped Glow ONLY inside this card */}
+            <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] opacity-75"
+              className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
               style={{
-                background: `linear-gradient(90deg, transparent, ${app.accent}, transparent)`,
+                background: `radial-gradient(420px circle at 85% 20%, ${app.accent}18, transparent 70%)`,
               }}
             />
 
-            <div>
-              <div className="flex items-center gap-3">
-                <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-white/15 bg-[#070709] flex-shrink-0">
-                  <Image
-                    src={app.icon}
-                    alt={`${app.name} icon`}
-                    fill
-                    sizes="40px"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <div
-                    className="text-[10px] font-mono uppercase tracking-wider truncate"
-                    style={{ color: app.accent }}
-                  >
-                    {app.num} // {app.domain}
+            <div className="relative z-10 flex flex-col gap-4">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="relative w-11 h-11 rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--surface-2)] flex-shrink-0">
+                    <Image
+                      src={app.icon}
+                      alt={`${app.name} icon`}
+                      fill
+                      sizes="44px"
+                      className="object-cover"
+                    />
                   </div>
-                  <h3 className="text-lg font-heading font-bold text-[#F7F4EF] truncate">
-                    {app.name}
-                  </h3>
+                  <div>
+                    <h3 className="text-xl font-heading font-bold text-[var(--text)] flex items-baseline gap-2">
+                      <span>{app.name}</span>
+                      {app.devanagari && (
+                        <span className="font-devanagari text-sm font-normal text-[var(--text-muted)]">
+                          ({app.devanagari})
+                        </span>
+                      )}
+                    </h3>
+                    <div className="mt-1 flex flex-wrap gap-1.5">
+                      {app.chips.map((chip) => (
+                        <span
+                          key={chip}
+                          className="px-2 py-0.5 rounded bg-[var(--surface-2)] border border-[var(--border)] text-[10px] font-mono text-[var(--text-muted)]"
+                        >
+                          {chip}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
+
+                <span
+                  className="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider border flex-shrink-0"
+                  style={{
+                    color: app.accent,
+                    borderColor: `${app.accent}45`,
+                    backgroundColor: `${app.accent}12`,
+                  }}
+                >
+                  Published
+                </span>
               </div>
 
-              <p className="mt-3 text-xs sm:text-sm text-[#A9A297] font-sans leading-relaxed line-clamp-2">
-                {app.tagline}
+              <p className="text-sm text-[var(--text-muted)] font-sans leading-relaxed">
+                {app.outcome}
               </p>
             </div>
 
-            {/* Compact Click-to-Zoom Screenshot */}
+            {/* Floating Phone Mockup Preview */}
             <button
               type="button"
               onClick={() => {
                 proceduralAudio.tick();
                 setLightboxIdx(idx);
               }}
-              className="group/shot relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-[#F7F4EF]/15 bg-[#070709] text-left cursor-pointer"
+              className={`group/shot relative w-full rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--surface-2)] text-left cursor-pointer ${
+                app.featured ? "aspect-[16/11]" : "aspect-[16/8]"
+              }`}
             >
               <Image
                 src={app.screen}
                 alt={`${app.name} ${app.screenLabel}`}
                 fill
-                sizes="(max-width: 768px) 92vw, 380px"
-                className="object-cover object-top transition-transform duration-300 group-hover/shot:scale-[1.03]"
+                sizes="(max-width: 1024px) 92vw, 560px"
+                className="object-cover object-top transition-transform duration-500 ease-out group-hover/shot:scale-[1.03]"
               />
-              <div className="absolute inset-x-0 bottom-0 px-3 py-2 bg-gradient-to-t from-[#070709] via-[#070709]/80 to-transparent flex items-center justify-between text-[10px] font-mono text-[#F7F4EF]">
+              <div className="absolute inset-x-0 bottom-0 px-3 py-2 bg-gradient-to-t from-[#07080C] via-[#07080C]/75 to-transparent flex items-center justify-between text-[10px] font-mono text-[#EDEEF2]">
                 <span>{app.screenLabel}</span>
-                <ZoomIn className="w-3.5 h-3.5 text-[#E8B968]" />
+                <ZoomIn className="w-3.5 h-3.5" style={{ color: app.accent }} />
               </div>
             </button>
 
-            <div className="flex items-center justify-between pt-1 text-xs font-mono">
+            {/* Two Actions: Case Study + Direct App Play Store Listing */}
+            <div className="relative z-10 flex items-center justify-between pt-1 text-xs font-mono">
               <Link
                 href={`/projects/${app.id}`}
                 onClick={() => proceduralAudio.tick()}
@@ -176,44 +232,42 @@ export const SelectedWorksSection: React.FC = () => {
                 href={app.playUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[#A9A297] hover:text-[#F7F4EF] transition-colors"
+                className="inline-flex items-center gap-1.5 text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
               >
-                <Play className="w-3 h-3 fill-current" />
+                <Play className="w-3 h-3 fill-current" style={{ color: app.accent }} />
                 <span>Play Store</span>
               </a>
             </div>
-          </article>
+          </motion.article>
         ))}
       </div>
 
-      {/* Compact Destination Row */}
-      <div className="mt-6 pt-5 border-t border-[#F7F4EF]/[0.1] flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
-        <span className="text-[#A9A297]">
-          Explore the 3D stack, {PROJECTS.length}-project R&amp;D archive, or live benchmarks.
-        </span>
-        <div className="flex flex-wrap items-center gap-5">
-          <Link
-            href="/architecture"
-            onClick={() => proceduralAudio.tick()}
-            className="text-[#F7F4EF] hover:text-[#E8B968] transition-colors"
-          >
-            3D Architecture →
-          </Link>
-          <Link
-            href="/lab"
-            onClick={() => proceduralAudio.tick()}
-            className="text-[#A9A297] hover:text-[#F7F4EF] transition-colors"
-          >
-            R&amp;D Lab →
-          </Link>
-          <Link
-            href="/proof"
-            onClick={() => proceduralAudio.tick()}
-            className="text-[#E8B968] hover:underline"
-          >
-            Live Proof →
-          </Link>
-        </div>
+      {/* Three Destination Feature Tiles: Architecture, Lab, Live Proof */}
+      <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+        {FEATURE_TILES.map((tile) => {
+          const Icon = tile.icon;
+          return (
+            <Link
+              key={tile.href}
+              href={tile.href}
+              onClick={() => proceduralAudio.tick()}
+              className="group rounded-2xl bg-[var(--surface-1)] hover:bg-[var(--surface-2)] border border-[var(--border)] hover:border-[var(--border-hover)] p-5 flex flex-col justify-between gap-4 transition-colors duration-200"
+            >
+              <div className="flex items-center justify-between">
+                <Icon className="w-5 h-5 text-[var(--accent)]" />
+                <ArrowUpRight className="w-4 h-4 text-[var(--text-faint)] group-hover:text-[var(--accent)] transition-colors" />
+              </div>
+              <div>
+                <h3 className="text-base font-heading font-bold text-[var(--text)]">
+                  {tile.title}
+                </h3>
+                <p className="mt-1 text-xs text-[var(--text-muted)] font-sans leading-relaxed">
+                  {tile.subtitle}
+                </p>
+              </div>
+            </Link>
+          );
+        })}
       </div>
 
       <MediaLightbox

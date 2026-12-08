@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import { Syne, Plus_Jakarta_Sans, JetBrains_Mono, Noto_Sans_Devanagari, Instrument_Serif } from "next/font/google";
+import { Space_Grotesk, Inter, JetBrains_Mono, Noto_Sans_Devanagari, Instrument_Serif } from "next/font/google";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { ServiceWorkerSentinel } from "@/components/offline/ServiceWorkerSentinel";
 import { getSiteUrl } from "@/lib/siteUrl";
 import "./globals.css";
 
-const syne = Syne({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["500", "600", "700"],
   variable: "--font-display",
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
@@ -220,7 +220,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} ${notoSansDevanagari.variable} ${instrumentSerif.variable} scroll-smooth dark`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} ${notoSansDevanagari.variable} ${instrumentSerif.variable} scroll-smooth dark`}
     >
       <head>
         <script
@@ -235,7 +235,7 @@ export default function RootLayout({
         {/* Subtle Desktop Architectural Container Blueprint Rails */}
         <div
           aria-hidden="true"
-          className="hidden xl:block pointer-events-none fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-7xl border-x border-white/[0.04] z-[2]"
+          className="hidden xl:block pointer-events-none fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[1280px] border-x border-[var(--border)] opacity-45 z-[2]"
         />
 
         {/* Subtle Desktop Interactive Cursor */}

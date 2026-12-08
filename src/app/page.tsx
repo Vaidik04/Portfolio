@@ -87,7 +87,7 @@ export default function Home() {
       ) : (
         <div
           aria-hidden="true"
-          className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#070709]"
+          className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[var(--bg)]"
         />
       )}
 
@@ -105,7 +105,7 @@ export default function Home() {
 
       {/* 5. Minimal 4-Act Personal Portfolio Flow with Tactile ClickSpark */}
       <ClickSpark
-        sparkColor={["#E8B968", "#F5CE85", "#F7F4EF"]}
+        sparkColor={["#6C7CFF", "#38E1FF", "#EDEEF2"]}
         sparkSize={9}
         sparkRadius={18}
         sparkCount={8}
@@ -113,14 +113,13 @@ export default function Home() {
       >
         <main className="relative z-10 flex flex-col min-h-screen pointer-events-none w-full max-w-full overflow-x-clip">
           <HeroSection />
-          <div className="w-full border-y border-[#F7F4EF]/[0.09] py-3 bg-[#0D0D11]/85 pointer-events-auto overflow-x-clip">
+          <div className="w-full border-y border-[var(--border)] py-3 bg-[var(--surface-1)]/85 pointer-events-auto overflow-x-clip hover:[&_*]:![animation-play-state:paused]">
             <ScrollVelocity
               texts={[
-                "VAIDIK GANDHI · BHOPAL, INDIA · QUIETLY FOCUSED · RESTLESSLY CURIOUS · FIRST PRINCIPLES ·",
-                "LEARN BY BUILDING · HONEST SYSTEMS · ZERO SHORTCUTS · REAL-WORLD SOFTWARE ·",
+                "VAIDIK GANDHI · NATIVE OFFLINE-FIRST ANDROID APPS · FIRST PRINCIPLES · BHOPAL, IN ·",
               ]}
-              velocity={26}
-              className="font-mono text-xs sm:text-sm tracking-[0.22em] text-white/25"
+              velocity={14}
+              className="font-mono text-xs sm:text-sm tracking-[0.22em] text-[var(--text-faint)]"
             />
           </div>
           <AboutCredentialsSection />
