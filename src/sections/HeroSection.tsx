@@ -90,6 +90,7 @@ export const HeroSection: React.FC = () => {
             glow={0.9}
             layers={2}
             opacity={0.26}
+            dpr={1.5}
             intro={false}
             mouseInteraction
           />
@@ -111,6 +112,7 @@ export const HeroSection: React.FC = () => {
             glow={0.65}
             fade={0.35}
             opacity={0.7}
+            dpr={1.5}
             intro={false}
             mouseInteraction
             clickShock
@@ -173,7 +175,7 @@ export const HeroSection: React.FC = () => {
           transition={entryTransition}
           className="lg:col-span-7 flex flex-col"
         >
-          <div className="mb-5 inline-flex flex-wrap items-center gap-2.5 w-fit px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.09] backdrop-blur-md text-[11px] font-mono uppercase tracking-[0.15em] text-typography-muted">
+          <div className="mb-5 inline-flex flex-wrap items-center gap-2 w-fit max-w-full px-3 sm:px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-white/[0.03] border border-white/[0.09] backdrop-blur-md text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.15em] text-typography-muted">
             <span
               className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
                 isDisconnected ? "bg-accent-android animate-ping" : "bg-accent-android shadow-[0_0_8px_#3DDC84]"
@@ -238,7 +240,7 @@ export const HeroSection: React.FC = () => {
                   proceduralAudio.tick();
                   document.getElementById("about-me")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="btn-chrome-sweep inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-r from-white via-[#F4F4F5] to-[#D4D4D8] text-[#050608] font-mono font-bold text-xs uppercase tracking-wider shadow-[0_0_32px_-8px_rgba(61,220,132,0.55)] transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
+                className="btn-chrome-sweep inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-gradient-to-r from-white via-[#F4F4F5] to-[#D4D4D8] text-[#050608] font-mono font-bold text-xs uppercase tracking-wider shadow-[0_0_32px_-8px_rgba(61,220,132,0.55)] transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-accent-android" />
                 <span>Who I Am</span>
@@ -257,7 +259,7 @@ export const HeroSection: React.FC = () => {
                 radius={999}
                 backgroundColor="rgba(9, 11, 16, 0.85)"
                 borderColor="rgba(255, 255, 255, 0.14)"
-                className="!px-6 !py-3.5 font-mono text-xs uppercase tracking-wider text-white backdrop-blur-md hover:!bg-[#0F121A] transition-colors"
+                className="!px-5 sm:!px-6 !py-3 sm:!py-3.5 font-mono text-xs uppercase tracking-wider text-white backdrop-blur-md hover:!bg-[#0F121A] transition-colors"
               >
                 <span>Say Hello</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-accent-android" />
@@ -392,19 +394,19 @@ export const HeroSection: React.FC = () => {
       </motion.div>
 
       {/* Bottom Futuristic Glass Micro-HUD Anchors */}
-      <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-3 pointer-events-auto">
+      <div className="relative z-10 grid grid-cols-3 gap-2 sm:gap-4 pt-3 pointer-events-auto">
         <button
           type="button"
           onClick={() => {
             proceduralAudio.tick();
             document.getElementById("about-me")?.scrollIntoView({ behavior: "smooth" });
           }}
-          className="text-left group cursor-pointer rounded-xl bg-white/[0.02] border border-white/[0.07] hover:border-accent-android/40 hover:bg-white/[0.04] backdrop-blur-sm px-4 py-3 transition-all"
+          className="text-left group cursor-pointer rounded-xl bg-white/[0.02] border border-white/[0.07] hover:border-accent-android/40 hover:bg-white/[0.04] backdrop-blur-sm px-2.5 py-2 sm:px-4 sm:py-3 transition-all min-w-0"
         >
-          <div className="text-[10px] font-mono uppercase tracking-widest text-typography-faint group-hover:text-accent-android transition-colors">
+          <div className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider sm:tracking-widest text-typography-faint group-hover:text-accent-android transition-colors truncate">
             01 // Mindset
           </div>
-          <div className="text-xs sm:text-sm font-sans font-semibold text-white mt-0.5">
+          <div className="text-[11px] sm:text-sm font-sans font-semibold text-white mt-0.5 truncate">
             First principles
           </div>
         </button>
@@ -415,13 +417,13 @@ export const HeroSection: React.FC = () => {
             proceduralAudio.tick();
             document.getElementById("selected-works")?.scrollIntoView({ behavior: "smooth" });
           }}
-          className="text-left group cursor-pointer rounded-xl bg-white/[0.02] border border-white/[0.07] hover:border-accent-android/40 hover:bg-white/[0.04] backdrop-blur-sm px-4 py-3 transition-all"
+          className="text-left group cursor-pointer rounded-xl bg-white/[0.02] border border-white/[0.07] hover:border-accent-android/40 hover:bg-white/[0.04] backdrop-blur-sm px-2.5 py-2 sm:px-4 sm:py-3 transition-all min-w-0"
         >
-          <div className="text-[10px] font-mono uppercase tracking-widest text-typography-faint group-hover:text-accent-android transition-colors">
-            02 // Selected Work ↓
+          <div className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider sm:tracking-widest text-typography-faint group-hover:text-accent-android transition-colors truncate">
+            02 // Work ↓
           </div>
-          <div className="text-xs sm:text-sm font-sans font-semibold text-accent-android mt-0.5">
-            See what curiosity built
+          <div className="text-[11px] sm:text-sm font-sans font-semibold text-accent-android mt-0.5 truncate">
+            Curiosity built
           </div>
         </button>
 
@@ -431,12 +433,12 @@ export const HeroSection: React.FC = () => {
             proceduralAudio.tick();
             document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
           }}
-          className="text-left group cursor-pointer rounded-xl bg-white/[0.02] border border-white/[0.07] hover:border-cyan-400/40 hover:bg-white/[0.04] backdrop-blur-sm px-4 py-3 transition-all"
+          className="text-left group cursor-pointer rounded-xl bg-white/[0.02] border border-white/[0.07] hover:border-cyan-400/40 hover:bg-white/[0.04] backdrop-blur-sm px-2.5 py-2 sm:px-4 sm:py-3 transition-all min-w-0"
         >
-          <div className="text-[10px] font-mono uppercase tracking-widest text-typography-faint group-hover:text-cyan-400 transition-colors">
+          <div className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider sm:tracking-widest text-typography-faint group-hover:text-cyan-400 transition-colors truncate">
             03 // Contact
           </div>
-          <div className="text-xs sm:text-sm font-sans font-semibold text-white mt-0.5">
+          <div className="text-[11px] sm:text-sm font-sans font-semibold text-white mt-0.5 truncate">
             Bhopal, India
           </div>
         </button>

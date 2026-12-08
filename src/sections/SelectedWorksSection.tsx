@@ -234,13 +234,13 @@ export const SelectedWorksSection: React.FC = () => {
         </div>
 
         {/* Mobile / Tablet Scroll-Snap Rail */}
-        <div className="lg:hidden scroll-snap-rail gap-3">
+        <div className="lg:hidden scroll-snap-rail gap-3 pb-2">
           {flexFlagships.map((proj, idx) => (
             <Link
               key={proj.id}
               href={`/projects/${proj.id}`}
               onClick={() => proceduralAudio.tick()}
-              className="snap-start flex-shrink-0 w-[78vw] sm:w-[46vw] rounded-2xl border border-white/[0.08] bg-[#080A0F] p-4 flex flex-col justify-between gap-4"
+              className="snap-start flex-shrink-0 w-[78vw] sm:w-[46vw] min-w-[240px] rounded-2xl border border-white/[0.08] bg-[#080A0F]/90 backdrop-blur-md p-4 flex flex-col justify-between gap-4"
             >
               <div className="flex items-center justify-between text-[11px] font-mono">
                 <span className="text-typography-faint tabular-mono">
