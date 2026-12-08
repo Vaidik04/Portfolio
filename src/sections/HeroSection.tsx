@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Check, Command, Copy } from "lucide-react";
 import { useWorldStore } from "@/store/useWorldStore";
 import { proceduralAudio } from "@/lib/proceduralAudio";
@@ -16,7 +16,16 @@ export const HeroSection: React.FC = () => {
   const { isPlugPulled, isOffline, setPaletteOpen } = useWorldStore();
   const [copiedEmail, setCopiedEmail] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
   const isDisconnected = isPlugPulled || isOffline;
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  const parallaxY = useTransform(scrollYProgress, [0, 1], [0, -36]);
+  const parallaxOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.25]);
 
   const copyEmail = async () => {
     proceduralAudio.tick();
@@ -35,6 +44,7 @@ export const HeroSection: React.FC = () => {
 
   return (
     <section
+      ref={sectionRef}
       id="hero"
       className="relative min-h-[100dvh] flex flex-col justify-between pt-16 sm:pt-24 pb-5 lg:pb-7 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full z-10 pointer-events-none"
     >
@@ -49,7 +59,10 @@ export const HeroSection: React.FC = () => {
       />
 
       {/* Main 7 + 5 Asymmetric Editorial & Portrait Monolith */}
-      <div className="relative z-10 my-auto py-2 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-center pointer-events-auto">
+      <motion.div
+        style={shouldReduceMotion ? undefined : { y: parallaxY, opacity: parallaxOpacity }}
+        className="relative z-10 my-auto py-2 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-center pointer-events-auto"
+      >
         {/* Mobile Compact Portrait Banner (< lg) */}
         <div className="lg:hidden flex items-center gap-3.5 p-3 rounded-xl border border-white/[0.1] bg-[#090B10]/90">
           <div className="relative w-16 h-16 rounded-lg overflow-hidden border border-white/[0.12] bg-[#14171F] flex-shrink-0">
@@ -80,7 +93,7 @@ export const HeroSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Left 7 Cols: Identity Eyebrow, Personal H1, Human Lede, Story & Contact Actions */}
+        {/* Left 7 Cols: Identity Eyebrow, Personal H1, 1-Sentence Lede, CTAs */}
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -94,7 +107,7 @@ export const HeroSection: React.FC = () => {
               }`}
             />
             <span className="text-white/90 font-medium">
-              Vaidik Gandhi · Thinker &amp; Builder · Bhopal, India
+              Vaidik Gandhi · Thinker &amp; Builder · Bhopal, IN
             </span>
           </div>
 
@@ -105,11 +118,9 @@ export const HeroSection: React.FC = () => {
             </span>
           </h1>
 
-          <p className="mt-6 text-sm sm:text-base text-slate-300/90 font-sans leading-relaxed max-w-[33rem]">
-            I&apos;m <strong className="text-white font-semibold">Vaidik</strong>. I slow
-            down when things get noisy, like taking unfamiliar problems apart until
-            every layer makes sense, and learn best by building things that genuinely
-            help the people around me.
+          <p className="mt-5 text-sm sm:text-base text-slate-300/90 font-sans leading-relaxed max-w-[30rem]">
+            I&apos;m <strong className="text-white font-semibold">Vaidik</strong>. I take
+            unfamiliar problems apart layer by layer and learn by building real software.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -139,7 +150,7 @@ export const HeroSection: React.FC = () => {
             </Magnetic>
           </div>
 
-          {/* Quiet Inline Email & Quick Navigation Row */}
+          {/* Quiet Inline Email & Quick Index Row */}
           <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-mono text-typography-faint">
             <button
               type="button"
@@ -269,10 +280,10 @@ export const HeroSection: React.FC = () => {
             </div>
           </TiltedCard>
         </motion.div>
-      </div>
+      </motion.div>
 
-      {/* Bottom Scannable Personal Principles & Story Strip */}
-      <div className="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 border-t border-white/[0.08] pt-5 pointer-events-auto">
+      {/* Bottom Compact 1-Line Identity Anchors */}
+      <div className="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 border-t border-white/[0.08] pt-4 pointer-events-auto">
         <button
           type="button"
           onClick={() => {
@@ -284,27 +295,17 @@ export const HeroSection: React.FC = () => {
           <div className="text-[10px] font-mono uppercase tracking-widest text-typography-faint group-hover:text-accent-android transition-colors">
             01 // Temperament
           </div>
-          <div className="text-xs sm:text-sm font-sans font-semibold text-white mt-1">
+          <div className="text-xs sm:text-sm font-sans font-semibold text-white mt-0.5">
             Calm under chaos
-          </div>
-          <div className="text-[11px] font-sans text-typography-muted">
-            Think slow, inspect every layer
           </div>
         </button>
 
-        <Link
-          href="/about"
-          onClick={() => proceduralAudio.tick()}
-          className="text-left group"
-        >
+        <Link href="/about" onClick={() => proceduralAudio.tick()} className="text-left group">
           <div className="text-[10px] font-mono uppercase tracking-widest text-typography-faint group-hover:text-accent-android transition-colors">
             02 // Habit ↗
           </div>
-          <div className="text-xs sm:text-sm font-sans font-semibold text-white mt-1">
+          <div className="text-xs sm:text-sm font-sans font-semibold text-white mt-0.5">
             Learn by building
-          </div>
-          <div className="text-[11px] font-sans text-typography-muted">
-            Action first, no shortcuts
           </div>
         </Link>
 
@@ -319,11 +320,8 @@ export const HeroSection: React.FC = () => {
           <div className="text-[10px] font-mono uppercase tracking-widest text-typography-faint group-hover:text-accent-android transition-colors">
             03 // Roots
           </div>
-          <div className="text-xs sm:text-sm font-sans font-semibold text-white mt-1">
+          <div className="text-xs sm:text-sm font-sans font-semibold text-white mt-0.5">
             Bhopal, India
-          </div>
-          <div className="text-[11px] font-sans text-typography-muted">
-            B.Tech CSE (AI &amp; ML) &apos;26
           </div>
         </button>
 
@@ -338,11 +336,8 @@ export const HeroSection: React.FC = () => {
           <div className="text-[10px] font-mono uppercase tracking-widest text-typography-faint group-hover:text-accent-android transition-colors">
             04 // Proof ↓
           </div>
-          <div className="text-xs sm:text-sm font-mono font-bold text-accent-android mt-1">
+          <div className="text-xs sm:text-sm font-mono font-bold text-accent-android mt-0.5">
             See what curiosity built
-          </div>
-          <div className="text-[11px] font-sans text-typography-muted">
-            39 projects &amp; experiments
           </div>
         </button>
       </div>

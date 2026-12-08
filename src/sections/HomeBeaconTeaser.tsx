@@ -29,18 +29,17 @@ export const HomeBeaconTeaser: React.FC = () => {
       id="contact"
       className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full z-10 pointer-events-auto"
     >
-      <div className="border-t border-white/[0.08] pt-10 pb-6">
+      <div className="border-t border-white/[0.08] pt-10 pb-4">
         <div className="text-[11px] font-mono uppercase tracking-widest text-accent-android mb-3">
-          05 // Contact &amp; Collaborations
+          05 // Contact
         </div>
 
         <h2 className="swiss-heading font-heading font-bold text-white max-w-3xl">
-          Always up for hard problems and honest conversations.
+          Say hello.
+          <span className="block text-typography-muted font-normal mt-1">
+            Always up for hard problems and honest conversations.
+          </span>
         </h2>
-
-        <p className="mt-6 text-sm sm:text-base text-typography-muted font-sans max-w-xl leading-relaxed">
-          If you&apos;re hiring for a software or AI team, building something ambitious, or want someone calm and curious in your corner, reach out.
-        </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Magnetic strength={0.25}>
@@ -77,7 +76,7 @@ export const HomeBeaconTeaser: React.FC = () => {
           </Magnetic>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-white/[0.08] flex flex-wrap items-center gap-6 text-xs font-mono text-typography-muted">
+        <div className="mt-8 pt-6 border-t border-white/[0.08] flex flex-wrap items-center gap-6 text-xs font-mono text-typography-muted">
           <a
             href="https://github.com/Vaidik04"
             target="_blank"
