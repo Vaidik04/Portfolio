@@ -70,8 +70,10 @@ export const HeroSection: React.FC = () => {
     offset: ["start start", "end start"],
   });
 
-  const parallaxY = useTransform(scrollYProgress, [0, 1], [0, -36]);
-  const parallaxOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.25]);
+  const parallaxY = useTransform(scrollYProgress, [0, 1], [0, -40]);
+  const portraitParallaxY = useTransform(scrollYProgress, [0, 1], [0, -16]);
+  const portraitScale = useTransform(scrollYProgress, [0, 0.85], [1, 0.96]);
+  const parallaxOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0.25]);
 
   const copyEmail = async () => {
     proceduralAudio.tick();
@@ -320,10 +322,11 @@ export const HeroSection: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Right 5 Cols: Desktop Framed Studio Portrait Monolith */}
+        {/* Right 5 Cols: Desktop Framed Studio Portrait Monolith + Orbital Motion Graphics */}
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
+          style={shouldReduceMotion ? undefined : { y: portraitParallaxY, scale: portraitScale }}
           transition={
             shouldReduceMotion
               ? { duration: 0 }
@@ -331,6 +334,37 @@ export const HeroSection: React.FC = () => {
           }
           className="hidden lg:flex lg:col-span-5 justify-end relative"
         >
+          {/* Rotating Orbital SVG Blueprint Rings */}
+          {!shouldReduceMotion && (
+            <motion.svg
+              aria-hidden="true"
+              viewBox="0 0 460 460"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
+              className="pointer-events-none absolute -top-6 -right-8 w-[450px] h-[450px] opacity-40"
+            >
+              <circle
+                cx="230"
+                cy="230"
+                r="214"
+                fill="none"
+                stroke="#38BDF8"
+                strokeOpacity="0.25"
+                strokeWidth="1"
+                strokeDasharray="4 10"
+              />
+              <circle
+                cx="230"
+                cy="230"
+                r="182"
+                fill="none"
+                stroke="#3B82F6"
+                strokeOpacity="0.3"
+                strokeWidth="1"
+                strokeDasharray="24 14 6 14"
+              />
+            </motion.svg>
+          )}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -inset-4 rounded-3xl bg-[radial-gradient(circle_at_60%_35%,rgba(59,130,246,0.16),rgba(56,189,248,0.06)_45%,transparent_72%)] blur-2xl opacity-85"
@@ -423,48 +457,58 @@ export const HeroSection: React.FC = () => {
         </motion.div>
       </motion.div>
 
-      {/* Bottom Three-Product Published Android Strip (All 3 Prominently Visible) */}
+      {/* Bottom Three-Product Published Android Strip (Staggered Entrance) */}
       <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4 pt-3 pointer-events-auto">
-        {HERO_FLAGSHIPS.map((app) => (
-          <Link
+        {HERO_FLAGSHIPS.map((app, idx) => (
+          <motion.div
             key={app.id}
-            href={app.href}
-            onClick={() => proceduralAudio.tick()}
-            className="group relative flex items-center gap-3 rounded-xl bg-[#0B101B]/90 hover:bg-[#111827] border border-[#E2E8F0]/[0.1] hover:border-[#38BDF8]/40 backdrop-blur-md px-3.5 py-2.5 sm:py-3 transition-all duration-200 hover:-translate-y-0.5 min-w-0 overflow-hidden"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={
+              shouldReduceMotion
+                ? { duration: 0 }
+                : { duration: 0.4, delay: 0.22 + idx * 0.07, ease: [0.16, 1, 0.3, 1] }
+            }
           >
-            <span
-              aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-[1.5px] opacity-70 group-hover:opacity-100 transition-opacity"
-              style={{
-                background: `linear-gradient(90deg, transparent, ${app.accent}, transparent)`,
-              }}
-            />
-            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-lg overflow-hidden border border-white/10 bg-[#06080D] flex-shrink-0">
-              <Image
-                src={app.icon}
-                alt={`${app.name} icon`}
-                fill
-                sizes="40px"
-                className="object-cover"
+            <Link
+              href={app.href}
+              onClick={() => proceduralAudio.tick()}
+              className="group relative flex items-center gap-3 rounded-xl bg-[#0B101B]/90 hover:bg-[#111827] border border-[#E2E8F0]/[0.1] hover:border-[#38BDF8]/40 backdrop-blur-md px-3.5 py-2.5 sm:py-3 transition-all duration-200 hover:-translate-y-0.5 min-w-0 overflow-hidden"
+            >
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-[1.5px] opacity-70 group-hover:opacity-100 transition-opacity"
+                style={{
+                  background: `linear-gradient(90deg, transparent, ${app.accent}, transparent)`,
+                }}
               />
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs sm:text-sm font-heading font-bold text-[#F8FAFC] truncate">
-                  {app.name}
-                </span>
-                <span
-                  className="text-[9px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#06080D]/80 border border-white/10 flex-shrink-0"
-                  style={{ color: app.accent }}
-                >
-                  Published
-                </span>
+              <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-lg overflow-hidden border border-white/10 bg-[#06080D] flex-shrink-0">
+                <Image
+                  src={app.icon}
+                  alt={`${app.name} icon`}
+                  fill
+                  sizes="40px"
+                  className="object-cover"
+                />
               </div>
-              <div className="text-[11px] font-mono text-[#94A3B8] truncate mt-0.5">
-                {app.subtitle}
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs sm:text-sm font-heading font-bold text-[#F8FAFC] truncate">
+                    {app.name}
+                  </span>
+                  <span
+                    className="text-[9px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#06080D]/80 border border-white/10 flex-shrink-0"
+                    style={{ color: app.accent }}
+                  >
+                    Published
+                  </span>
+                </div>
+                <div className="text-[11px] font-mono text-[#94A3B8] truncate mt-0.5">
+                  {app.subtitle}
+                </div>
               </div>
-            </div>
-          </Link>
+            </Link>
+          </motion.div>
         ))}
       </div>
     </section>

@@ -3,9 +3,11 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Play, ZoomIn } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, Layers, Play, ZoomIn } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 import { proceduralAudio } from "@/lib/proceduralAudio";
+import { useWorldStore } from "@/store/useWorldStore";
 import { MediaLightbox, type LightboxSlide } from "@/components/ui/MediaLightbox";
 import SpotlightCard from "@/components/reactbits/SpotlightCard";
 
@@ -66,6 +68,8 @@ const FLAGSHIPS: FlagshipCard[] = [
 ];
 
 export const SelectedWorksSection: React.FC = () => {
+  const shouldReduceMotion = useReducedMotion();
+  const { manualExploded, toggleManualExploded } = useWorldStore();
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
   const lightboxSlides: LightboxSlide[] = FLAGSHIPS.map((app) => ({
@@ -100,16 +104,26 @@ export const SelectedWorksSection: React.FC = () => {
         </Link>
       </div>
 
-      {/* Elevated Bento Glass Spotlight Cards */}
+      {/* Elevated Bento Glass Spotlight Cards (Staggered Scroll Reveals) */}
       <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
         {FLAGSHIPS.map((app, idx) => (
-          <SpotlightCard
+          <motion.div
             key={app.id}
-            spotlightColor={app.spotlight}
-            intensity={0.18}
-            borderGlow={0.38}
-            className="group relative !rounded-2xl !bg-[#0B101B]/90 border border-[#E2E8F0]/[0.11] hover:border-[#38BDF8]/35 backdrop-blur-md !p-5 flex flex-col justify-between gap-4 overflow-hidden transition-transform duration-300 hover:-translate-y-1"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={
+              shouldReduceMotion
+                ? { duration: 0 }
+                : { duration: 0.42, delay: idx * 0.09, ease: [0.16, 1, 0.3, 1] }
+            }
           >
+            <SpotlightCard
+              spotlightColor={app.spotlight}
+              intensity={0.18}
+              borderGlow={0.38}
+              className="group relative h-full !rounded-2xl !bg-[#0B101B]/90 border border-[#E2E8F0]/[0.11] hover:border-[#38BDF8]/35 backdrop-blur-md !p-5 flex flex-col justify-between gap-4 overflow-hidden transition-transform duration-300 hover:-translate-y-1"
+            >
             <span
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] opacity-80"
@@ -191,6 +205,7 @@ export const SelectedWorksSection: React.FC = () => {
               </a>
             </div>
           </SpotlightCard>
+          </motion.div>
         ))}
       </div>
 
@@ -200,6 +215,17 @@ export const SelectedWorksSection: React.FC = () => {
           Explore the 3D stack, {PROJECTS.length}-project R&amp;D archive, or live benchmarks.
         </span>
         <div className="flex flex-wrap items-center gap-5">
+          <button
+            type="button"
+            onClick={() => {
+              proceduralAudio.tick();
+              toggleManualExploded();
+            }}
+            className="inline-flex items-center gap-1.5 text-[#38BDF8] hover:text-[#F8FAFC] transition-colors cursor-pointer"
+          >
+            <Layers className="w-3.5 h-3.5" />
+            <span>{manualExploded ? "Hide 3D Stack" : "Launch 3D Stack"}</span>
+          </button>
           <Link
             href="/architecture"
             onClick={() => proceduralAudio.tick()}

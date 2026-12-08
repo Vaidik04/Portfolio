@@ -11,6 +11,7 @@ const DynamicWorldCanvas = dynamic(
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import { OfflineBanner } from "@/components/ui/OfflineBanner";
 import { BootloaderOverlay } from "@/components/ui/BootloaderOverlay";
+import { ScrollProgressBeam } from "@/components/ui/ScrollProgressBeam";
 import { DeveloperTerminal } from "@/components/ui/DeveloperTerminal";
 import { EasterEggs } from "@/components/ui/EasterEggs";
 import { Navbar } from "@/components/navbar/Navbar";
@@ -91,7 +92,8 @@ export default function Home() {
         />
       )}
 
-      {/* 2. VaidikTech Sovereign Bootloader & Offline Sentinel */}
+      {/* 2. Scroll Progress Laser, Bootloader & Offline Sentinel */}
+      <ScrollProgressBeam />
       <BootloaderOverlay />
       <OfflineBanner />
       <EasterEggs />
