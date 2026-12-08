@@ -15,6 +15,7 @@ const IDENTITY_TRAITS = ["Curious", "First Principles", "Patient", "Independent"
 export const HeroSection: React.FC = () => {
   const { isPlugPulled, isOffline, setPaletteOpen } = useWorldStore();
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [spotlight, setSpotlight] = useState({ x: 50, y: 35 });
   const shouldReduceMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const isDisconnected = isPlugPulled || isOffline;
@@ -46,13 +47,29 @@ export const HeroSection: React.FC = () => {
     <section
       ref={sectionRef}
       id="hero"
-      className="relative min-h-[100dvh] flex flex-col justify-between pt-16 sm:pt-24 pb-5 lg:pb-7 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full z-10 pointer-events-none"
+      onMouseMove={(e) => {
+        if (shouldReduceMotion) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        setSpotlight({ x, y });
+      }}
+      className="relative min-h-[100dvh] flex flex-col justify-between pt-16 sm:pt-24 pb-5 lg:pb-7 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full z-10 pointer-events-auto"
     >
-      {/* Subtle 48px Architectural Coordinate Backdrop + Charcoal Falloff */}
+      {/* Subtle 48px Architectural Coordinate Backdrop + Cursor-Reactive Spotlight */}
       <div
         aria-hidden="true"
         className="hero-coord-grid pointer-events-none absolute inset-0 z-0"
       />
+      {!shouldReduceMotion && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300 hidden lg:block"
+          style={{
+            background: `radial-gradient(620px circle at ${spotlight.x}% ${spotlight.y}%, rgba(61, 220, 132, 0.075), rgba(34, 211, 238, 0.03) 40%, transparent 72%)`,
+          }}
+        />
+      )}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-10 right-[4%] w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(61,220,132,0.06)_0%,rgba(255,255,255,0.025)_42%,transparent_72%)] blur-2xl z-0 hidden lg:block"
@@ -150,7 +167,7 @@ export const HeroSection: React.FC = () => {
             </Magnetic>
           </div>
 
-          {/* Quiet Inline Email & Quick Index Row */}
+          {/* Quiet Inline Email */}
           <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-mono text-typography-faint">
             <button
               type="button"
@@ -169,23 +186,6 @@ export const HeroSection: React.FC = () => {
                   <span>vaidik.gandhi1@gmail.com</span>
                 </>
               )}
-            </button>
-
-            <span className="text-white/15">·</span>
-
-            <button
-              type="button"
-              onClick={() => {
-                proceduralAudio.tick();
-                setPaletteOpen(true);
-              }}
-              className="inline-flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer"
-            >
-              <kbd className="px-1.5 py-0.5 rounded bg-white/[0.05] border border-white/10 text-[10px] text-white/80 inline-flex items-center gap-1">
-                <Command className="w-2.5 h-2.5" />
-                <span>K</span>
-              </kbd>
-              <span>Search &amp; Index</span>
             </button>
           </div>
         </motion.div>
@@ -206,9 +206,9 @@ export const HeroSection: React.FC = () => {
             containerWidth={390}
             imageHeight={450}
             imageWidth={390}
-            rotateAmplitude={3.5}
-            scaleOnHover={1.01}
-            glare={0.08}
+            rotateAmplitude={6}
+            scaleOnHover={1.015}
+            glare={0.14}
             showTooltip={false}
             radius={16}
             className="w-[390px] h-[450px] rounded-2xl border border-white/[0.12] bg-[#090B10] overflow-hidden shadow-[0_28px_80px_-28px_rgba(0,0,0,0.95)]"
@@ -283,7 +283,7 @@ export const HeroSection: React.FC = () => {
       </motion.div>
 
       {/* Bottom Compact 1-Line Identity Anchors */}
-      <div className="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 border-t border-white/[0.08] pt-4 pointer-events-auto">
+      <div className="relative z-10 grid grid-cols-3 gap-4 sm:gap-6 border-t border-white/[0.08] pt-4 pointer-events-auto">
         <button
           type="button"
           onClick={() => {
@@ -293,35 +293,10 @@ export const HeroSection: React.FC = () => {
           className="text-left group cursor-pointer"
         >
           <div className="text-[10px] font-mono uppercase tracking-widest text-typography-faint group-hover:text-accent-android transition-colors">
-            01 // Temperament
+            01 // Mindset
           </div>
           <div className="text-xs sm:text-sm font-sans font-semibold text-white mt-0.5">
-            Calm under chaos
-          </div>
-        </button>
-
-        <Link href="/about" onClick={() => proceduralAudio.tick()} className="text-left group">
-          <div className="text-[10px] font-mono uppercase tracking-widest text-typography-faint group-hover:text-accent-android transition-colors">
-            02 // Habit ↗
-          </div>
-          <div className="text-xs sm:text-sm font-sans font-semibold text-white mt-0.5">
-            Learn by building
-          </div>
-        </Link>
-
-        <button
-          type="button"
-          onClick={() => {
-            proceduralAudio.tick();
-            document.getElementById("engineering-craft")?.scrollIntoView({ behavior: "smooth" });
-          }}
-          className="text-left group cursor-pointer"
-        >
-          <div className="text-[10px] font-mono uppercase tracking-widest text-typography-faint group-hover:text-accent-android transition-colors">
-            03 // Roots
-          </div>
-          <div className="text-xs sm:text-sm font-sans font-semibold text-white mt-0.5">
-            Bhopal, India
+            First principles
           </div>
         </button>
 
@@ -334,10 +309,26 @@ export const HeroSection: React.FC = () => {
           className="text-left group cursor-pointer"
         >
           <div className="text-[10px] font-mono uppercase tracking-widest text-typography-faint group-hover:text-accent-android transition-colors">
-            04 // Proof ↓
+            02 // Selected Work ↓
           </div>
-          <div className="text-xs sm:text-sm font-mono font-bold text-accent-android mt-0.5">
+          <div className="text-xs sm:text-sm font-sans font-semibold text-accent-android mt-0.5">
             See what curiosity built
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            proceduralAudio.tick();
+            document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+          }}
+          className="text-left group cursor-pointer"
+        >
+          <div className="text-[10px] font-mono uppercase tracking-widest text-typography-faint group-hover:text-accent-android transition-colors">
+            03 // Contact
+          </div>
+          <div className="text-xs sm:text-sm font-sans font-semibold text-white mt-0.5">
+            Bhopal, India
           </div>
         </button>
       </div>

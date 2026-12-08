@@ -17,7 +17,6 @@ import { Navbar } from "@/components/navbar/Navbar";
 // Clean-Slate 5-Act Personal Engineering Portfolio
 import { HeroSection } from "@/sections/HeroSection";
 import { SelectedWorksSection } from "@/sections/SelectedWorksSection";
-import { EngineeringCraftSection } from "@/sections/EngineeringCraftSection";
 import { AboutCredentialsSection } from "@/sections/AboutCredentialsSection";
 import { HomeBeaconTeaser } from "@/sections/HomeBeaconTeaser";
 import { FooterSection } from "@/sections/FooterSection";
@@ -116,7 +115,6 @@ export default function Home() {
         </div>
         <AboutCredentialsSection />
         <SelectedWorksSection />
-        <EngineeringCraftSection />
         <HomeBeaconTeaser />
         <FooterSection />
       </main>

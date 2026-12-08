@@ -15,7 +15,7 @@ const SHOWREEL_ROW_A: ShowreelTile[] = [
   {
     id: "girvi-calc",
     title: "Girvi (गिरवी)",
-    tag: "0 Internet Perms · 64-bit Paise",
+    tag: "Offline FinTech App",
     accent: "#3DDC84",
     image: "/assets/apps/girvi/03_calculator_compound.png",
     href: "/projects/girvi",
@@ -23,7 +23,7 @@ const SHOWREEL_ROW_A: ShowreelTile[] = [
   {
     id: "vaidiktech",
     title: "VaidikTech.app",
-    tag: "Next.js 16 · Cloudflare Pages",
+    tag: "Studio & Flagship",
     accent: "#3DDC84",
     href: "/projects/vaidiktech",
     domainUrl: "vaidiktech.app",
@@ -31,7 +31,7 @@ const SHOWREEL_ROW_A: ShowreelTile[] = [
   {
     id: "jewelbill-inv",
     title: "JewelBill POS",
-    tag: "HSN 7113 GST · 240ms ESC/POS",
+    tag: "Retail Billing & POS",
     accent: "#F5C26B",
     image: "/assets/apps/jewelbill/04_view_invoice.png",
     href: "/projects/jewelbill",
@@ -39,7 +39,7 @@ const SHOWREEL_ROW_A: ShowreelTile[] = [
   {
     id: "nodemeld",
     title: "NodeMeld Mesh",
-    tag: "Nearby P2P_CLUSTER · ECDH P-256",
+    tag: "Mesh Communication",
     accent: "#22D3EE",
     href: "/projects/nodemeld",
     domainUrl: "P2P MESH",
@@ -50,7 +50,7 @@ const SHOWREEL_ROW_B: ShowreelTile[] = [
   {
     id: "advokosh-bns",
     title: "AdvoKosh (एडवोकोश)",
-    tag: "SQLCipher AES-256 · BNS Converter",
+    tag: "Encrypted Legal Suite",
     accent: "#7C5CFF",
     image: "/assets/apps/advokosh/08_bns_converter.png",
     href: "/projects/advokosh",
@@ -58,7 +58,7 @@ const SHOWREEL_ROW_B: ShowreelTile[] = [
   {
     id: "vaidikratnam",
     title: "VaidikRatnam.com",
-    tag: "Built for Father's Shop · LibSQL",
+    tag: "E-Commerce Platform",
     accent: "#F5C26B",
     href: "/projects/vaidikratnam",
     domainUrl: "vaidikratnam.com",
@@ -66,7 +66,7 @@ const SHOWREEL_ROW_B: ShowreelTile[] = [
   {
     id: "girvi-reports",
     title: "Girvi Reports",
-    tag: "Local Room WAL · Instant Index",
+    tag: "Instant Ledger Insights",
     accent: "#3DDC84",
     image: "/assets/apps/girvi/06_reports.png",
     href: "/projects/girvi",
@@ -74,7 +74,7 @@ const SHOWREEL_ROW_B: ShowreelTile[] = [
   {
     id: "qroute",
     title: "Q-Route Engine",
-    tag: "Adaptive D-QPSO · SUMO Transit",
+    tag: "Route Optimization",
     accent: "#38BDF8",
     href: "/projects/qroute",
     domainUrl: "OPTIMIZATION",
@@ -243,6 +243,29 @@ export const SelectedWorksSection: React.FC = () => {
               </div>
             </Link>
           ))}
+        </div>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-white/[0.06] text-xs font-mono">
+          <span className="text-typography-faint">
+            Deep engineering benchmarks &amp; live sandboxes live in the R&amp;D Lab.
+          </span>
+          <div className="flex items-center gap-5">
+            <Link
+              href="/lab"
+              onClick={() => proceduralAudio.tick()}
+              className="inline-flex items-center gap-1.5 text-typography-muted hover:text-white transition-colors"
+            >
+              <span>Interactive R&amp;D Lab</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+            <Link
+              href="/proof"
+              onClick={() => proceduralAudio.tick()}
+              className="inline-flex items-center gap-1.5 text-accent-android hover:underline"
+            >
+              <span>Proof Suite</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
       </div>
 
