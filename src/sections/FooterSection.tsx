@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUp, ArrowUpRight, Command, Terminal } from "lucide-react";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { useWorldStore } from "@/store/useWorldStore";
+import { PROJECTS } from "@/data/projects";
 
 export const FooterSection: React.FC = () => {
   const { setPaletteOpen, openTerminal } = useWorldStore();
@@ -40,7 +41,7 @@ export const FooterSection: React.FC = () => {
         <div className="md:col-span-4 grid grid-cols-2 gap-4 text-[11px]">
           <div className="flex flex-col gap-2">
             <span className="text-[10px] uppercase tracking-widest text-white/60 mb-1">Navigate</span>
-            <Link href="/projects" className="hover:text-white transition-colors">Works (39)</Link>
+            <Link href="/projects" className="hover:text-white transition-colors">Works ({PROJECTS.length})</Link>
             <Link href="/lab" className="hover:text-white transition-colors">R&amp;D Lab</Link>
             <Link href="/architecture" className="hover:text-white transition-colors">Architecture</Link>
             <Link href="/proof" className="hover:text-white transition-colors">Live Proof</Link>

@@ -16,7 +16,37 @@ import StarBorder from "@/components/reactbits/StarBorder";
 import Aurora from "@/components/reactbits/Aurora";
 
 const IDENTITY_TRAITS = ["Curious", "First Principles", "Patient", "Independent"];
-const FOCUS_TOPICS = ["Systems", "Applied AI", "Local-First", "First Principles"];
+const FOCUS_TOPICS = ["Systems", "Applied AI", "Offline-First Android", "First Principles"];
+
+const HERO_FLAGSHIPS = [
+  {
+    id: "girvi",
+    name: "Girvi (गिरवी)",
+    subtitle: "Pawn & Loan Ledger",
+    icon: "/assets/apps/girvi/logo.png",
+    accent: "#F59E0B",
+    badge: "AMBER · LEDGER",
+    href: "/projects/girvi",
+  },
+  {
+    id: "jewelbill",
+    name: "JewelBill",
+    subtitle: "Jewellery GST & POS",
+    icon: "/assets/apps/jewelbill/logo.png",
+    accent: "#F5C26B",
+    badge: "GOLD · RETAIL POS",
+    href: "/projects/jewelbill",
+  },
+  {
+    id: "advokosh",
+    name: "AdvoKosh",
+    subtitle: "Advocate Practice Suite",
+    icon: "/assets/apps/advokosh/logo.png",
+    accent: "#3B82F6",
+    badge: "BLUE · LEGAL",
+    href: "/projects/advokosh",
+  },
+];
 
 export const HeroSection: React.FC = () => {
   const { isPlugPulled, isOffline, setPaletteOpen } = useWorldStore();
@@ -82,14 +112,14 @@ export const HeroSection: React.FC = () => {
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
         >
           <Aurora
-            colorStops={["#3DDC84", "#22D3EE", "#7C5CFF"]}
-            amplitude={0.85}
+            colorStops={["#36CDBB", "#58D9E8", "#19263A"]}
+            amplitude={0.8}
             blend={0.6}
-            speed={0.45}
+            speed={0.42}
             height={0.55}
-            glow={0.9}
+            glow={0.85}
             layers={2}
-            opacity={0.26}
+            opacity={0.28}
             dpr={1.5}
             intro={false}
             mouseInteraction
@@ -104,8 +134,8 @@ export const HeroSection: React.FC = () => {
           <DotGrid
             dotSize={3}
             gap={26}
-            baseColor="#1C2430"
-            activeColor="#3DDC84"
+            baseColor="#19263A"
+            activeColor="#36CDBB"
             proximity={145}
             shockRadius={260}
             shockStrength={4}
@@ -227,9 +257,9 @@ export const HeroSection: React.FC = () => {
             />
           </h1>
 
-          <p className="mt-5 text-sm sm:text-base text-slate-300/90 font-sans leading-relaxed max-w-[30rem]">
-            I&apos;m <strong className="text-white font-semibold">Vaidik</strong>. I take
-            unfamiliar problems apart layer by layer and learn by building real software.
+          <p className="mt-5 text-sm sm:text-base text-[#F3F6FA]/90 font-sans leading-relaxed max-w-[33rem]">
+            I&apos;m <strong className="text-white font-semibold">Vaidik Gandhi</strong>. I build
+            native, offline-first Android apps that run businesses, and engineer resilient software from first principles.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -393,55 +423,49 @@ export const HeroSection: React.FC = () => {
         </motion.div>
       </motion.div>
 
-      {/* Bottom Futuristic Glass Micro-HUD Anchors */}
-      <div className="relative z-10 grid grid-cols-3 gap-2 sm:gap-4 pt-3 pointer-events-auto">
-        <button
-          type="button"
-          onClick={() => {
-            proceduralAudio.tick();
-            document.getElementById("about-me")?.scrollIntoView({ behavior: "smooth" });
-          }}
-          className="text-left group cursor-pointer rounded-xl bg-white/[0.02] border border-white/[0.07] hover:border-accent-android/40 hover:bg-white/[0.04] backdrop-blur-sm px-2.5 py-2 sm:px-4 sm:py-3 transition-all min-w-0"
-        >
-          <div className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider sm:tracking-widest text-typography-faint group-hover:text-accent-android transition-colors truncate">
-            01 // Mindset
-          </div>
-          <div className="text-[11px] sm:text-sm font-sans font-semibold text-white mt-0.5 truncate">
-            First principles
-          </div>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => {
-            proceduralAudio.tick();
-            document.getElementById("selected-works")?.scrollIntoView({ behavior: "smooth" });
-          }}
-          className="text-left group cursor-pointer rounded-xl bg-white/[0.02] border border-white/[0.07] hover:border-accent-android/40 hover:bg-white/[0.04] backdrop-blur-sm px-2.5 py-2 sm:px-4 sm:py-3 transition-all min-w-0"
-        >
-          <div className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider sm:tracking-widest text-typography-faint group-hover:text-accent-android transition-colors truncate">
-            02 // Work ↓
-          </div>
-          <div className="text-[11px] sm:text-sm font-sans font-semibold text-accent-android mt-0.5 truncate">
-            Curiosity built
-          </div>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => {
-            proceduralAudio.tick();
-            document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-          }}
-          className="text-left group cursor-pointer rounded-xl bg-white/[0.02] border border-white/[0.07] hover:border-cyan-400/40 hover:bg-white/[0.04] backdrop-blur-sm px-2.5 py-2 sm:px-4 sm:py-3 transition-all min-w-0"
-        >
-          <div className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider sm:tracking-widest text-typography-faint group-hover:text-cyan-400 transition-colors truncate">
-            03 // Contact
-          </div>
-          <div className="text-[11px] sm:text-sm font-sans font-semibold text-white mt-0.5 truncate">
-            Bhopal, India
-          </div>
-        </button>
+      {/* Bottom Three-Product Published Android Strip (All 3 Prominently Visible) */}
+      <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4 pt-3 pointer-events-auto">
+        {HERO_FLAGSHIPS.map((app) => (
+          <Link
+            key={app.id}
+            href={app.href}
+            onClick={() => proceduralAudio.tick()}
+            className="group relative flex items-center gap-3 rounded-xl bg-[#0C1422]/85 hover:bg-[#101B2B] border border-[#9BAABD]/[0.13] hover:border-[#9BAABD]/30 backdrop-blur-md px-3.5 py-2.5 sm:py-3 transition-all min-w-0 overflow-hidden"
+          >
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-[1.5px] opacity-65 group-hover:opacity-100 transition-opacity"
+              style={{
+                background: `linear-gradient(90deg, transparent, ${app.accent}, transparent)`,
+              }}
+            />
+            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-lg overflow-hidden border border-white/10 bg-[#080E18] flex-shrink-0">
+              <Image
+                src={app.icon}
+                alt={`${app.name} icon`}
+                fill
+                sizes="40px"
+                className="object-cover"
+              />
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs sm:text-sm font-heading font-bold text-[#F3F6FA] truncate">
+                  {app.name}
+                </span>
+                <span
+                  className="text-[9px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#080E18]/80 border border-white/10 flex-shrink-0"
+                  style={{ color: app.accent }}
+                >
+                  Published
+                </span>
+              </div>
+              <div className="text-[11px] font-mono text-[#9BAABD] truncate mt-0.5">
+                {app.subtitle}
+              </div>
+            </div>
+          </Link>
+        ))}
       </div>
     </section>
   );

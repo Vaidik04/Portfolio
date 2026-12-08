@@ -16,10 +16,11 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { num: "01", name: "Works", href: "/projects" },
-  { num: "02", name: "Lab", href: "/lab" },
-  { num: "03", name: "Craft", href: "/architecture" },
-  { num: "04", name: "About", href: "/about" },
-  { num: "05", name: "Credentials", href: "/credentials" },
+  { num: "02", name: "Arch", href: "/architecture" },
+  { num: "03", name: "Lab", href: "/lab" },
+  { num: "04", name: "Proof", href: "/proof" },
+  { num: "05", name: "About", href: "/about" },
+  { num: "06", name: "Certs", href: "/credentials" },
 ];
 
 export const Navbar: React.FC = () => {
@@ -79,8 +80,8 @@ export const Navbar: React.FC = () => {
           visible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
         } ${
           scrolled
-            ? "bg-[#050608]/88 backdrop-blur-xl border-white/[0.08]"
-            : "bg-[#050608]/40 backdrop-blur-md border-white/[0.05]"
+            ? "bg-[#080E18]/90 backdrop-blur-xl border-[#9BAABD]/[0.15]"
+            : "bg-[#080E18]/55 backdrop-blur-md border-[#9BAABD]/[0.1]"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-4">

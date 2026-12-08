@@ -13,13 +13,15 @@ export default function ProofPage() {
     {
       label: "Floating-Point Drift",
       value: "0.00000%",
+      provenance: "REPRODUCIBLE",
       desc: "Integer-Paise 64-bit Long arithmetic eliminating cumulative decimal rounding loss",
-      accent: "#3DDC84",
+      accent: "#36CDBB",
       icon: Scale,
     },
     {
       label: "Local DB Encryption",
       value: "256-bit AES-GCM",
+      provenance: "MEASURED",
       desc: "Hardware-backed Android Keystore StrongBox with 64,000 PBKDF2 iterations",
       accent: "#7C5CFF",
       icon: ShieldCheck,
@@ -27,6 +29,7 @@ export default function ProofPage() {
     {
       label: "Thermal Receipt Speed",
       value: "240ms",
+      provenance: "SIMULATED",
       desc: "Direct Bluetooth SPP ESC/POS byte-stream printing without cloud intermediaries",
       accent: "#F5C26B",
       icon: Printer,
@@ -34,8 +37,9 @@ export default function ProofPage() {
     {
       label: "Production Play Releases",
       value: "3 Apps Live",
+      provenance: "MEASURED",
       desc: "Girvi, JewelBill, and AdvoKosh shipped on Google Play with offline Room/SQLite storage",
-      accent: "#22D3EE",
+      accent: "#58D9E8",
       icon: Zap,
     },
   ];
@@ -78,11 +82,19 @@ export default function ProofPage() {
                   borderGlow={0.28}
                   className="!p-5 !rounded-xl !bg-[#080A0F]/85 border border-white/[0.08] flex flex-col justify-between"
                 >
-                  <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="text-[11px] font-mono text-typography-faint uppercase tracking-wider">
                       {stat.label}
                     </span>
-                    <Icon className="w-4 h-4" style={{ color: stat.accent }} />
+                    <div className="flex items-center gap-2">
+                      <span
+                        className="px-1.5 py-0.5 rounded bg-[#080E18] border border-[#9BAABD]/20 text-[9px] font-mono tracking-wider"
+                        style={{ color: stat.accent }}
+                      >
+                        {stat.provenance}
+                      </span>
+                      <Icon className="w-4 h-4" style={{ color: stat.accent }} />
+                    </div>
                   </div>
                   <div className="text-2xl sm:text-3xl font-heading font-bold tracking-tight my-1 text-white tabular-mono">
                     {stat.value}

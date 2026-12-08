@@ -10,6 +10,7 @@ const DynamicWorldCanvas = dynamic(
 );
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import { OfflineBanner } from "@/components/ui/OfflineBanner";
+import { BootloaderOverlay } from "@/components/ui/BootloaderOverlay";
 import { DeveloperTerminal } from "@/components/ui/DeveloperTerminal";
 import { EasterEggs } from "@/components/ui/EasterEggs";
 import { Navbar } from "@/components/navbar/Navbar";
@@ -86,11 +87,12 @@ export default function Home() {
       ) : (
         <div
           aria-hidden="true"
-          className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#050608]"
+          className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#080E18]"
         />
       )}
 
-      {/* 2. Offline Service Worker & Konami / DevTools Sentinel */}
+      {/* 2. VaidikTech Sovereign Bootloader & Offline Sentinel */}
+      <BootloaderOverlay />
       <OfflineBanner />
       <EasterEggs />
 
@@ -111,7 +113,7 @@ export default function Home() {
       >
         <main className="relative z-10 flex flex-col min-h-screen pointer-events-none w-full max-w-full overflow-x-clip">
           <HeroSection />
-          <div className="w-full border-y border-white/[0.06] py-3 bg-[#050608]/80 pointer-events-auto overflow-x-clip">
+          <div className="w-full border-y border-[#9BAABD]/[0.12] py-3 bg-[#0C1422]/85 pointer-events-auto overflow-x-clip">
             <ScrollVelocity
               texts={[
                 "VAIDIK GANDHI · BHOPAL, INDIA · QUIETLY FOCUSED · RESTLESSLY CURIOUS · FIRST PRINCIPLES ·",
