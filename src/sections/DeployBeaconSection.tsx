@@ -91,11 +91,11 @@ export const DeployBeaconSection: React.FC = () => {
           <div className="obsidian-glass-strong p-4 rounded-xl flex items-center gap-4">
             <div className="relative w-14 h-14 rounded-lg overflow-hidden border border-accent-android/40 flex-shrink-0 bg-[#050608]">
               <Image
-                src="/assets/vaidik_portrait_square.jpg"
+                src="/assets/vaidik_hero_portrait.jpg"
                 alt="Vaidik Gandhi Portrait"
                 fill
                 sizes="56px"
-                className="object-cover"
+                className="object-cover object-top"
               />
             </div>
             <div>
