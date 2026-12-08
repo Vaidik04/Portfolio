@@ -13,6 +13,7 @@ import BlurText from "@/components/reactbits/BlurText";
 import ShinyText from "@/components/reactbits/ShinyText";
 import DotGrid from "@/components/reactbits/DotGrid";
 import StarBorder from "@/components/reactbits/StarBorder";
+import Aurora from "@/components/reactbits/Aurora";
 
 const IDENTITY_TRAITS = ["Curious", "First Principles", "Patient", "Independent"];
 const FOCUS_TOPICS = ["Systems", "Applied AI", "Local-First", "First Principles"];
@@ -70,7 +71,7 @@ export const HeroSection: React.FC = () => {
       }}
       className="relative min-h-[100dvh] flex flex-col justify-between pt-16 sm:pt-24 pb-5 lg:pb-7 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full z-10 pointer-events-auto"
     >
-      {/* Interactive WebGL DotGrid + Coordinate Backdrop + Cursor Spotlight */}
+      {/* Volumetric WebGL Aurora + Interactive DotGrid + Coordinate Backdrop */}
       <div
         aria-hidden="true"
         className="hero-coord-grid pointer-events-none absolute inset-0 z-0"
@@ -78,7 +79,26 @@ export const HeroSection: React.FC = () => {
       {!shouldReduceMotion && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 opacity-85"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+        >
+          <Aurora
+            colorStops={["#3DDC84", "#22D3EE", "#7C5CFF"]}
+            amplitude={0.85}
+            blend={0.6}
+            speed={0.45}
+            height={0.55}
+            glow={0.9}
+            layers={2}
+            opacity={0.26}
+            intro={false}
+            mouseInteraction
+          />
+        </div>
+      )}
+      {!shouldReduceMotion && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 opacity-80"
         >
           <DotGrid
             dotSize={3}
@@ -153,20 +173,20 @@ export const HeroSection: React.FC = () => {
           transition={entryTransition}
           className="lg:col-span-7 flex flex-col"
         >
-          <div className="mb-5 flex flex-wrap items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.15em] text-typography-muted">
+          <div className="mb-5 inline-flex flex-wrap items-center gap-2.5 w-fit px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.09] backdrop-blur-md text-[11px] font-mono uppercase tracking-[0.15em] text-typography-muted">
             <span
               className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
-                isDisconnected ? "bg-accent-android animate-ping" : "bg-accent-android"
+                isDisconnected ? "bg-accent-android animate-ping" : "bg-accent-android shadow-[0_0_8px_#3DDC84]"
               }`}
             />
             <ShinyText
-              text="Vaidik Gandhi · Thinker & Builder · Bhopal, IN"
+              text="Vaidik Gandhi · Bhopal, IN"
               color="#94A3B8"
               shineColor="#3DDC84"
               speed={3.2}
               className="font-medium"
             />
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-accent-android/10 border border-accent-android/30 text-accent-android text-[10px] font-mono tracking-wider min-w-[96px] justify-center overflow-hidden">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-android/10 border border-accent-android/30 text-accent-android text-[10px] font-mono tracking-wider min-w-[96px] justify-center overflow-hidden">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
                   key={FOCUS_TOPICS[focusIdx]}
@@ -210,7 +230,7 @@ export const HeroSection: React.FC = () => {
             unfamiliar problems apart layer by layer and learn by building real software.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <Magnetic strength={0.16}>
               <button
                 type="button"
@@ -218,8 +238,9 @@ export const HeroSection: React.FC = () => {
                   proceduralAudio.tick();
                   document.getElementById("about-me")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[#F4F4F5] hover:bg-white text-[#050608] font-mono font-bold text-xs uppercase tracking-wider border border-white/80 transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
+                className="btn-chrome-sweep inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-r from-white via-[#F4F4F5] to-[#D4D4D8] text-[#050608] font-mono font-bold text-xs uppercase tracking-wider shadow-[0_0_32px_-8px_rgba(61,220,132,0.55)] transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
               >
+                <span className="w-1.5 h-1.5 rounded-full bg-accent-android" />
                 <span>Who I Am</span>
                 <ArrowDown className="w-3.5 h-3.5" />
               </button>
@@ -233,10 +254,10 @@ export const HeroSection: React.FC = () => {
                 color="#3DDC84"
                 trailColor="#22D3EE"
                 duration={4.2}
-                radius={6}
-                backgroundColor="#090B10"
+                radius={999}
+                backgroundColor="rgba(9, 11, 16, 0.85)"
                 borderColor="rgba(255, 255, 255, 0.14)"
-                className="!px-5 !py-3 font-mono text-xs uppercase tracking-wider text-white hover:!bg-[#0F121A] transition-colors"
+                className="!px-6 !py-3.5 font-mono text-xs uppercase tracking-wider text-white backdrop-blur-md hover:!bg-[#0F121A] transition-colors"
               >
                 <span>Say Hello</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-accent-android" />
@@ -295,6 +316,13 @@ export const HeroSection: React.FC = () => {
             className="w-[390px] h-[450px] rounded-2xl border border-white/[0.12] bg-[#090B10] overflow-hidden shadow-[0_28px_80px_-28px_rgba(0,0,0,0.95)]"
           >
             <div className="relative w-[390px] h-[450px] bg-[#181A20]">
+              {/* Top Specular Edge & Futuristic Corner Reticles */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[1px] z-30 bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent"
+              />
+              <span aria-hidden="true" className="pointer-events-none absolute top-2.5 left-2.5 w-2.5 h-2.5 border-t border-l border-accent-android/60 z-30 rounded-tl-sm" />
+              <span aria-hidden="true" className="pointer-events-none absolute top-2.5 right-2.5 w-2.5 h-2.5 border-t border-r border-cyan-400/60 z-30 rounded-tr-sm" />
               <Image
                 src="/assets/vaidik_hero_portrait.jpg"
                 alt="Vaidik Gandhi studio portrait"
@@ -363,15 +391,15 @@ export const HeroSection: React.FC = () => {
         </motion.div>
       </motion.div>
 
-      {/* Bottom Compact 1-Line Identity Anchors */}
-      <div className="relative z-10 grid grid-cols-3 gap-4 sm:gap-6 border-t border-white/[0.08] pt-4 pointer-events-auto">
+      {/* Bottom Futuristic Glass Micro-HUD Anchors */}
+      <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-3 pointer-events-auto">
         <button
           type="button"
           onClick={() => {
             proceduralAudio.tick();
             document.getElementById("about-me")?.scrollIntoView({ behavior: "smooth" });
           }}
-          className="text-left group cursor-pointer"
+          className="text-left group cursor-pointer rounded-xl bg-white/[0.02] border border-white/[0.07] hover:border-accent-android/40 hover:bg-white/[0.04] backdrop-blur-sm px-4 py-3 transition-all"
         >
           <div className="text-[10px] font-mono uppercase tracking-widest text-typography-faint group-hover:text-accent-android transition-colors">
             01 // Mindset
@@ -387,7 +415,7 @@ export const HeroSection: React.FC = () => {
             proceduralAudio.tick();
             document.getElementById("selected-works")?.scrollIntoView({ behavior: "smooth" });
           }}
-          className="text-left group cursor-pointer"
+          className="text-left group cursor-pointer rounded-xl bg-white/[0.02] border border-white/[0.07] hover:border-accent-android/40 hover:bg-white/[0.04] backdrop-blur-sm px-4 py-3 transition-all"
         >
           <div className="text-[10px] font-mono uppercase tracking-widest text-typography-faint group-hover:text-accent-android transition-colors">
             02 // Selected Work ↓
@@ -403,9 +431,9 @@ export const HeroSection: React.FC = () => {
             proceduralAudio.tick();
             document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
           }}
-          className="text-left group cursor-pointer"
+          className="text-left group cursor-pointer rounded-xl bg-white/[0.02] border border-white/[0.07] hover:border-cyan-400/40 hover:bg-white/[0.04] backdrop-blur-sm px-4 py-3 transition-all"
         >
-          <div className="text-[10px] font-mono uppercase tracking-widest text-typography-faint group-hover:text-accent-android transition-colors">
+          <div className="text-[10px] font-mono uppercase tracking-widest text-typography-faint group-hover:text-cyan-400 transition-colors">
             03 // Contact
           </div>
           <div className="text-xs sm:text-sm font-sans font-semibold text-white mt-0.5">

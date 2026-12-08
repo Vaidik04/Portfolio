@@ -152,12 +152,16 @@ export const SelectedWorksSection: React.FC = () => {
                 onMouseEnter={() => setHoveredFlexId(proj.id)}
                 onFocus={() => setHoveredFlexId(proj.id)}
                 onClick={() => proceduralAudio.tick()}
-                className={`group relative rounded-2xl border overflow-hidden transition-[flex-grow,border-color,background-color,box-shadow] duration-300 ease-out p-5 flex flex-col justify-between ${
+                className={`group relative rounded-2xl border overflow-hidden backdrop-blur-md transition-[flex-grow,border-color,background-color,box-shadow] duration-300 ease-out p-5 flex flex-col justify-between ${
                   isExpanded
-                    ? "flex-[2.8] bg-[#0B0E15] border-white/25 shadow-[0_20px_60px_-24px_rgba(0,0,0,0.9)]"
-                    : "flex-1 bg-[#080A0F] border-white/[0.08] hover:border-white/20"
+                    ? "flex-[2.8] bg-[#0B0E15]/90 border-white/25 shadow-[0_20px_60px_-24px_rgba(0,0,0,0.9)]"
+                    : "flex-1 bg-[#080A0F]/80 border-white/[0.08] hover:border-white/20"
                 }`}
               >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                />
                 {isExpanded && (
                   <div
                     aria-hidden="true"
