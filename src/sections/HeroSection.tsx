@@ -257,9 +257,9 @@ export const HeroSection: React.FC = () => {
             />
           </h1>
 
-          <p className="mt-5 text-sm sm:text-base text-[#F3F6FA]/90 font-sans leading-relaxed max-w-[33rem]">
+          <p className="mt-5 text-sm sm:text-base text-[#F3F6FA]/90 font-sans leading-relaxed max-w-[30rem]">
             I&apos;m <strong className="text-white font-semibold">Vaidik Gandhi</strong>. I build
-            native, offline-first Android apps that run businesses, and engineer resilient software from first principles.
+            native, offline-first Android apps that run businesses.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
