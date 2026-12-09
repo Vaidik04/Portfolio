@@ -101,7 +101,7 @@ export const HeroSection: React.FC = () => {
         const y = ((e.clientY - rect.top) / rect.height) * 100;
         setSpotlight({ x, y });
       }}
-      className="relative min-h-[100dvh] flex flex-col justify-between pt-16 sm:pt-24 pb-5 lg:pb-7 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full z-10 pointer-events-auto"
+      className="relative min-h-[100dvh] flex flex-col justify-between pt-16 sm:pt-24 pb-[calc(1.25rem+env(safe-area-inset-bottom))] lg:pb-7 px-4 sm:px-6 lg:px-8 max-w-7xl 2xl:max-w-[1440px] mx-auto w-full z-10 pointer-events-auto"
     >
       {/* Volumetric WebGL Aurora + Interactive DotGrid + Coordinate Backdrop */}
       <div
@@ -131,7 +131,7 @@ export const HeroSection: React.FC = () => {
       {!shouldReduceMotion && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 opacity-80"
+          className="pointer-events-none absolute inset-0 z-0 opacity-80 hidden md:block"
         >
           <DotGrid
             dotSize={3}
@@ -156,22 +156,22 @@ export const HeroSection: React.FC = () => {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300 hidden lg:block"
           style={{
-            background: `radial-gradient(620px circle at ${spotlight.x}% ${spotlight.y}%, rgba(61, 220, 132, 0.075), rgba(34, 211, 238, 0.03) 40%, transparent 72%)`,
+            background: `radial-gradient(620px circle at ${spotlight.x}% ${spotlight.y}%, rgba(56, 189, 248, 0.08), rgba(59, 130, 246, 0.035) 40%, transparent 72%)`,
           }}
         />
       )}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-10 right-[4%] w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(61,220,132,0.06)_0%,rgba(255,255,255,0.025)_42%,transparent_72%)] blur-2xl z-0 hidden lg:block"
+        className="pointer-events-none absolute -top-10 right-[4%] w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.065)_0%,rgba(59,130,246,0.025)_42%,transparent_72%)] blur-2xl z-0 hidden lg:block"
       />
 
-      {/* Main 7 + 5 Asymmetric Editorial & Portrait Monolith */}
+      {/* Responsive Asymmetric Monolith: 1-Col Mobile, 7+5 Split Tablet/Desktop/Ultrawide */}
       <motion.div
         style={shouldReduceMotion ? undefined : { y: parallaxY, opacity: parallaxOpacity }}
-        className="relative z-10 my-auto py-2 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-center pointer-events-auto"
+        className="relative z-10 my-auto py-2 sm:py-6 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 lg:gap-12 items-center pointer-events-auto"
       >
-        {/* Mobile Compact Portrait Banner (< lg) */}
-        <div className="lg:hidden flex items-center gap-3.5 p-3 rounded-xl border border-white/[0.1] bg-[#090B10]/90">
+        {/* Mobile Compact Portrait Banner (< md / < 768px) */}
+        <div className="md:hidden flex items-center gap-3.5 p-3 rounded-xl border border-white/[0.1] bg-[#0B101B]/90">
           <div className="relative w-16 h-16 rounded-lg overflow-hidden border border-white/[0.12] bg-[#14171F] flex-shrink-0">
             <Image
               src="/assets/vaidik_hero_portrait.jpg"
@@ -205,7 +205,7 @@ export const HeroSection: React.FC = () => {
           initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={entryTransition}
-          className="lg:col-span-7 flex flex-col"
+          className="md:col-span-7 flex flex-col"
         >
           <div className="mb-5 inline-flex flex-wrap items-center gap-2 w-fit max-w-full px-3 sm:px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-white/[0.03] border border-white/[0.09] backdrop-blur-md text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.15em] text-typography-muted">
             <span
@@ -321,6 +321,39 @@ export const HeroSection: React.FC = () => {
             </button>
           </div>
         </motion.div>
+
+        {/* Tablet Dedicated Framed Portrait Split (768px - 1023px) */}
+        <div className="hidden md:flex lg:hidden md:col-span-5 justify-end">
+          <div className="relative w-[260px] h-[310px] rounded-2xl border border-[#E2E8F0]/15 bg-[#0B101B] overflow-hidden shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)]">
+            <Image
+              src="/assets/vaidik_hero_portrait.jpg"
+              alt="Vaidik Gandhi studio portrait"
+              fill
+              sizes="260px"
+              className="object-cover object-top"
+              priority
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] z-10 bg-gradient-to-t from-[#06080D] via-[#06080D]/70 to-transparent"
+            />
+            <div className="absolute bottom-3 inset-x-3 z-20 p-3 rounded-xl obsidian-glass-strong">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-heading font-bold text-xs text-white">Vaidik Gandhi</span>
+                <span className="px-1.5 py-0.5 rounded-full bg-[#38BDF8]/15 border border-[#38BDF8]/35 text-[9px] font-mono text-[#38BDF8]">
+                  IST
+                </span>
+              </div>
+              <div className="mt-1.5 flex flex-wrap gap-1 text-[9px] font-mono text-slate-300">
+                {IDENTITY_TRAITS.slice(0, 3).map((trait) => (
+                  <span key={trait} className="px-1.5 py-0.5 rounded bg-white/[0.05] border border-white/[0.08]">
+                    {trait}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
 
         {/* Right 5 Cols: Desktop Framed Studio Portrait Monolith + Orbital Motion Graphics */}
         <motion.div
@@ -457,19 +490,25 @@ export const HeroSection: React.FC = () => {
         </motion.div>
       </motion.div>
 
-      {/* Bottom Three-Product Published Android Strip (Staggered Entrance) */}
-      <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4 pt-3 pointer-events-auto">
-        {HERO_FLAGSHIPS.map((app, idx) => (
-          <motion.div
-            key={app.id}
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={
-              shouldReduceMotion
-                ? { duration: 0 }
-                : { duration: 0.4, delay: 0.22 + idx * 0.07, ease: [0.16, 1, 0.3, 1] }
-            }
-          >
+      {/* Bottom Three-Product Published Android Strip: Swipe Rail on Mobile, 3-Col Grid on Tablet/Desktop */}
+      <div className="relative z-10 pt-3 pointer-events-auto">
+        <div className="flex items-center justify-between text-[9px] font-mono uppercase tracking-widest text-[#64748B] mb-2 md:hidden">
+          <span>Published Android Apps</span>
+          <span className="text-[#38BDF8]">Swipe →</span>
+        </div>
+        <div className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-2.5 sm:gap-4 pb-1 md:pb-0 no-scrollbar">
+          {HERO_FLAGSHIPS.map((app, idx) => (
+            <motion.div
+              key={app.id}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0 }
+                  : { duration: 0.4, delay: 0.22 + idx * 0.07, ease: [0.16, 1, 0.3, 1] }
+              }
+              className="snap-start flex-shrink-0 w-[76vw] sm:w-[46vw] md:w-auto"
+            >
             <Link
               href={app.href}
               onClick={() => proceduralAudio.tick()}
@@ -510,6 +549,7 @@ export const HeroSection: React.FC = () => {
             </Link>
           </motion.div>
         ))}
+        </div>
       </div>
     </section>
   );

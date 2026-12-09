@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Syne, Plus_Jakarta_Sans, JetBrains_Mono, Noto_Sans_Devanagari, Instrument_Serif } from "next/font/google";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { ServiceWorkerSentinel } from "@/components/offline/ServiceWorkerSentinel";
@@ -39,6 +39,13 @@ const instrumentSerif = Instrument_Serif({
 });
 
 const SITE_URL = getSiteUrl();
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#06080D",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

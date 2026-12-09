@@ -81,7 +81,7 @@ export const SelectedWorksSection: React.FC = () => {
   return (
     <section
       id="selected-works"
-      className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-[1280px] mx-auto w-full z-10 pointer-events-auto border-t border-[#E2E8F0]/[0.1]"
+      className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-[1280px] 2xl:max-w-[1440px] mx-auto w-full z-10 pointer-events-auto border-t border-[#E2E8F0]/[0.1]"
     >
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E2E8F0]/[0.1]">
@@ -104,8 +104,12 @@ export const SelectedWorksSection: React.FC = () => {
         </Link>
       </div>
 
-      {/* Elevated Bento Glass Spotlight Cards (Staggered Scroll Reveals) */}
-      <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+      {/* Swipe-Native Rail on Mobile (< md), 2-Col on Tablet, 3-Col Spotlight Grid on Desktop */}
+      <div className="mt-6 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-[#64748B] md:hidden">
+        <span>Flagship Showcase</span>
+        <span className="text-[#38BDF8]">Swipe cards →</span>
+      </div>
+      <div className="mt-2 md:mt-8 flex md:grid md:grid-cols-2 lg:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-4 sm:gap-5 pb-3 md:pb-0 no-scrollbar">
         {FLAGSHIPS.map((app, idx) => (
           <motion.div
             key={app.id}
@@ -117,6 +121,7 @@ export const SelectedWorksSection: React.FC = () => {
                 ? { duration: 0 }
                 : { duration: 0.42, delay: idx * 0.09, ease: [0.16, 1, 0.3, 1] }
             }
+            className="snap-start flex-shrink-0 w-[82vw] sm:w-[56vw] md:w-auto"
           >
             <SpotlightCard
               spotlightColor={app.spotlight}

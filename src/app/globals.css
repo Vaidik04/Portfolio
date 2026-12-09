@@ -276,3 +276,18 @@ body {
     animation: none;
   }
 }
+
+/* Eliminate 300ms tap delay & enhance touch device ergonomics */
+a,
+button,
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (pointer: coarse) {
+  .obsidian-glass {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+}
