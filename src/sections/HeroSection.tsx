@@ -337,19 +337,21 @@ export const HeroSection: React.FC = () => {
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] z-10 bg-gradient-to-t from-[#06080D] via-[#06080D]/70 to-transparent"
             />
-            <div className="absolute bottom-3 inset-x-3 z-20 p-3 rounded-xl obsidian-glass-strong">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-heading font-bold text-xs text-white">Vaidik Gandhi</span>
-                <span className="px-1.5 py-0.5 rounded-full bg-[#38BDF8]/15 border border-[#38BDF8]/35 text-[9px] font-mono text-[#38BDF8]">
-                  IST
-                </span>
-              </div>
-              <div className="mt-1.5 flex flex-wrap gap-1 text-[9px] font-mono text-slate-300">
-                {IDENTITY_TRAITS.slice(0, 3).map((trait) => (
-                  <span key={trait} className="px-1.5 py-0.5 rounded bg-white/[0.05] border border-white/[0.08]">
-                    {trait}
+            <div className="absolute bottom-3 inset-x-3 z-20">
+              <div className="p-3 rounded-xl obsidian-glass-strong">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-heading font-bold text-xs text-white">Vaidik Gandhi</span>
+                  <span className="px-1.5 py-0.5 rounded-full bg-[#38BDF8]/15 border border-[#38BDF8]/35 text-[9px] font-mono text-[#38BDF8]">
+                    IST
                   </span>
-                ))}
+                </div>
+                <div className="mt-1.5 flex flex-wrap gap-1 text-[9px] font-mono text-slate-300">
+                  {IDENTITY_TRAITS.slice(0, 3).map((trait) => (
+                    <span key={trait} className="px-1.5 py-0.5 rounded bg-white/[0.05] border border-white/[0.08]">
+                      {trait}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
