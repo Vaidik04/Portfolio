@@ -4,6 +4,7 @@ import React, { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Volume2, VolumeX, ArrowUpRight, Menu, X, Terminal, Sparkles, Zap, Command } from "lucide-react";
 import { useWorldStore } from "@/store/useWorldStore";
 import { proceduralAudio } from "@/lib/proceduralAudio";
@@ -24,6 +25,7 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 export const Navbar: React.FC = () => {
+  const shouldReduceMotion = useReducedMotion();
   const [visible, setVisible] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -142,7 +144,15 @@ export const Navbar: React.FC = () => {
                   <span className="text-[10px] text-typography-faint tabular-mono">{item.num}</span>
                   <span>{item.name}</span>
                   {isActive && (
-                    <span className="absolute -bottom-[19px] inset-x-0 h-[1.5px] bg-accent-android" />
+                    <motion.span
+                      layoutId="navActiveIndicator"
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 380, damping: 30 }
+                      }
+                      className="absolute -bottom-[19px] inset-x-0 h-[1.5px] bg-[#38BDF8] shadow-[0_0_8px_rgba(56,189,248,0.6)]"
+                    />
                   )}
                 </Link>
               );
@@ -256,56 +266,74 @@ export const Navbar: React.FC = () => {
       </header>
 
       {/* Mobile / Tablet Editorial Drawer */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-[#06080D]/96 backdrop-blur-2xl flex flex-col justify-between p-6 pt-24 pb-[calc(1.5rem+env(safe-area-inset-bottom))] lg:hidden">
-          <div className="flex flex-col divide-y divide-[#E2E8F0]/[0.08] border-y border-[#E2E8F0]/[0.08] my-auto">
-            {NAV_ITEMS.map((item) => {
-              const isActive =
-                pathname === item.href ||
-                (item.href !== "/" && pathname.startsWith(item.href));
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 z-40 bg-[#06080D]/96 backdrop-blur-2xl flex flex-col justify-between p-6 pt-24 pb-[calc(1.5rem+env(safe-area-inset-bottom))] lg:hidden"
+          >
+            <div className="flex flex-col divide-y divide-[#E2E8F0]/[0.08] border-y border-[#E2E8F0]/[0.08] my-auto">
+              {NAV_ITEMS.map((item, idx) => {
+                const isActive =
+                  pathname === item.href ||
+                  (item.href !== "/" && pathname.startsWith(item.href));
 
-              return (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  onClick={handleNavClick}
-                  className={`py-4 flex items-center justify-between transition-colors ${
-                    isActive ? "text-[#38BDF8]" : "text-[#F8FAFC] hover:text-[#38BDF8]"
-                  }`}
-                >
-                  <span className="text-2xl font-heading font-bold tracking-tight">{item.name}</span>
-                  <span className="text-xs font-mono text-[#64748B]">{item.num}</span>
-                </Link>
-              );
-            })}
-          </div>
-
-          <div className="pt-6 flex flex-col gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                proceduralAudio.tick();
-                setMobileMenuOpen(false);
-                setPaletteOpen(true);
-              }}
-              className="w-full py-3 rounded-full border border-[#E2E8F0]/15 bg-[#0B101B] text-[#F8FAFC] font-mono text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <Command className="w-3.5 h-3.5 text-[#38BDF8]" />
-              <span>Search Portfolio (⌘K)</span>
-            </button>
-            <Link
-              href="/contact"
-              onClick={handleNavClick}
-              className="w-full text-center py-3.5 rounded-full bg-[#F8FAFC] hover:bg-[#38BDF8] text-[#06080D] font-mono font-bold text-xs uppercase tracking-wider transition-colors"
-            >
-              Get in touch
-            </Link>
-            <div className="text-center text-xs font-mono text-[#94A3B8]">
-              vaidik.gandhi1@gmail.com
+                return (
+                  <motion.div
+                    key={item.name}
+                    initial={shouldReduceMotion ? false : { opacity: 0, x: -14 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={
+                      shouldReduceMotion
+                        ? { duration: 0 }
+                        : { duration: 0.25, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }
+                    }
+                  >
+                    <Link
+                      href={item.href}
+                      onClick={handleNavClick}
+                      className={`py-4 flex items-center justify-between transition-colors ${
+                        isActive ? "text-[#38BDF8]" : "text-[#F8FAFC] hover:text-[#38BDF8]"
+                      }`}
+                    >
+                      <span className="text-2xl font-heading font-bold tracking-tight">{item.name}</span>
+                      <span className="text-xs font-mono text-[#64748B]">{item.num}</span>
+                    </Link>
+                  </motion.div>
+                );
+              })}
             </div>
-          </div>
-        </div>
-      )}
+
+            <div className="pt-6 flex flex-col gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  proceduralAudio.tick();
+                  setMobileMenuOpen(false);
+                  setPaletteOpen(true);
+                }}
+                className="w-full py-3 rounded-full border border-[#E2E8F0]/15 bg-[#0B101B] text-[#F8FAFC] font-mono text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Command className="w-3.5 h-3.5 text-[#38BDF8]" />
+                <span>Search Portfolio (⌘K)</span>
+              </button>
+              <Link
+                href="/contact"
+                onClick={handleNavClick}
+                className="w-full text-center py-3.5 rounded-full bg-[#F8FAFC] hover:bg-[#38BDF8] text-[#06080D] font-mono font-bold text-xs uppercase tracking-wider transition-colors"
+              >
+                Get in touch
+              </Link>
+              <div className="text-center text-xs font-mono text-[#94A3B8]">
+                vaidik.gandhi1@gmail.com
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 };

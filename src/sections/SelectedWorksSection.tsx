@@ -217,7 +217,13 @@ export const SelectedWorksSection: React.FC = () => {
       </div>
 
       {/* Featured Systems & AI Monorepo Strip: Projectra */}
-      <div className="mt-5">
+      <motion.div
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+        className="mt-5"
+      >
         <SpotlightCard
           spotlightColor="rgba(56, 189, 248, 0.16)"
           intensity={0.16}
@@ -276,7 +282,7 @@ export const SelectedWorksSection: React.FC = () => {
             </a>
           </div>
         </SpotlightCard>
-      </div>
+      </motion.div>
 
       {/* Compact Destination Row */}
       <div className="mt-6 pt-5 border-t border-[#E2E8F0]/[0.1] flex flex-wrap items-center justify-between gap-4 text-xs font-mono">

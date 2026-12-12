@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { ScrollWordReveal } from "@/components/ui/ScrollWordReveal";
@@ -43,13 +44,21 @@ const IDENTITY_MENU: FlowingMenuItem[] = [
 ];
 
 export const AboutCredentialsSection: React.FC = () => {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section
       id="about-me"
       className="relative py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full z-10 pointer-events-auto"
     >
       {/* Minimal Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-white/[0.08]">
+      <motion.div
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+        className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-white/[0.08]"
+      >
         <div className="text-[11px] font-mono uppercase tracking-widest text-accent-android">
           02 // Who I Am &amp; How I Think
         </div>
@@ -71,7 +80,7 @@ export const AboutCredentialsSection: React.FC = () => {
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
-      </div>
+      </motion.div>
 
       {/* Sculptural Scroll-Linked Manifesto (Single Focused Motion Band) */}
       <div className="py-10 sm:py-14 max-w-4xl">

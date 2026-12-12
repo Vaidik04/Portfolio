@@ -2,11 +2,13 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import { Check, Copy, ArrowRight, Github, Linkedin, Play } from "lucide-react";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { Magnetic } from "@/components/ui/Magnetic";
 
 export const HomeBeaconTeaser: React.FC = () => {
+  const shouldReduceMotion = useReducedMotion();
   const [copied, setCopied] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
   const directEmail = "vaidik.gandhi1@gmail.com";
@@ -30,10 +32,22 @@ export const HomeBeaconTeaser: React.FC = () => {
       className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full z-10 pointer-events-auto"
     >
       <div className="relative border-t border-[#E2E8F0]/[0.1] pt-12 pb-6 overflow-hidden">
-        <div
+        <motion.div
           aria-hidden="true"
+          animate={
+            shouldReduceMotion
+              ? undefined
+              : { scale: [1, 1.08, 1], opacity: [0.7, 1, 0.7] }
+          }
+          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
           className="pointer-events-none -top-12 left-1/3 absolute w-[480px] h-[220px] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.14),rgba(56,189,248,0.05)_50%,transparent_75%)] blur-3xl"
         />
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+        >
         <div className="relative z-10 text-[11px] font-mono uppercase tracking-widest text-[#38BDF8] mb-3">
           05 // Contact
         </div>
@@ -44,6 +58,7 @@ export const HomeBeaconTeaser: React.FC = () => {
             Always up for hard problems and honest conversations.
           </span>
         </h2>
+        </motion.div>
 
         <div className="relative z-10 mt-8 flex flex-wrap items-center gap-3.5">
           <Magnetic strength={0.25}>

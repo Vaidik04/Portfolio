@@ -263,12 +263,22 @@ export const HeroSection: React.FC = () => {
             />
           </h1>
 
-          <p className="mt-5 text-sm sm:text-base text-[#F3F6FA]/90 font-sans leading-relaxed max-w-[30rem]">
+          <motion.p
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.45, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-5 text-sm sm:text-base text-[#F3F6FA]/90 font-sans leading-relaxed max-w-[30rem]"
+          >
             I&apos;m <strong className="text-white font-semibold">Vaidik Gandhi</strong>. I build
             native, offline-first Android apps that run businesses.
-          </p>
+          </motion.p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.45, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-8 flex flex-wrap items-center gap-3.5"
+          >
             <Magnetic strength={0.16}>
               <button
                 type="button"
@@ -301,7 +311,7 @@ export const HeroSection: React.FC = () => {
                 <ArrowUpRight className="w-3.5 h-3.5 text-[#38BDF8]" />
               </StarBorder>
             </Magnetic>
-          </div>
+          </motion.div>
 
           {/* Quiet Inline Email */}
           <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-mono text-typography-faint">
@@ -379,40 +389,66 @@ export const HeroSection: React.FC = () => {
           }
           className="hidden lg:flex lg:col-span-5 justify-end relative"
         >
-          {/* Rotating Orbital SVG Blueprint Rings */}
+          {/* Rotating Orbital SVG Blueprint Rings (Dual Counter-Orbit) */}
           {!shouldReduceMotion && (
-            <motion.svg
-              aria-hidden="true"
-              viewBox="0 0 460 460"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
-              className="pointer-events-none absolute -top-6 -right-8 w-[450px] h-[450px] opacity-40"
-            >
-              <circle
-                cx="230"
-                cy="230"
-                r="214"
-                fill="none"
-                stroke="#38BDF8"
-                strokeOpacity="0.25"
-                strokeWidth="1"
-                strokeDasharray="4 10"
-              />
-              <circle
-                cx="230"
-                cy="230"
-                r="182"
-                fill="none"
-                stroke="#3B82F6"
-                strokeOpacity="0.3"
-                strokeWidth="1"
-                strokeDasharray="24 14 6 14"
-              />
-            </motion.svg>
+            <>
+              <motion.svg
+                aria-hidden="true"
+                viewBox="0 0 460 460"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
+                className="pointer-events-none absolute -top-6 -right-8 w-[450px] h-[450px] opacity-40"
+              >
+                <circle
+                  cx="230"
+                  cy="230"
+                  r="214"
+                  fill="none"
+                  stroke="#38BDF8"
+                  strokeOpacity="0.25"
+                  strokeWidth="1"
+                  strokeDasharray="4 10"
+                />
+                <circle
+                  cx="230"
+                  cy="230"
+                  r="182"
+                  fill="none"
+                  stroke="#3B82F6"
+                  strokeOpacity="0.3"
+                  strokeWidth="1"
+                  strokeDasharray="24 14 6 14"
+                />
+              </motion.svg>
+              <motion.svg
+                aria-hidden="true"
+                viewBox="0 0 460 460"
+                animate={{ rotate: -360 }}
+                transition={{ duration: 34, repeat: Infinity, ease: "linear" }}
+                className="pointer-events-none absolute -top-6 -right-8 w-[450px] h-[450px] opacity-30"
+              >
+                <circle
+                  cx="230"
+                  cy="230"
+                  r="152"
+                  fill="none"
+                  stroke="#38BDF8"
+                  strokeOpacity="0.22"
+                  strokeWidth="1"
+                  strokeDasharray="2 16"
+                />
+              </motion.svg>
+            </>
           )}
-          <div
+          <motion.div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-4 rounded-3xl bg-[radial-gradient(circle_at_60%_35%,rgba(59,130,246,0.16),rgba(56,189,248,0.06)_45%,transparent_72%)] blur-2xl opacity-85"
+            animate={
+              shouldReduceMotion
+                ? undefined
+                : { opacity: [0.65, 0.95, 0.65], scale: [1, 1.04, 1] }
+            }
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            className="pointer-events-none absolute -inset-4 rounded-3xl bg-[radial-gradient(circle_at_60%_35%,rgba(59,130,246,0.16),rgba(56,189,248,0.06)_45%,transparent_72%)] blur-2xl"
           />
           <TiltedCard
             containerHeight={450}
@@ -479,8 +515,13 @@ export const HeroSection: React.FC = () => {
                         Still early · Building with intent
                       </div>
                     </div>
-                    <span className="px-2 py-0.5 rounded-full bg-accent-android/15 border border-accent-android/35 text-[9px] font-mono text-accent-android uppercase tracking-wider inline-flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-accent-android" />
+                    <span className="px-2 py-0.5 rounded-full bg-accent-android/15 border border-accent-android/35 text-[9px] font-mono text-accent-android uppercase tracking-wider inline-flex items-center gap-1.5">
+                      <span className="relative flex h-1.5 w-1.5">
+                        {!shouldReduceMotion && (
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-android opacity-75" />
+                        )}
+                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-accent-android" />
+                      </span>
                       <span>IST</span>
                     </span>
                   </div>
