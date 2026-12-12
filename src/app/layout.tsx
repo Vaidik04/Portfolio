@@ -69,6 +69,7 @@ export const metadata: Metadata = {
     "Girvi",
     "JewelBill",
     "AdvoKosh",
+    "Projectra",
     "NodeMeld",
     "ArthNirnay",
     "QRoute",

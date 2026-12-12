@@ -296,7 +296,66 @@ object SecurityVault {
   },
 
   // =========================================================================
-  // 4. NODEMELD - OFFLINE P2P TASK EXECUTION & DOCUMENT OCR
+  // 4. PROJECTRA - PERSONAL DEVELOPER OPERATING SYSTEM
+  // =========================================================================
+  {
+    id: "projectra",
+    name: "Projectra",
+    tagline: "Personal Developer Operating System & 4-Layer Context Memory Graph",
+    timeline: "2026 - Present",
+    category: "systems",
+    badge: "Flagship Systems · v1.0",
+    badgeType: "opensource",
+    platform: "Next.js · FastAPI · PostgreSQL 16 (pgvector) · VS Code Extension",
+    icon: "/assets/vaidiktech_symbol.svg",
+    heroImage: "/assets/vaidiktech_symbol.svg",
+    accentColor: "#38BDF8",
+    problem:
+      "When juggling multiple active codebases (mobile apps, backend services, research prototypes), engineering context scatters across GitHub PRs, local branches, tasks, and late-night architectural decisions. Returning to a project after a month wastes half a day reconstructing where work left off.",
+    solution:
+      "Engineered a Turborepo monorepo uniting a 5-zone Next.js App Router developer shell, a FastAPI modular monolith, Celery + Redis async workers, a VS Code desktop companion extension, and PostgreSQL 16 with pgvector and Row-Level Security. Deterministic Resume Project state reconstruction pairs with read-only GitHub App webhooks, an immutable 4-layer event journal, and citation-checked scoped AI.",
+    techStack: [
+      "Next.js App Router",
+      "FastAPI & Pydantic v2",
+      "PostgreSQL 16 + pgvector",
+      "Celery + Redis Workers",
+      "VS Code Extension (esbuild)",
+      "React Flow Work Graph",
+      "Turborepo + pnpm",
+      "Row-Level Security (RLS)"
+    ],
+    keyMetrics: [
+      { label: "Memory Architecture", value: "4-Layer Event Graph" },
+      { label: "VS Code Companion", value: "10 Palette Actions" },
+      { label: "Project Lifecycle", value: "7 Non-Linear Stages" },
+      { label: "Tenant Isolation", value: "Postgres RLS + Context" }
+    ],
+    highlights: [
+      "Resume Project reconstructs last verified state, recent GitHub activity, open tasks, and linked architectural decisions in seconds",
+      "4-layer memory pipeline: immutable event journal -> deterministic snapshots -> pgvector + FTS hybrid search -> offline workspace outbox",
+      "Read-only GitHub App connector with 1-hour installation token refresh, constant-time HMAC webhook verification, and X-GitHub-Delivery deduplication",
+      "VS Code companion with SecretStorage pairing, Workspace Trust awareness, and zero telemetry collection of file contents or keystrokes",
+      "Strict source-of-truth boundaries and citation-checked scoped AI where write actions require explicit user approval"
+    ],
+    links: {
+      github: "https://github.com/Vaidik04/Projectra"
+    },
+    codeSnippet: {
+      filename: "services/ai/retriever.py",
+      language: "python",
+      code: `# Deterministic snapshots never trigger LLM calls on routine commits.
+# AI retrieval runs strictly on demand with pgvector + FTS hybrid search
+# and citation verification against source-of-truth commits/PRs/sessions.
+class HybridMemoryRetriever:
+    async def resume_project(self, workspace_id: str, project_id: str) -> ResumeBundle:
+        snapshot = await self.snapshot_store.latest(workspace_id, project_id)
+        events = await self.journal.since_snapshot(workspace_id, project_id, snapshot.cursor)
+        return ResumeBundle.reconstruct(snapshot=snapshot, delta_events=events)`
+    }
+  },
+
+  // =========================================================================
+  // 5. NODEMELD - OFFLINE P2P TASK EXECUTION & DOCUMENT OCR
   // =========================================================================
   {
     id: "nodemeld",

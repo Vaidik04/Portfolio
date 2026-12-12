@@ -214,6 +214,68 @@ export const SelectedWorksSection: React.FC = () => {
         ))}
       </div>
 
+      {/* Featured Systems & AI Monorepo Strip: Projectra */}
+      <div className="mt-5">
+        <SpotlightCard
+          spotlightColor="rgba(56, 189, 248, 0.16)"
+          intensity={0.16}
+          borderGlow={0.35}
+          className="group relative !rounded-2xl !bg-[#0B101B]/90 border border-[#E2E8F0]/[0.11] hover:border-[#38BDF8]/40 backdrop-blur-md !p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 overflow-hidden transition-colors"
+        >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] opacity-75"
+            style={{
+              background: "linear-gradient(90deg, transparent, #38BDF8, #3B82F6, transparent)",
+            }}
+          />
+          <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+            <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-[#38BDF8]/30 bg-[#06080D] flex-shrink-0 p-1.5">
+              <Image
+                src="/assets/vaidiktech_symbol.svg"
+                alt="Projectra icon"
+                fill
+                sizes="40px"
+                className="object-contain p-1.5"
+              />
+            </div>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-[#38BDF8]">
+                <span>04 // Systems &amp; Applied AI</span>
+                <span className="text-[#64748B]">·</span>
+                <span className="text-[#94A3B8]">Next.js · FastAPI · pgvector · VS Code Ext</span>
+              </div>
+              <h3 className="text-base sm:text-lg font-heading font-bold text-[#F8FAFC] mt-0.5">
+                Projectra · Personal Developer Operating System
+              </h3>
+              <p className="text-xs sm:text-sm text-[#94A3B8] font-sans mt-0.5 line-clamp-1">
+                Reconstructs multi-repo engineering state in seconds via a 4-layer memory graph, GitHub webhooks, and citation-checked AI.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4 text-xs font-mono flex-shrink-0">
+            <Link
+              href="/projects/projectra"
+              onClick={() => proceduralAudio.tick()}
+              className="inline-flex items-center gap-1.5 font-semibold text-[#38BDF8] hover:underline"
+            >
+              <span>Case Study</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+            <a
+              href="https://github.com/Vaidik04/Projectra"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#111827] hover:bg-[#1A2336] border border-[#E2E8F0]/15 text-[#F8FAFC] transition-colors"
+            >
+              <span>GitHub</span>
+              <ArrowUpRight className="w-3 h-3 text-[#38BDF8]" />
+            </a>
+          </div>
+        </SpotlightCard>
+      </div>
+
       {/* Compact Destination Row */}
       <div className="mt-6 pt-5 border-t border-[#E2E8F0]/[0.1] flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
         <span className="text-[#94A3B8]">
