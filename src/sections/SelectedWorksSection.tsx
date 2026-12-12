@@ -121,7 +121,9 @@ export const SelectedWorksSection: React.FC = () => {
                 ? { duration: 0 }
                 : { duration: 0.42, delay: idx * 0.09, ease: [0.16, 1, 0.3, 1] }
             }
-            className="snap-start flex-shrink-0 w-[82vw] sm:w-[56vw] md:w-auto"
+            className={`snap-start flex-shrink-0 w-[82vw] sm:w-[56vw] md:w-auto ${
+              idx === 2 ? "md:col-span-2 lg:col-span-1" : ""
+            }`}
           >
             <SpotlightCard
               spotlightColor={app.spotlight}
@@ -173,7 +175,7 @@ export const SelectedWorksSection: React.FC = () => {
                 proceduralAudio.tick();
                 setLightboxIdx(idx);
               }}
-              className="group/shot relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-[#E2E8F0]/15 bg-[#06080D] text-left cursor-pointer"
+              className="group/shot relative w-full aspect-[16/9] md:aspect-[16/10] rounded-xl overflow-hidden border border-[#E2E8F0]/15 bg-[#06080D] text-left cursor-pointer"
             >
               <Image
                 src={app.screen}

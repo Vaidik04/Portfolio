@@ -214,7 +214,7 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={toggleSound}
-              className={`w-8 h-8 rounded-md border flex items-center justify-center transition-colors ${
+              className={`w-9 h-9 rounded-lg border flex items-center justify-center transition-colors ${
                 soundEnabled
                   ? "bg-accent-android/15 border-accent-android/50 text-accent-android"
                   : "bg-white/[0.02] border-white/10 text-typography-faint hover:text-white hover:border-white/25"
@@ -239,7 +239,7 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden w-8 h-8 rounded-md border border-white/10 bg-white/[0.03] flex items-center justify-center text-white"
+              className="lg:hidden w-9 h-9 rounded-lg border border-white/15 bg-white/[0.04] flex items-center justify-center text-white"
               aria-label="Toggle navigation drawer"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -257,8 +257,8 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile / Tablet Editorial Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-[#050608]/98 backdrop-blur-2xl flex flex-col justify-between p-6 pt-24 lg:hidden">
-          <div className="flex flex-col divide-y divide-white/[0.08] border-y border-white/[0.08] my-auto">
+        <div className="fixed inset-0 z-40 bg-[#06080D]/96 backdrop-blur-2xl flex flex-col justify-between p-6 pt-24 pb-[calc(1.5rem+env(safe-area-inset-bottom))] lg:hidden">
+          <div className="flex flex-col divide-y divide-[#E2E8F0]/[0.08] border-y border-[#E2E8F0]/[0.08] my-auto">
             {NAV_ITEMS.map((item) => {
               const isActive =
                 pathname === item.href ||
@@ -270,11 +270,11 @@ export const Navbar: React.FC = () => {
                   href={item.href}
                   onClick={handleNavClick}
                   className={`py-4 flex items-center justify-between transition-colors ${
-                    isActive ? "text-accent-android" : "text-white hover:text-accent-android"
+                    isActive ? "text-[#38BDF8]" : "text-[#F8FAFC] hover:text-[#38BDF8]"
                   }`}
                 >
                   <span className="text-2xl font-heading font-bold tracking-tight">{item.name}</span>
-                  <span className="text-xs font-mono text-typography-faint">{item.num}</span>
+                  <span className="text-xs font-mono text-[#64748B]">{item.num}</span>
                 </Link>
               );
             })}
@@ -288,19 +288,19 @@ export const Navbar: React.FC = () => {
                 setMobileMenuOpen(false);
                 setPaletteOpen(true);
               }}
-              className="w-full py-3 rounded-md border border-white/15 bg-white/[0.03] text-white font-mono text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3 rounded-full border border-[#E2E8F0]/15 bg-[#0B101B] text-[#F8FAFC] font-mono text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
             >
-              <Command className="w-3.5 h-3.5 text-accent-android" />
+              <Command className="w-3.5 h-3.5 text-[#38BDF8]" />
               <span>Search Portfolio (⌘K)</span>
             </button>
             <Link
               href="/contact"
               onClick={handleNavClick}
-              className="w-full text-center py-3.5 rounded-md bg-white text-[#050608] font-mono font-bold text-xs uppercase tracking-wider"
+              className="w-full text-center py-3.5 rounded-full bg-[#F8FAFC] hover:bg-[#38BDF8] text-[#06080D] font-mono font-bold text-xs uppercase tracking-wider transition-colors"
             >
               Get in touch
             </Link>
-            <div className="text-center text-xs font-mono text-typography-muted">
+            <div className="text-center text-xs font-mono text-[#94A3B8]">
               vaidik.gandhi1@gmail.com
             </div>
           </div>

@@ -170,28 +170,32 @@ export const HeroSection: React.FC = () => {
         style={shouldReduceMotion ? undefined : { y: parallaxY, opacity: parallaxOpacity }}
         className="relative z-10 my-auto py-2 sm:py-6 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 lg:gap-12 items-center pointer-events-auto"
       >
-        {/* Mobile Compact Portrait Banner (< md / < 768px) */}
-        <div className="md:hidden flex items-center gap-3.5 p-3 rounded-xl border border-white/[0.1] bg-[#0B101B]/90">
-          <div className="relative w-16 h-16 rounded-lg overflow-hidden border border-white/[0.12] bg-[#14171F] flex-shrink-0">
+        {/* Mobile Compact Portrait Card (< md / < 768px) */}
+        <div className="md:hidden relative flex items-center gap-3.5 p-3 rounded-2xl border border-[#E2E8F0]/[0.12] bg-[#0B101B]/85 backdrop-blur-md overflow-hidden">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#38BDF8]/60 to-transparent"
+          />
+          <div className="relative w-14 h-14 rounded-xl overflow-hidden border border-[#38BDF8]/25 bg-[#111827] flex-shrink-0">
             <Image
               src="/assets/vaidik_hero_portrait.jpg"
               alt="Vaidik Gandhi"
               fill
-              sizes="64px"
+              sizes="56px"
               className="object-cover object-top"
               priority
             />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-typography-faint">
-              <span className="text-white font-semibold truncate">Vaidik Gandhi</span>
-              <span className="text-accent-android flex-shrink-0">Bhopal, IN</span>
+            <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
+              <span className="text-[#F8FAFC] font-semibold truncate">Vaidik Gandhi</span>
+              <span className="text-[#38BDF8] flex-shrink-0 text-[10px]">Bhopal, IN</span>
             </div>
-            <div className="mt-1.5 flex flex-wrap gap-1 text-[10px] font-mono text-slate-300">
-              {IDENTITY_TRAITS.map((trait) => (
+            <div className="mt-1.5 flex flex-wrap gap-1 text-[9px] font-mono text-[#94A3B8]">
+              {IDENTITY_TRAITS.slice(0, 3).map((trait) => (
                 <span
                   key={trait}
-                  className="px-1.5 py-0.5 rounded bg-white/[0.04] border border-white/[0.08]"
+                  className="px-1.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08]"
                 >
                   {trait}
                 </span>
@@ -324,12 +328,18 @@ export const HeroSection: React.FC = () => {
 
         {/* Tablet Dedicated Framed Portrait Split (768px - 1023px) */}
         <div className="hidden md:flex lg:hidden md:col-span-5 justify-end">
-          <div className="relative w-[260px] h-[310px] rounded-2xl border border-[#E2E8F0]/15 bg-[#0B101B] overflow-hidden shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)]">
+          <div className="relative w-[275px] h-[335px] rounded-2xl border border-[#E2E8F0]/15 bg-[#0B101B] overflow-hidden shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[1px] z-30 bg-gradient-to-r from-transparent via-[#38BDF8]/70 to-transparent"
+            />
+            <span aria-hidden="true" className="pointer-events-none absolute top-2.5 left-2.5 w-2.5 h-2.5 border-t border-l border-[#38BDF8]/70 z-30 rounded-tl-sm" />
+            <span aria-hidden="true" className="pointer-events-none absolute top-2.5 right-2.5 w-2.5 h-2.5 border-t border-r border-[#3B82F6]/70 z-30 rounded-tr-sm" />
             <Image
               src="/assets/vaidik_hero_portrait.jpg"
               alt="Vaidik Gandhi studio portrait"
               fill
-              sizes="260px"
+              sizes="275px"
               className="object-cover object-top"
               priority
             />
