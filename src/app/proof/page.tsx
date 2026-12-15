@@ -88,7 +88,7 @@ export default function ProofPage() {
                     </span>
                     <div className="flex items-center gap-2">
                       <span
-                        className="px-1.5 py-0.5 rounded bg-[#080E18] border border-[#9BAABD]/20 text-[9px] font-mono tracking-wider"
+                        className="px-1.5 py-0.5 rounded bg-[#06080D] border border-[#E2E8F0]/15 text-[9px] font-mono tracking-wider"
                         style={{ color: stat.accent }}
                       >
                         {stat.provenance}

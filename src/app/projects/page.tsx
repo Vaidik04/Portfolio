@@ -104,7 +104,7 @@ export default function ProjectsPage() {
                   proceduralAudio.tick();
                   setViewMode("grid");
                 }}
-                style={viewMode === "grid" ? { backgroundColor: "#3DDC84", color: "#05060A" } : {}}
+                style={viewMode === "grid" ? { backgroundColor: "#38BDF8", color: "#06080D" } : {}}
                 className={`p-1.5 rounded-full transition-colors ${
                   viewMode === "grid"
                     ? "font-bold shadow-sm"
@@ -119,7 +119,7 @@ export default function ProjectsPage() {
                   proceduralAudio.tick();
                   setViewMode("list");
                 }}
-                style={viewMode === "list" ? { backgroundColor: "#3DDC84", color: "#05060A" } : {}}
+                style={viewMode === "list" ? { backgroundColor: "#38BDF8", color: "#06080D" } : {}}
                 className={`p-1.5 rounded-full transition-colors ${
                   viewMode === "list"
                     ? "font-bold shadow-sm"
@@ -142,7 +142,7 @@ export default function ProjectsPage() {
                 proceduralAudio.tick();
                 setSelectedCategory(cat.id);
               }}
-              style={selectedCategory === cat.id ? { backgroundColor: "#3DDC84", color: "#05060A" } : {}}
+              style={selectedCategory === cat.id ? { backgroundColor: "#38BDF8", color: "#06080D" } : {}}
               className={`px-4 py-2 rounded-full text-xs font-mono transition-all whitespace-nowrap flex-shrink-0 cursor-pointer ${
                 selectedCategory === cat.id
                   ? "shadow-sm font-bold"

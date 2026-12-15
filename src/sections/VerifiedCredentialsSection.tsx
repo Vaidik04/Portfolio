@@ -177,7 +177,7 @@ export const VerifiedCredentialsSection: React.FC = () => {
                   href={selectedCert.fileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ backgroundColor: "#3DDC84", color: "#05060A" }}
+                  style={{ backgroundColor: "#38BDF8", color: "#06080D" }}
                   className="flex items-center gap-1.5 px-4 py-2 rounded-xl font-mono font-black text-xs hover:shadow-[0_0_20px_rgba(61,220,132,0.4)] transition-all hover:scale-[1.02]"
                 >
                   <FileText className="w-3.5 h-3.5 stroke-[2.5]" />

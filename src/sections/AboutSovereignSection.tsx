@@ -91,7 +91,7 @@ export const AboutSovereignSection: React.FC = () => {
                     proceduralAudio.tick();
                     setAvatarMode("authentic");
                   }}
-                  style={avatarMode === "authentic" ? { backgroundColor: "#3DDC84", color: "#05060A" } : {}}
+                  style={avatarMode === "authentic" ? { backgroundColor: "#38BDF8", color: "#06080D" } : {}}
                   className={`px-3 py-1 rounded-md transition-all font-mono font-bold text-[10px] ${
                     avatarMode === "authentic"
                       ? "shadow-sm"
@@ -138,7 +138,7 @@ export const AboutSovereignSection: React.FC = () => {
               {/* Floating Status Pill */}
               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-white bg-black/75 backdrop-blur-md px-3.5 py-2 rounded-xl border border-white/10 pointer-events-none">
                 <span className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-accent-android animate-pulse shadow-[0_0_8px_#3DDC84]" />
+                  <span className="w-2 h-2 rounded-full bg-accent-android animate-pulse shadow-[0_0_8px_#38BDF8]" />
                   <span>Vaidik Gandhi</span>
                 </span>
                 <span className="text-typography-muted">
