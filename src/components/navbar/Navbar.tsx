@@ -257,12 +257,14 @@ export const Navbar: React.FC = () => {
           </div>
         </div>
 
-        {/* 1.5px Scroll Progress Thread */}
-        <div
-          aria-hidden="true"
-          className="h-[1.5px] w-full bg-gradient-to-r from-accent-android via-sky-400 to-accent-violet origin-left transition-transform duration-75"
-          style={{ transform: `scaleX(${Math.max(0, Math.min(1, scrollProgress))})` }}
-        />
+        {/* 1.5px Scroll Progress Thread (Subpages only; / uses ScrollProgressBeam) */}
+        {pathname !== "/" && (
+          <div
+            aria-hidden="true"
+            className="h-[1.5px] w-full bg-gradient-to-r from-[#3B82F6] via-[#38BDF8] to-[#F8FAFC] origin-left transition-transform duration-75"
+            style={{ transform: `scaleX(${Math.max(0, Math.min(1, scrollProgress))})` }}
+          />
+        )}
       </header>
 
       {/* Mobile / Tablet Editorial Drawer */}
