@@ -100,7 +100,7 @@ export default function AboutPage() {
         </div>
 
         {/* Call to action navigation */}
-        <div className="mt-16 p-8 rounded-3xl bg-surface-1/80 border border-white/10 backdrop-blur-md flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="mt-16 p-6 sm:p-8 rounded-3xl bg-surface-1/80 border border-white/10 backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
             <h4 className="font-heading font-bold text-xl text-white">
               Want to inspect the source architecture?
@@ -109,20 +109,20 @@ export default function AboutPage() {
               Explore the 5-layer exploded stack, cryptographic vault, and Clean Architecture standards.
             </p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
             <Link
               href="/architecture"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent-android text-[#05060A] font-mono font-bold text-xs uppercase tracking-wider hover:brightness-110 transition-all"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-accent-android text-[#06080D] font-mono font-bold text-xs uppercase tracking-wider whitespace-nowrap hover:brightness-110 transition-all flex-shrink-0"
             >
               <span>Architecture</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5 flex-shrink-0" />
             </Link>
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#141824] border border-white/15 text-white font-mono text-xs hover:border-white/30 transition-all"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#111827] border border-white/15 text-white font-mono text-xs whitespace-nowrap hover:border-white/30 transition-all flex-shrink-0"
             >
               <span>All Projects</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5 flex-shrink-0" />
             </Link>
           </div>
         </div>

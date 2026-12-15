@@ -76,9 +76,9 @@ export const DeployBeaconSection: React.FC = () => {
           <Globe className="w-3.5 h-3.5 animate-spin" style={{ animationDuration: "12s" }} />
           <span>Direct Contact · Bhopal, India (IST)</span>
         </div>
-        <h2 className="swiss-heading font-heading font-bold text-white">
+        <h1 className="swiss-heading font-heading font-bold text-white">
           Let&apos;s engineer something resilient.
-        </h2>
+        </h1>
         <p className="text-sm sm:text-base text-typography-secondary font-sans max-w-xl leading-relaxed">
           Open to software engineering roles, AI &amp; distributed systems research collaborations, and challenging systems engineering problems.
         </p>
