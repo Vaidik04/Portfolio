@@ -26,7 +26,7 @@ export default function CredentialsPage() {
         {/* Hero Header */}
         <div className="pb-8 border-b border-white/[0.08]">
           <div className="text-[11px] font-mono uppercase tracking-widest text-accent-android mb-2">
-            05 // Academic Rigor &amp; IIT Certifications
+            06 // Academic Rigor &amp; IIT Certifications
           </div>
           <h1 className="swiss-display font-heading font-bold text-white">
             Verified Credentials

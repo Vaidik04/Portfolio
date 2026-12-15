@@ -27,7 +27,7 @@ export default function ArchitecturePage() {
         {/* Hero Header */}
         <div className="pb-8 border-b border-white/[0.08]">
           <div className="text-[11px] font-mono uppercase tracking-widest text-accent-android mb-2">
-            03 // Systems &amp; Cryptographic Architecture
+            02 // Systems &amp; Cryptographic Architecture
           </div>
           <h1 className="swiss-display font-heading font-bold text-white">
             Sovereign Mobile Architecture

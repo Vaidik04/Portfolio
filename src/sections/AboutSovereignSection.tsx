@@ -15,7 +15,7 @@ export const AboutSovereignSection: React.FC = () => {
     >
       <div className="flex flex-col gap-2 mb-8">
         <div className="text-[11px] font-mono uppercase tracking-widest text-accent-android">
-          01 // Identity &amp; Craft
+          05 // Identity &amp; Craft
         </div>
         <h1 className="swiss-display font-heading font-bold text-white">
           Still early. Building from Bhopal with intent.

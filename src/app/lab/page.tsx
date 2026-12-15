@@ -107,7 +107,7 @@ export default function LabPage() {
         {/* Hero Header */}
         <div className="pb-8 border-b border-white/[0.08]">
           <div className="text-[11px] font-mono uppercase tracking-widest text-accent-android mb-2">
-            02 // Interactive R&amp;D Workbench
+            03 // Interactive R&amp;D Workbench
           </div>
           <h1 className="swiss-display font-heading font-bold text-white">
             The R&amp;D Lab Archive
