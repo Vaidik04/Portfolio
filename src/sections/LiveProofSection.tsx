@@ -308,14 +308,14 @@ export const LiveProofSection: React.FC = () => {
 
           {/* Widget 2: Real-time JewelBill GST Splitter & Thermal Receipt */}
           <div className="p-5 rounded-3xl bg-surface border border-white/10 flex flex-col gap-4 shadow-xl">
-            <div className="flex items-center justify-between border-b border-white/5 pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/5 pb-3">
               <div className="flex items-center gap-2">
                 <Calculator className="w-4 h-4 text-[#F5C26B]" />
                 <span className="text-xs font-mono font-bold text-white uppercase tracking-wider">
                   JewelBill GST Splitter (HSN 7113)
                 </span>
               </div>
-              <span className="text-[10px] font-mono text-[#F5C26B] bg-[#F5C26B]/10 px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-mono text-[#F5C26B] bg-[#F5C26B]/10 px-2.5 py-0.5 rounded-full whitespace-nowrap flex-shrink-0">
                 CGST 1.5% + SGST 1.5%
               </span>
             </div>

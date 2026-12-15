@@ -133,7 +133,7 @@ export const LabArchiveSection: React.FC = () => {
                   <span className="uppercase tracking-wider px-2 py-0.5 rounded bg-white/[0.03] border border-white/5">
                     {project.category}
                   </span>
-                  <span>{project.timeline.split(" ")[0]}</span>
+                  <span>{project.timeline.split(" - ")[0]}</span>
                 </div>
 
                 {/* Project Title */}
@@ -226,7 +226,7 @@ export const LabArchiveSection: React.FC = () => {
                 {filteredProjects.map((p) => (
                   <tr key={p.id} className="hover:bg-white/[0.02] transition-colors group">
                     <td className="py-3 px-4 text-typography-muted whitespace-nowrap">
-                      {p.timeline.split(" ")[0]}
+                      {p.timeline.split(" - ")[0]}
                     </td>
                     <td className="py-3 px-4">
                       <Link
