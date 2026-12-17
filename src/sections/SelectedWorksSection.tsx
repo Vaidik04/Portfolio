@@ -31,12 +31,12 @@ const FLAGSHIPS: FlagshipCard[] = [
     name: "Girvi (गिरवी)",
     domain: "Amber · FinTech Ledger",
     tagline: "Offline pawn & loan ledger with deterministic 64-bit paise math.",
-    accent: "#F59E0B",
-    spotlight: "rgba(245, 158, 11, 0.16)",
+    accent: "#F0A35D",
+    spotlight: "rgba(240, 163, 93, 0.18)",
     icon: "/assets/apps/girvi/logo.png",
     screen: "/assets/apps/girvi/01_dashboard.png",
     screenLabel: "Business Dashboard",
-    playUrl: "https://play.google.com/store/apps/dev?id=vaidiktech",
+    playUrl: "https://play.google.com/store/apps/details?id=com.girvi.app",
   },
   {
     id: "jewelbill",
@@ -44,25 +44,25 @@ const FLAGSHIPS: FlagshipCard[] = [
     name: "JewelBill",
     domain: "Gold · Jewellery POS",
     tagline: "Jewellery billing, split GST invoices, and 240ms thermal receipts.",
-    accent: "#F5C26B",
-    spotlight: "rgba(245, 194, 107, 0.16)",
+    accent: "#D6B56E",
+    spotlight: "rgba(214, 181, 110, 0.18)",
     icon: "/assets/apps/jewelbill/logo.png",
     screen: "/assets/apps/jewelbill/04_view_invoice.png",
     screenLabel: "PDF Tax Invoice",
-    playUrl: "https://play.google.com/store/apps/dev?id=vaidiktech",
+    playUrl: "https://play.google.com/store/apps/details?id=com.jewellery.invoice",
   },
   {
     id: "advokosh",
     num: "03",
     name: "AdvoKosh (एडवोकोश)",
-    domain: "Cobalt · Legal Suite",
+    domain: "Blue · Legal Suite",
     tagline: "Encrypted case diary, client trust ledger, and BNS converter.",
-    accent: "#38BDF8",
-    spotlight: "rgba(56, 189, 248, 0.18)",
+    accent: "#79A9ED",
+    spotlight: "rgba(121, 169, 237, 0.18)",
     icon: "/assets/apps/advokosh/logo.png",
     screen: "/assets/apps/advokosh/08_bns_converter.png",
     screenLabel: "BNS Section Converter",
-    playUrl: "https://play.google.com/store/apps/dev?id=vaidiktech",
+    playUrl: "https://play.google.com/store/apps/details?id=com.vakalat.app",
   },
 ];
 
@@ -288,6 +288,13 @@ export const SelectedWorksSection: React.FC = () => {
           Explore the 3D stack, {PROJECTS.length}-project R&amp;D archive, or live benchmarks.
         </span>
         <div className="flex flex-wrap items-center gap-5">
+          <Link
+            href="/atlas"
+            onClick={() => proceduralAudio.tick()}
+            className="text-[#39D0BD] hover:underline font-semibold"
+          >
+            Engineering Atlas →
+          </Link>
           <Link
             href="/architecture"
             onClick={() => proceduralAudio.tick()}

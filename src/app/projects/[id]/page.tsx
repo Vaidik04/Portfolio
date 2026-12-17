@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/navbar/Navbar";
 import { FooterSection } from "@/sections/FooterSection";
+import { CodeBlock } from "@/components/ds/CodeBlock";
+import { ProductAnatomyViewer } from "@/components/atlas/ProductAnatomyViewer";
 import { PROJECTS } from "@/data/projects";
 import {
   ArrowLeft,
@@ -317,30 +319,31 @@ export default function ProjectCaseStudyPage({ params }: { params: { id: string 
           </div>
         </section>
 
-        {/* Verified Code Snippet (if available) */}
+        {/* Interactive Product Anatomy Walkthrough (Shipped Android Apps) */}
+        {(project.id === "girvi" || project.id === "jewelbill" || project.id === "advokosh") && (
+          <section className="py-8 border-b border-border">
+            <ProductAnatomyViewer initialAppId={project.id} />
+          </section>
+        )}
+
+        {/* Verified Code Snippet (Source Microscope) */}
         {project.codeSnippet && (
           <section className="py-8 border-b border-border">
             <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-text-muted mb-3">
               <Code2 className="w-4 h-4 text-accent" />
-              <span>Verified Source Architecture</span>
+              <span>Source Microscope</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-heading font-bold text-text mb-5">
               Production Implementation
             </h2>
 
-            <div className="rounded-2xl overflow-hidden border border-border bg-[#08090C] shadow-2xl">
-              <div className="flex items-center justify-between px-5 py-3 border-b border-border bg-surface-2/80">
-                <span className="text-xs font-mono text-text-muted">
-                  {project.codeSnippet.filename}
-                </span>
-                <span className="text-xs font-mono uppercase text-accent font-semibold">
-                  {project.codeSnippet.language}
-                </span>
-              </div>
-              <pre className="p-5 sm:p-6 text-xs sm:text-sm font-mono text-text overflow-x-auto leading-relaxed">
-                <code>{project.codeSnippet.code}</code>
-              </pre>
-            </div>
+            <CodeBlock
+              filename={project.codeSnippet.filename}
+              language={project.codeSnippet.language}
+              code={project.codeSnippet.code}
+              repoName={project.name}
+              githubUrl={project.links.github}
+            />
           </section>
         )}
 

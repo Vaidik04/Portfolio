@@ -24,7 +24,7 @@ const HERO_FLAGSHIPS = [
     name: "Girvi (गिरवी)",
     subtitle: "Pawn & Loan Ledger",
     icon: "/assets/apps/girvi/logo.png",
-    accent: "#F59E0B",
+    accent: "#F0A35D",
     badge: "AMBER · LEDGER",
     href: "/projects/girvi",
   },
@@ -33,7 +33,7 @@ const HERO_FLAGSHIPS = [
     name: "JewelBill",
     subtitle: "Jewellery GST & POS",
     icon: "/assets/apps/jewelbill/logo.png",
-    accent: "#F5C26B",
+    accent: "#D6B56E",
     badge: "GOLD · RETAIL POS",
     href: "/projects/jewelbill",
   },
@@ -42,7 +42,7 @@ const HERO_FLAGSHIPS = [
     name: "AdvoKosh",
     subtitle: "Advocate Practice Suite",
     icon: "/assets/apps/advokosh/logo.png",
-    accent: "#3B82F6",
+    accent: "#79A9ED",
     badge: "BLUE · LEGAL",
     href: "/projects/advokosh",
   },
@@ -114,7 +114,7 @@ export const HeroSection: React.FC = () => {
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
         >
           <Aurora
-            colorStops={["#3B82F6", "#38BDF8", "#1A2336"]}
+            colorStops={["#39D0BD", "#65CFE5", "#132238"]}
             amplitude={0.78}
             blend={0.62}
             speed={0.4}
@@ -136,8 +136,8 @@ export const HeroSection: React.FC = () => {
           <DotGrid
             dotSize={3}
             gap={26}
-            baseColor="#172033"
-            activeColor="#38BDF8"
+            baseColor="#132238"
+            activeColor="#39D0BD"
             proximity={145}
             shockRadius={260}
             shockStrength={4}
@@ -297,19 +297,30 @@ export const HeroSection: React.FC = () => {
             <Magnetic strength={0.16}>
               <StarBorder
                 as={Link}
-                href="/contact"
+                href="/atlas"
                 onClick={() => proceduralAudio.tick()}
-                color="#3B82F6"
-                trailColor="#38BDF8"
+                color="#39D0BD"
+                trailColor="#65CFE5"
                 duration={4.2}
                 radius={999}
-                backgroundColor="rgba(11, 16, 27, 0.88)"
-                borderColor="rgba(226, 232, 240, 0.14)"
-                className="!px-5 sm:!px-6 !py-3 sm:!py-3.5 font-mono text-xs uppercase tracking-wider text-[#F8FAFC] backdrop-blur-md hover:!bg-[#111827] transition-colors"
+                backgroundColor="rgba(12, 21, 36, 0.88)"
+                borderColor="rgba(145, 161, 181, 0.2)"
+                className="!px-5 sm:!px-6 !py-3 sm:!py-3.5 font-mono text-xs uppercase tracking-wider text-[#F1F5F9] backdrop-blur-md hover:!bg-[#132238] transition-colors"
+              >
+                <span>Engineering Atlas</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#39D0BD]" />
+              </StarBorder>
+            </Magnetic>
+
+            <Magnetic strength={0.12}>
+              <Link
+                href="/contact"
+                onClick={() => proceduralAudio.tick()}
+                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full border border-[#91A1B5]/20 hover:border-[#65CFE5]/50 text-[#91A1B5] hover:text-[#F1F5F9] font-mono text-xs uppercase tracking-wider transition-colors"
               >
                 <span>Say Hello</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#38BDF8]" />
-              </StarBorder>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
             </Magnetic>
           </motion.div>
 

@@ -16,6 +16,7 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
+  { num: "00", name: "Atlas", href: "/atlas" },
   { num: "01", name: "Works", href: "/projects" },
   { num: "02", name: "Arch", href: "/architecture" },
   { num: "03", name: "Lab", href: "/lab" },
@@ -82,8 +83,8 @@ export const Navbar: React.FC = () => {
           visible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
         } ${
           scrolled
-            ? "bg-[#06080D]/92 backdrop-blur-xl border-[#E2E8F0]/[0.11]"
-            : "bg-[#06080D]/60 backdrop-blur-md border-[#E2E8F0]/[0.07]"
+            ? "bg-[#070C15]/92 backdrop-blur-xl border-[#91A1B5]/[0.15]"
+            : "bg-[#070C15]/60 backdrop-blur-md border-[#91A1B5]/[0.1]"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-4">
