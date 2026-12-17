@@ -3,26 +3,30 @@
 @tailwind utilities;
 
 :root {
-  /* Carbon & Electric Cobalt / Ice Blue Palette */
-  --bg: #06080D;
-  --surface-1: #0B101B;
-  --surface-2: #111827;
-  --surface-3: #1A2336;
-  --border: rgba(226, 232, 240, 0.11);
-  --border-hover: rgba(56, 189, 248, 0.36);
+  /* Engineering Atlas Navy & Teal Design System */
+  --bg: #070C15;
+  --surface-1: #0C1524;
+  --surface-2: #132238;
+  --surface-3: #1A2A40;
+  --border: rgba(145, 161, 181, 0.15);
+  --border-hover: rgba(57, 208, 189, 0.38);
 
-  --text: #F8FAFC;
-  --text-muted: #94A3B8;
-  --text-faint: #64748B;
+  --text: #F1F5F9;
+  --text-muted: #91A1B5;
+  --text-faint: #687B92;
 
-  --accent: #3B82F6;
-  --accent-hover: #38BDF8;
-  --accent-press: #2563EB;
-  --accent-on: #06080D;
+  --accent: #39D0BD;
+  --accent-hover: #65CFE5;
+  --accent-press: #2BB5A4;
+  --accent-on: #070C15;
+
+  --product-girvi: #F0A35D;
+  --product-jewelbill: #D6B56E;
+  --product-advokosh: #79A9ED;
 
   --danger: #F43F5E;
-  --success: #38BDF8;
-  --warning: #F59E0B;
+  --success: #39D0BD;
+  --warning: #F0A35D;
 
   /* Editorial Motion Tokens */
   --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
@@ -171,10 +175,10 @@ body {
 .obsidian-glass-strong {
   position: relative;
   overflow: hidden;
-  background: rgba(11, 16, 27, 0.82);
+  background: rgba(12, 21, 36, 0.84);
   -webkit-backdrop-filter: blur(28px);
   backdrop-filter: blur(28px);
-  box-shadow: 0 20px 50px -20px rgba(2, 6, 18, 0.88), inset 0 1px 1px rgba(226, 232, 240, 0.12);
+  box-shadow: 0 20px 50px -20px rgba(3, 7, 14, 0.9), inset 0 1px 1px rgba(145, 161, 181, 0.16);
 }
 
 .obsidian-glass-strong::before {

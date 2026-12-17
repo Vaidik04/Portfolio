@@ -273,13 +273,13 @@ public class EscPosThermalPrinter {
       "Client billing tracker with fee receipts, court stamp duties, and case chronology export"
     ],
     links: {
-      playStore: "https://play.google.com/store/apps/details?id=com.advokosh.app",
+      playStore: "https://play.google.com/store/apps/details?id=com.vakalat.app",
       github: "https://github.com/Vaidik04/AdvoKosh"
     },
     codeSnippet: {
       filename: "AdvoKoshSecurityVault.kt",
       language: "kotlin",
-      code: `package com.advokosh.app.security
+      code: `package com.vakalat.app.security
 
 import android.content.Context
 import androidx.security.crypto.MasterKeys

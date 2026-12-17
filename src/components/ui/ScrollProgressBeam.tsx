@@ -21,7 +21,7 @@ export const ScrollProgressBeam: React.FC = () => {
     >
       <motion.div
         style={{ scaleX }}
-        className="h-full w-full origin-left bg-gradient-to-r from-[#3B82F6] via-[#38BDF8] to-[#F8FAFC] shadow-[0_0_12px_rgba(56,189,248,0.65)]"
+        className="h-full w-full origin-left bg-gradient-to-r from-[#39D0BD] via-[#65CFE5] to-[#F1F5F9] shadow-[0_0_12px_rgba(57,208,189,0.6)]"
       />
     </div>
   );

@@ -215,7 +215,7 @@ const jsonLd = {
       "offers": { "@type": "Offer", "price": "0" },
       "description":
         "High Court advocate limitation diary and cause list manager secured by SQLCipher 256-bit AES and hardware Keystore StrongBox.",
-      "installUrl": "https://play.google.com/store/apps/details?id=com.advokosh.app",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.vakalat.app",
     },
   ],
 };
