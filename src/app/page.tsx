@@ -1,13 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
-import dynamic from "next/dynamic";
 import Lenis from "lenis";
-
-const DynamicWorldCanvas = dynamic(
-  () => import("@/components/canvas/WorldCanvas").then((m) => m.WorldCanvas),
-  { ssr: false }
-);
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import { OfflineBanner } from "@/components/ui/OfflineBanner";
 import { BootloaderOverlay } from "@/components/ui/BootloaderOverlay";
@@ -29,8 +23,7 @@ import { useWorldStore } from "@/store/useWorldStore";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 
 export default function Home() {
-  const { setScrollProgress, setScrollVelocity, setActiveSection, displayMode, manualExploded, scrollProgress } =
-    useWorldStore();
+  const { setScrollProgress, setScrollVelocity, setActiveSection } = useWorldStore();
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -82,15 +75,11 @@ export default function Home() {
 
   return (
     <>
-      {/* 1. Unified 3D World Stage (Lazy-loaded on demand in 3D mode) */}
-      {displayMode === "experience" && (manualExploded || scrollProgress > 0.86) ? (
-        <DynamicWorldCanvas />
-      ) : (
-        <div
-          aria-hidden="true"
-          className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#06080D]"
-        />
-      )}
+      {/* 1. Carbon Backdrop */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#06080D]"
+      />
 
       {/* 2. Scroll Progress Laser, Bootloader & Offline Sentinel */}
       <ScrollProgressBeam />

@@ -4,10 +4,9 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Layers, Play, ZoomIn } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Play, ZoomIn } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 import { proceduralAudio } from "@/lib/proceduralAudio";
-import { useWorldStore } from "@/store/useWorldStore";
 import { MediaLightbox, type LightboxSlide } from "@/components/ui/MediaLightbox";
 import SpotlightCard from "@/components/reactbits/SpotlightCard";
 
@@ -69,7 +68,6 @@ const FLAGSHIPS: FlagshipCard[] = [
 
 export const SelectedWorksSection: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
-  const { manualExploded, toggleManualExploded } = useWorldStore();
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
   const lightboxSlides: LightboxSlide[] = FLAGSHIPS.map((app) => ({
@@ -290,17 +288,6 @@ export const SelectedWorksSection: React.FC = () => {
           Explore the 3D stack, {PROJECTS.length}-project R&amp;D archive, or live benchmarks.
         </span>
         <div className="flex flex-wrap items-center gap-5">
-          <button
-            type="button"
-            onClick={() => {
-              proceduralAudio.tick();
-              toggleManualExploded();
-            }}
-            className="inline-flex items-center gap-1.5 text-[#38BDF8] hover:text-[#F8FAFC] transition-colors cursor-pointer"
-          >
-            <Layers className="w-3.5 h-3.5" />
-            <span>{manualExploded ? "Hide 3D Stack" : "Launch 3D Stack"}</span>
-          </button>
           <Link
             href="/architecture"
             onClick={() => proceduralAudio.tick()}
