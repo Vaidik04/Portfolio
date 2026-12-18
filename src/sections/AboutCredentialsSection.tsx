@@ -15,7 +15,7 @@ const IDENTITY_MENU: FlowingMenuItem[] = [
     marquee: "Bhopal · LNCT CSE '26 · First Principles · Self-Taught Craft",
     meta: "/about",
     href: "/about",
-    accent: "#38BDF8",
+    accent: "#39D0BD",
   },
   {
     num: "02",
@@ -23,7 +23,7 @@ const IDENTITY_MENU: FlowingMenuItem[] = [
     marquee: "SQLCipher AES-256 · StrongBox Keystore · 0 Network Perms",
     meta: "/architecture",
     href: "/architecture",
-    accent: "#7C5CFF",
+    accent: "#79A9ED",
   },
   {
     num: "03",
@@ -31,7 +31,7 @@ const IDENTITY_MENU: FlowingMenuItem[] = [
     marquee: "NodeMeld P2P DAG · 64-Bit Paise Math · Procedural WebAudio",
     meta: "/lab",
     href: "/lab",
-    accent: "#22D3EE",
+    accent: "#65CFE5",
   },
   {
     num: "04",
@@ -39,7 +39,7 @@ const IDENTITY_MENU: FlowingMenuItem[] = [
     marquee: "Proctored Discrete Math · OOP · DBMS · Machine Learning · Java",
     meta: "/credentials",
     href: "/credentials",
-    accent: "#F5C26B",
+    accent: "#D6B56E",
   },
 ];
 
@@ -74,7 +74,7 @@ export const AboutCredentialsSection: React.FC = () => {
           <Link
             href="/credentials"
             onClick={() => proceduralAudio.tick()}
-            className="inline-flex items-center gap-1.5 text-sky-400 hover:underline"
+            className="inline-flex items-center gap-1.5 text-[#65CFE5] hover:text-[#39D0BD] hover:underline transition-colors"
           >
             <span>IIT / NPTEL Credentials</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -85,7 +85,7 @@ export const AboutCredentialsSection: React.FC = () => {
       {/* Sculptural Scroll-Linked Manifesto (Single Focused Motion Band) */}
       <div className="py-10 sm:py-14 max-w-4xl">
         <ScrollWordReveal
-          text="I'm Vaidik Gandhi: quietly focused by nature, and restlessly curious whenever something doesn't make sense yet. I slow down, break unfamiliar problems apart layer by layer, and build real software for ordinary people around me in Bhopal."
+          text="I architect local-first Android ledgers, deterministic 64-bit financial engines, and applied AI systems built to run reliably without cloud dependency."
           className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold tracking-tight leading-[1.22]"
         />
       </div>

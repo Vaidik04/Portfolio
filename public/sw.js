@@ -1,10 +1,11 @@
 // Sovereign Offline Service Worker for Vaidik Gandhi Portfolio
 // "Cloud goes down. Business doesn't."
 
-const CACHE_NAME = "vaidiktech-sovereign-v4";
+const CACHE_NAME = "vaidiktech-sovereign-v5";
 
 const PRECACHE_ASSETS = [
   "/",
+  "/atlas",
   "/projects",
   "/architecture",
   "/lab",
@@ -12,8 +13,12 @@ const PRECACHE_ASSETS = [
   "/about",
   "/credentials",
   "/contact",
+  "/assets/vaidik_hero_portrait.jpg",
   "/assets/vaidik_authentic_portrait.jpg",
   "/assets/vaidik_authentic_square.jpg",
+  "/assets/apps/girvi/logo.png",
+  "/assets/apps/jewelbill/logo.png",
+  "/assets/apps/advokosh/logo.png",
   "/assets/vaidiktech_symbol.svg",
   "/icon.svg",
 ];
@@ -44,6 +49,7 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(event.request.url);
   if (!url.protocol.startsWith("http")) return;
+  if (url.pathname.startsWith("/_next/image")) return;
 
   // HTML navigation and JS chunks: Network First, fallback to cache
   const isPageOrScript =

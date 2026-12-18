@@ -40,7 +40,7 @@ export const HomeBeaconTeaser: React.FC = () => {
               : { scale: [1, 1.08, 1], opacity: [0.7, 1, 0.7] }
           }
           transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none -top-12 left-1/3 absolute w-[480px] h-[220px] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.14),rgba(56,189,248,0.05)_50%,transparent_75%)] blur-3xl"
+          className="pointer-events-none -top-12 left-1/3 absolute w-[480px] h-[220px] rounded-full bg-[radial-gradient(circle,rgba(57,208,189,0.16),rgba(101,207,229,0.06)_50%,transparent_75%)] blur-3xl"
         />
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
@@ -48,13 +48,13 @@ export const HomeBeaconTeaser: React.FC = () => {
           viewport={{ once: true, amount: 0.3 }}
           transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
         >
-        <div className="relative z-10 text-[11px] font-mono uppercase tracking-widest text-[#38BDF8] mb-3">
+        <div className="relative z-10 text-[11px] font-mono uppercase tracking-widest text-[#39D0BD] mb-3">
           05 // Contact
         </div>
 
-        <h2 className="relative z-10 swiss-heading font-heading font-bold text-[#F8FAFC] max-w-3xl">
+        <h2 className="relative z-10 swiss-heading font-heading font-bold text-[#F1F5F9] max-w-3xl">
           Say hello.
-          <span className="block text-[#94A3B8] font-normal mt-1">
+          <span className="block text-[#91A1B5] font-normal mt-1">
             Always up for hard problems and honest conversations.
           </span>
         </h2>
@@ -65,7 +65,7 @@ export const HomeBeaconTeaser: React.FC = () => {
             <Link
               href="/contact"
               onClick={() => proceduralAudio.tick()}
-              className="btn-chrome-sweep inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#F8FAFC] text-[#06080D] hover:bg-[#38BDF8] font-mono font-bold text-xs uppercase tracking-wider shadow-[0_0_28px_-8px_rgba(56,189,248,0.55)] transition-colors"
+              className="btn-chrome-sweep inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#39D0BD] text-[#070C15] hover:bg-[#57E0CF] font-mono font-bold text-xs uppercase tracking-wider shadow-[0_0_28px_-8px_rgba(57,208,189,0.5)] transition-colors"
             >
               <span>Open Inquiry Form</span>
               <ArrowRight className="w-3.5 h-3.5" />

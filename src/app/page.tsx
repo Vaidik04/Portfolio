@@ -1,12 +1,9 @@
 "use client";
 
 import React, { useEffect } from "react";
-import Lenis from "lenis";
-import { CommandPalette } from "@/components/ui/CommandPalette";
 import { OfflineBanner } from "@/components/ui/OfflineBanner";
 import { BootloaderOverlay } from "@/components/ui/BootloaderOverlay";
 import { ScrollProgressBeam } from "@/components/ui/ScrollProgressBeam";
-import { DeveloperTerminal } from "@/components/ui/DeveloperTerminal";
 import { EasterEggs } from "@/components/ui/EasterEggs";
 import { Navbar } from "@/components/navbar/Navbar";
 
@@ -16,62 +13,61 @@ import { SelectedWorksSection } from "@/sections/SelectedWorksSection";
 import { AboutCredentialsSection } from "@/sections/AboutCredentialsSection";
 import { HomeBeaconTeaser } from "@/sections/HomeBeaconTeaser";
 import { FooterSection } from "@/sections/FooterSection";
-import ScrollVelocity from "@/components/reactbits/ScrollVelocity";
 import ClickSpark from "@/components/reactbits/ClickSpark";
 
 import { useWorldStore } from "@/store/useWorldStore";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 
 export default function Home() {
-  const { setScrollProgress, setScrollVelocity, setActiveSection } = useWorldStore();
+  const { setScrollProgress, setActiveSection } = useWorldStore();
 
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: "vertical",
-      gestureOrientation: "vertical",
-      smoothWheel: true,
-    });
+    let rafPending = false;
+    let lastProgress = -1;
+    let lastSection = "";
 
-    lenis.on("scroll", (e: { progress: number; velocity: number }) => {
-      const p = Math.max(0, Math.min(1, e.progress));
-      setScrollProgress(p);
-      setScrollVelocity(e.velocity || 0);
-
-      if (Math.abs(e.velocity) > 1.8) {
-        proceduralAudio.whoosh(e.velocity);
-      }
-
-      if (p < 0.18) setActiveSection("hero");
-      else if (p < 0.45) setActiveSection("flightdeck");
-      else if (p < 0.72) setActiveSection("architecture");
-      else if (p < 0.88) setActiveSection("about");
-      else setActiveSection("contact");
-    });
-
-    const handleNativeScroll = () => {
+    const updateScroll = () => {
+      rafPending = false;
       const total = document.documentElement.scrollHeight - window.innerHeight;
-      if (total > 0) {
-        const p = Math.max(0, Math.min(1, window.scrollY / total));
+      if (total <= 0) return;
+      const p = Math.max(0, Math.min(1, window.scrollY / total));
+
+      if (Math.abs(p - lastProgress) > 0.004) {
+        lastProgress = p;
         setScrollProgress(p);
       }
-    };
-    window.addEventListener("scroll", handleNativeScroll, { passive: true });
 
-    let rafId = 0;
-    function raf(time: number) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-    rafId = requestAnimationFrame(raf);
+      const nextSection =
+        p < 0.18
+          ? "hero"
+          : p < 0.45
+            ? "flightdeck"
+            : p < 0.72
+              ? "architecture"
+              : p < 0.88
+                ? "about"
+                : "contact";
+
+      if (nextSection !== lastSection) {
+        lastSection = nextSection;
+        setActiveSection(nextSection);
+      }
+    };
+
+    const handleScroll = () => {
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(updateScroll);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    updateScroll();
 
     return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", handleNativeScroll);
-      lenis.destroy();
+      window.removeEventListener("scroll", handleScroll);
     };
-  }, [setScrollProgress, setScrollVelocity, setActiveSection]);
+  }, [setScrollProgress, setActiveSection]);
 
   return (
     <>
@@ -87,16 +83,12 @@ export default function Home() {
       <OfflineBanner />
       <EasterEggs />
 
-      {/* 3. Keyboard Power Tools (Cmd+K & Backtick CLI) */}
-      <CommandPalette />
-      <DeveloperTerminal />
-
-      {/* 4. Hairline Swiss Navigation */}
+      {/* 3. Hairline Swiss Navigation */}
       <Navbar />
 
       {/* 5. Minimal 4-Act Personal Portfolio Flow with Tactile ClickSpark */}
       <ClickSpark
-        sparkColor={["#3B82F6", "#38BDF8", "#F8FAFC"]}
+        sparkColor={["#39D0BD", "#65CFE5", "#F1F5F9"]}
         sparkSize={9}
         sparkRadius={18}
         sparkCount={8}
@@ -104,16 +96,6 @@ export default function Home() {
       >
         <main className="relative z-10 flex flex-col min-h-screen pointer-events-none w-full max-w-full overflow-x-clip">
           <HeroSection />
-          <div className="w-full border-y border-[#E2E8F0]/[0.09] py-3 bg-[#0B101B]/85 pointer-events-auto overflow-x-clip">
-            <ScrollVelocity
-              texts={[
-                "VAIDIK GANDHI · BHOPAL, INDIA · QUIETLY FOCUSED · RESTLESSLY CURIOUS · FIRST PRINCIPLES ·",
-                "LEARN BY BUILDING · HONEST SYSTEMS · ZERO SHORTCUTS · REAL-WORLD SOFTWARE ·",
-              ]}
-              velocity={26}
-              className="font-mono text-xs sm:text-sm tracking-[0.22em] text-white/25"
-            />
-          </div>
           <AboutCredentialsSection />
           <SelectedWorksSection />
           <HomeBeaconTeaser />

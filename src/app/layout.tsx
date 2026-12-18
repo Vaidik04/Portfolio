@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Syne, Plus_Jakarta_Sans, JetBrains_Mono, Noto_Sans_Devanagari, Instrument_Serif } from "next/font/google";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { ServiceWorkerSentinel } from "@/components/offline/ServiceWorkerSentinel";
+import { CommandPalette } from "@/components/ui/CommandPalette";
+import { DeveloperTerminal } from "@/components/ui/DeveloperTerminal";
 import { getSiteUrl } from "@/lib/siteUrl";
 import "./globals.css";
 
@@ -44,7 +46,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#06080D",
+  themeColor: "#070C15",
 };
 
 export const metadata: Metadata = {
@@ -228,7 +230,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} ${notoSansDevanagari.variable} ${instrumentSerif.variable} scroll-smooth dark`}
+      className={`${syne.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} ${notoSansDevanagari.variable} ${instrumentSerif.variable} dark`}
     >
       <head>
         <script
@@ -251,6 +253,10 @@ export default function RootLayout({
 
         {/* Real Offline Service Worker & Connectivity Sentinel */}
         <ServiceWorkerSentinel />
+
+        {/* Global Keyboard Power Tools (Cmd+K & Backtick CLI) */}
+        <CommandPalette />
+        <DeveloperTerminal />
 
         {children}
       </body>

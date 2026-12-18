@@ -84,10 +84,10 @@ export const SelectedWorksSection: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E2E8F0]/[0.1]">
         <div>
-          <div className="text-[11px] font-mono uppercase tracking-widest text-[#38BDF8] mb-2">
+          <div className="text-[11px] font-mono uppercase tracking-widest text-[#39D0BD] mb-2">
             03 // Published Products
           </div>
-          <h2 className="swiss-heading font-heading font-bold text-[#F8FAFC]">
+          <h2 className="swiss-heading font-heading font-bold text-[#F1F5F9]">
             Three launched Android apps.
           </h2>
         </div>
@@ -95,7 +95,7 @@ export const SelectedWorksSection: React.FC = () => {
         <Link
           href="/projects"
           onClick={() => proceduralAudio.tick()}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F8FAFC] hover:bg-[#38BDF8] text-[#06080D] font-mono font-bold text-xs uppercase tracking-wider self-start sm:self-auto transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#39D0BD] hover:bg-[#57E0CF] text-[#070C15] font-mono font-bold text-xs uppercase tracking-wider self-start sm:self-auto transition-colors"
         >
           <span>All {PROJECTS.length} Builds</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -103,31 +103,30 @@ export const SelectedWorksSection: React.FC = () => {
       </div>
 
       {/* Swipe-Native Rail on Mobile (< md), 2-Col on Tablet, 3-Col Spotlight Grid on Desktop */}
-      <div className="mt-6 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-[#64748B] md:hidden">
+      <div className="mt-6 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-[#708198] md:hidden">
         <span>Flagship Showcase</span>
-        <span className="text-[#38BDF8]">Swipe cards →</span>
+        <span className="text-[#39D0BD]">Swipe cards →</span>
       </div>
-      <div className="mt-2 md:mt-8 flex md:grid md:grid-cols-2 lg:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-4 sm:gap-5 pb-3 md:pb-0 no-scrollbar">
+      <div className="mt-2 md:mt-8 flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-4 sm:gap-5 pb-3 md:pb-0 no-scrollbar">
         {FLAGSHIPS.map((app, idx) => (
           <motion.div
             key={app.id}
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+            viewport={{ once: true, amount: 0.15 }}
             transition={
               shouldReduceMotion
                 ? { duration: 0 }
-                : { duration: 0.42, delay: idx * 0.09, ease: [0.16, 1, 0.3, 1] }
+                : { duration: 0.38, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }
             }
-            className={`snap-start flex-shrink-0 w-[82vw] sm:w-[56vw] md:w-auto ${
-              idx === 2 ? "md:col-span-2 lg:col-span-1" : ""
-            }`}
+            className="snap-start flex-shrink-0 w-[82vw] sm:w-[56vw] md:w-auto"
           >
             <SpotlightCard
               spotlightColor={app.spotlight}
-              intensity={0.18}
-              borderGlow={0.38}
-              className="group relative h-full !rounded-2xl !bg-[#0B101B]/90 border border-[#E2E8F0]/[0.11] hover:border-[#38BDF8]/35 backdrop-blur-md !p-5 flex flex-col justify-between gap-4 overflow-hidden transition-transform duration-300 hover:-translate-y-1"
+              intensity={0.16}
+              borderGlow={0.35}
+              className="group relative h-full !rounded-2xl !bg-[#0C1524] border border-[rgba(145,161,181,0.16)] hover:border-[#39D0BD]/45 !p-5 flex flex-col justify-between gap-4 overflow-hidden transition-colors duration-300"
             >
             <span
               aria-hidden="true"
@@ -139,7 +138,7 @@ export const SelectedWorksSection: React.FC = () => {
 
             <div>
               <div className="flex items-center gap-3">
-                <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-white/15 bg-[#06080D] flex-shrink-0">
+                <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-white/15 bg-[#070C15] flex-shrink-0">
                   <Image
                     src={app.icon}
                     alt={`${app.name} icon`}
@@ -155,36 +154,47 @@ export const SelectedWorksSection: React.FC = () => {
                   >
                     {app.num} // {app.domain}
                   </div>
-                  <h3 className="text-lg font-heading font-bold text-[#F8FAFC] truncate">
+                  <h3 className="text-lg font-heading font-bold text-[#F1F5F9] truncate">
                     {app.name}
                   </h3>
                 </div>
               </div>
 
-              <p className="mt-3 text-xs sm:text-sm text-[#94A3B8] font-sans leading-relaxed line-clamp-2">
+              <p className="mt-3 text-xs sm:text-sm text-[#91A1B5] font-sans leading-relaxed line-clamp-2">
                 {app.tagline}
               </p>
             </div>
 
-            {/* Compact Click-to-Zoom Screenshot */}
+            {/* Framed Portrait Phone Showcase (Never Crops Into Status Bar) */}
             <button
               type="button"
               onClick={() => {
                 proceduralAudio.tick();
                 setLightboxIdx(idx);
               }}
-              className="group/shot relative w-full aspect-[16/9] md:aspect-[16/10] rounded-xl overflow-hidden border border-[#E2E8F0]/15 bg-[#06080D] text-left cursor-pointer"
+              className="group/shot relative w-full rounded-xl border border-[rgba(145,161,181,0.16)] bg-[#070C15] overflow-hidden text-left cursor-pointer"
             >
-              <Image
-                src={app.screen}
-                alt={`${app.name} ${app.screenLabel}`}
-                fill
-                sizes="(max-width: 768px) 92vw, 380px"
-                className="object-cover object-top transition-transform duration-300 group-hover/shot:scale-[1.03]"
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-35"
+                style={{
+                  background: `radial-gradient(circle at 50% 35%, ${app.spotlight}, transparent 70%)`,
+                }}
               />
-              <div className="absolute inset-x-0 bottom-0 px-3 py-2 bg-gradient-to-t from-[#06080D] via-[#06080D]/80 to-transparent flex items-center justify-between text-[10px] font-mono text-[#F8FAFC]">
+              <div className="relative pt-4 pb-2 px-4 flex justify-center">
+                <div className="relative w-[142px] sm:w-[152px] aspect-[9/17] rounded-2xl overflow-hidden border border-white/15 bg-[#0C1524] shadow-[0_14px_34px_rgba(0,0,0,0.65)] transition-transform duration-300 group-hover/shot:scale-[1.03]">
+                  <Image
+                    src={app.screen}
+                    alt={`${app.name} ${app.screenLabel}`}
+                    fill
+                    sizes="160px"
+                    className="object-cover object-top"
+                  />
+                </div>
+              </div>
+              <div className="relative px-3.5 py-2.5 bg-[#0C1524]/95 border-t border-[rgba(145,161,181,0.12)] flex items-center justify-between text-[10px] font-mono text-[#F1F5F9]">
                 <span>{app.screenLabel}</span>
-                <ZoomIn className="w-3.5 h-3.5 text-[#38BDF8]" />
+                <ZoomIn className="w-3.5 h-3.5 text-[#39D0BD]" />
               </div>
             </button>
 
@@ -223,10 +233,10 @@ export const SelectedWorksSection: React.FC = () => {
         className="mt-5"
       >
         <SpotlightCard
-          spotlightColor="rgba(56, 189, 248, 0.16)"
+          spotlightColor="rgba(57, 208, 189, 0.16)"
           intensity={0.16}
           borderGlow={0.35}
-          className="group relative !rounded-2xl !bg-[#0B101B]/90 border border-[#E2E8F0]/[0.11] hover:border-[#38BDF8]/40 backdrop-blur-md !p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 overflow-hidden transition-colors"
+          className="group relative !rounded-2xl !bg-[#0C1524] border border-[rgba(145,161,181,0.16)] hover:border-[#39D0BD]/45 !p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 overflow-hidden transition-colors"
         >
           <span
             aria-hidden="true"
@@ -281,43 +291,6 @@ export const SelectedWorksSection: React.FC = () => {
           </div>
         </SpotlightCard>
       </motion.div>
-
-      {/* Compact Destination Row */}
-      <div className="mt-6 pt-5 border-t border-[#E2E8F0]/[0.1] flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
-        <span className="text-[#94A3B8]">
-          Explore the 3D stack, {PROJECTS.length}-project R&amp;D archive, or live benchmarks.
-        </span>
-        <div className="flex flex-wrap items-center gap-5">
-          <Link
-            href="/atlas"
-            onClick={() => proceduralAudio.tick()}
-            className="text-[#39D0BD] hover:underline font-semibold"
-          >
-            Engineering Atlas →
-          </Link>
-          <Link
-            href="/architecture"
-            onClick={() => proceduralAudio.tick()}
-            className="text-[#F8FAFC] hover:text-[#38BDF8] transition-colors"
-          >
-            3D Architecture →
-          </Link>
-          <Link
-            href="/lab"
-            onClick={() => proceduralAudio.tick()}
-            className="text-[#94A3B8] hover:text-[#F8FAFC] transition-colors"
-          >
-            R&amp;D Lab →
-          </Link>
-          <Link
-            href="/proof"
-            onClick={() => proceduralAudio.tick()}
-            className="text-[#38BDF8] hover:underline"
-          >
-            Live Proof →
-          </Link>
-        </div>
-      </div>
 
       <MediaLightbox
         slides={lightboxSlides}

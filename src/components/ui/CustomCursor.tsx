@@ -24,6 +24,9 @@ export const CustomCursor: React.FC = () => {
   useEffect(() => {
     setMounted(true);
 
+    let lastHovered = false;
+    let lastText = "";
+
     const handleMouseMove = (e: MouseEvent) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
@@ -34,18 +37,21 @@ export const CustomCursor: React.FC = () => {
       if (!target) return;
 
       const interactive = target.closest("a, button, [role='button'], [data-interactive='true'], [data-cursor]");
-      if (interactive) {
-        setDomHovered(true);
-        const text = interactive.getAttribute("data-cursor");
-        setDomCursorText(text || "");
-      } else {
-        setDomHovered(false);
-        setDomCursorText("");
+      const nextHovered = Boolean(interactive);
+      const nextText = interactive?.getAttribute("data-cursor") || "";
+
+      if (nextHovered !== lastHovered) {
+        lastHovered = nextHovered;
+        setDomHovered(nextHovered);
+      }
+      if (nextText !== lastText) {
+        lastText = nextText;
+        setDomCursorText(nextText);
       }
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
-    document.addEventListener("mouseover", handleMouseOver);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    document.addEventListener("mouseover", handleMouseOver, { passive: true });
 
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
