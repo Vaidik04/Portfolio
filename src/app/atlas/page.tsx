@@ -2,9 +2,11 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, Compass, Layers, ShieldCheck, GitBranch, Sliders, Cpu } from "lucide-react";
 import { Navbar } from "@/components/navbar/Navbar";
 import { FooterSection } from "@/sections/FooterSection";
+import { Tabs } from "@/components/ds";
 import { EngineeringAtlasMap } from "@/components/atlas/EngineeringAtlasMap";
 import { ProductAnatomyViewer } from "@/components/atlas/ProductAnatomyViewer";
 import { EvidenceLedger } from "@/components/atlas/EvidenceLedger";
@@ -32,6 +34,7 @@ const ATLAS_TABS: { id: AtlasSectionId; label: string; icon: React.ComponentType
 
 export default function AtlasPage() {
   const [activeTab, setActiveTab] = useState<AtlasSectionId>("map");
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <div className="min-h-screen bg-[#070C15] text-[#F1F5F9] flex flex-col selection:bg-[#39D0BD] selection:text-[#070C15]">
@@ -77,42 +80,41 @@ export default function AtlasPage() {
         </div>
 
         {/* Interactive Atlas Module Selector */}
-        <div
-          role="tablist"
-          aria-label="Engineering Atlas Modules"
-          className="my-6 flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar"
-        >
-          {ATLAS_TABS.map((tab) => {
-            const Icon = tab.icon;
-            const active = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-mono whitespace-nowrap flex-shrink-0 transition-colors cursor-pointer ${
-                  active
-                    ? "bg-[#39D0BD] text-[#070C15] font-bold"
-                    : "bg-[#0C1524] border border-[#91A1B5]/15 text-[#91A1B5] hover:text-[#F1F5F9]"
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
+        <div className="my-6">
+          <Tabs
+            ariaLabel="Engineering Atlas Modules"
+            variant="pill"
+            value={activeTab}
+            onChange={setActiveTab}
+            options={ATLAS_TABS.map((t) => {
+              const Icon = t.icon;
+              return {
+                id: t.id,
+                label: t.label,
+                icon: <Icon className="w-3.5 h-3.5" aria-hidden="true" />,
+              };
+            })}
+          />
         </div>
 
         {/* Active Interactive Atlas Module */}
         <section aria-live="polite">
-          {activeTab === "map" && <EngineeringAtlasMap />}
-          {activeTab === "anatomy" && <ProductAnatomyViewer />}
-          {activeTab === "evidence" && <EvidenceLedger />}
-          {activeTab === "decisions" && <DecisionTheatre />}
-          {activeTab === "constraints" && <ConstraintLab />}
-          {activeTab === "releases" && <ReleaseLineage />}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+              transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {activeTab === "map" && <EngineeringAtlasMap />}
+              {activeTab === "anatomy" && <ProductAnatomyViewer />}
+              {activeTab === "evidence" && <EvidenceLedger />}
+              {activeTab === "decisions" && <DecisionTheatre />}
+              {activeTab === "constraints" && <ConstraintLab />}
+              {activeTab === "releases" && <ReleaseLineage />}
+            </motion.div>
+          </AnimatePresence>
         </section>
       </main>
 

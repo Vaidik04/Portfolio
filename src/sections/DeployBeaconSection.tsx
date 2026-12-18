@@ -2,24 +2,56 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import confetti from "canvas-confetti";
-import { Mail, Send, Check, Copy, ArrowUpRight, Github, Linkedin, Play, Sparkles, Globe, Terminal } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  Mail,
+  Send,
+  Check,
+  Copy,
+  ArrowUpRight,
+  ArrowLeft,
+  ArrowRight,
+  Github,
+  Linkedin,
+  Play,
+  Globe,
+  Terminal,
+} from "lucide-react";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { useWorldStore } from "@/store/useWorldStore";
+import { Button, FieldWrapper, Input, Textarea, Card, Badge } from "@/components/ds";
 
-const SCOPE_OPTIONS = ["Android / Local-First", "Full-Stack Web", "Applied AI / Systems", "Engineering Role"];
-const TIMELINE_OPTIONS = ["Immediate", "1-3 Months", "Exploring"];
+const PURPOSE_OPTIONS = [
+  "Full-Time Engineering Role",
+  "Android / Offline-First Product",
+  "Applied AI & Systems Architecture",
+  "Technical Advisory / Review",
+];
+const SCOPE_OPTIONS = [
+  "Android / Local-First",
+  "Full-Stack Web",
+  "Applied AI / Systems",
+  "Distributed Mesh / Edge",
+];
+const TIMELINE_OPTIONS = ["Immediate", "1–3 Months", "Flexible / Exploring"];
+
+const TOTAL_STEPS = 5;
 
 export const DeployBeaconSection: React.FC = () => {
+  const [step, setStep] = useState(1);
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [formError, setFormError] = useState("");
+
+  const [purpose, setPurpose] = useState<string>(PURPOSE_OPTIONS[0]);
+  const [selectedScopes, setSelectedScopes] = useState<string[]>(["Android / Local-First"]);
+  const [message, setMessage] = useState("");
+  const [timeline, setTimeline] = useState<string>("Immediate");
+  const [budgetNote, setBudgetNote] = useState("");
   const [name, setName] = useState("");
   const [emailInput, setEmailInput] = useState("");
-  const [message, setMessage] = useState("");
-  const [selectedScopes, setSelectedScopes] = useState<string[]>(["Applied AI / Systems"]);
-  const [timeline, setTimeline] = useState<string>("Immediate");
+  const shouldReduceMotion = useReducedMotion();
 
   const { openTerminal } = useWorldStore();
   const directEmail = "vaidik.gandhi1@gmail.com";
@@ -36,6 +68,33 @@ export const DeployBeaconSection: React.FC = () => {
     }
   };
 
+  const toggleScope = (scope: string) => {
+    proceduralAudio.tick();
+    setSelectedScopes((prev) =>
+      prev.includes(scope) ? prev.filter((s) => s !== scope) : [...prev, scope]
+    );
+  };
+
+  const handleNext = () => {
+    setFormError("");
+    if (step === 2 && selectedScopes.length === 0) {
+      setFormError("Select at least one technical area to continue.");
+      return;
+    }
+    if (step === 3 && message.trim().length < 10) {
+      setFormError("Please enter at least 10 characters describing your project or role.");
+      return;
+    }
+    proceduralAudio.tick();
+    setStep((s) => Math.min(TOTAL_STEPS, s + 1));
+  };
+
+  const handleBack = () => {
+    setFormError("");
+    proceduralAudio.tick();
+    setStep((s) => Math.max(1, s - 1));
+  };
+
   const submitContactInquiry = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedName = name.trim();
@@ -50,19 +109,14 @@ export const DeployBeaconSection: React.FC = () => {
     setFormError("");
     proceduralAudio.shockwave();
     const scopeLine = selectedScopes.length > 0 ? selectedScopes.join(", ") : "General";
-    const subject = encodeURIComponent(`[${scopeLine}] Inquiry from ${trimmedName}`);
+    const subject = encodeURIComponent(`[${purpose}] ${scopeLine} — ${trimmedName}`);
     const body = encodeURIComponent(
-      `Name: ${trimmedName}\nReply-To: ${trimmedEmail}\nScope: ${scopeLine}\nTimeline: ${timeline}\n\n${trimmedMessage}`
+      `Name: ${trimmedName}\nReply-To: ${trimmedEmail}\nPurpose: ${purpose}\nTechnical Area: ${scopeLine}\nTimeline: ${timeline}${
+        budgetNote.trim() ? `\nBudget / Notes: ${budgetNote.trim()}` : ""
+      }\n\n${trimmedMessage}`
     );
     window.location.href = `mailto:${directEmail}?subject=${subject}&body=${body}`;
     setSubmitted(true);
-  };
-
-  const toggleScope = (scope: string) => {
-    proceduralAudio.tick();
-    setSelectedScopes((prev) =>
-      prev.includes(scope) ? prev.filter((s) => s !== scope) : [...prev, scope]
-    );
   };
 
   return (
@@ -72,24 +126,23 @@ export const DeployBeaconSection: React.FC = () => {
     >
       {/* Section Header */}
       <div className="flex flex-col gap-3 mb-8">
-        <div className="text-[11px] font-mono uppercase tracking-widest text-accent-android inline-flex items-center gap-2">
-          <Globe className="w-3.5 h-3.5 animate-spin" style={{ animationDuration: "12s" }} />
+        <div className="text-[11px] font-mono uppercase tracking-widest text-[#39D0BD] inline-flex items-center gap-2">
+          <Globe className="w-3.5 h-3.5" />
           <span>Direct Contact · Bhopal, India (IST)</span>
         </div>
-        <h1 className="swiss-heading font-heading font-bold text-white">
+        <h1 className="swiss-heading font-heading font-bold text-[#F1F5F9]">
           Let&apos;s engineer something resilient.
         </h1>
-        <p className="text-sm sm:text-base text-typography-secondary font-sans max-w-xl leading-relaxed">
-          Open to software engineering roles, AI &amp; distributed systems research collaborations, and challenging systems engineering problems.
+        <p className="text-sm sm:text-base text-[#91A1B5] font-sans max-w-xl leading-relaxed">
+          Open to software engineering roles, AI &amp; distributed systems collaborations, and offline-first product engineering.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        {/* Left Column: Direct Access Points (6 Cols) */}
-        <div className="lg:col-span-6 flex flex-col gap-6">
-          {/* Founder Identity Card with Crisp High-Res Portrait */}
-          <div className="obsidian-glass-strong p-4 rounded-xl flex items-center gap-4">
-            <div className="relative w-14 h-14 rounded-lg overflow-hidden border border-accent-android/40 flex-shrink-0 bg-[#050608]">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        {/* Left Column: Direct Access Points */}
+        <div className="lg:col-span-5 flex flex-col gap-5">
+          <Card variant="elevated" className="p-4 flex items-center gap-4">
+            <div className="relative w-14 h-14 rounded-xl overflow-hidden border border-[#39D0BD]/40 flex-shrink-0 bg-[#070C15]">
               <Image
                 src="/assets/vaidik_hero_portrait.jpg"
                 alt="Vaidik Gandhi Portrait"
@@ -99,93 +152,98 @@ export const DeployBeaconSection: React.FC = () => {
               />
             </div>
             <div>
-              <div className="font-heading font-bold text-sm text-typography-primary">
+              <div className="font-heading font-bold text-sm text-[#F1F5F9]">
                 Vaidik Gandhi
               </div>
-              <div className="text-xs font-mono text-accent-android mt-0.5">
-                Founder @ VaidikTech · Sovereign Android Architect
+              <div className="text-xs font-mono text-[#39D0BD] mt-0.5">
+                Founder @ VaidikTech · Systems &amp; Android
               </div>
-              <div className="text-[11px] font-sans text-typography-muted mt-0.5">
+              <div className="text-[11px] font-sans text-[#708198] mt-0.5">
                 B.Tech CSE (AI &amp; ML) &apos;26 · Bhopal, India
               </div>
             </div>
-          </div>
+          </Card>
 
-          <div className="obsidian-glass-strong p-6 rounded-2xl border border-white/10 flex flex-col gap-4">
-            <span className="text-xs font-mono text-typography-muted uppercase tracking-wider">
-              Direct Email
-            </span>
-            <div className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-black/40 border border-white/5">
-              <div className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-accent-android" />
-                <span className="font-mono text-xs sm:text-sm text-typography-primary font-medium">
+          <Card variant="technical" className="p-5 flex flex-col gap-3.5">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-mono text-[#91A1B5] uppercase tracking-wider">
+                Direct Email
+              </span>
+              <Badge status="verified">
+                Checked Daily
+              </Badge>
+            </div>
+
+            <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#070C15] border border-[rgba(145,161,181,0.14)]">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <Mail className="w-4 h-4 text-[#39D0BD] shrink-0" />
+                <span className="font-mono text-xs sm:text-sm text-[#F1F5F9] truncate">
                   {directEmail}
                 </span>
               </div>
-              <button
+              <Button
                 type="button"
+                variant="secondary"
+                size="sm"
                 onClick={copyDirectEmail}
-                className="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 text-typography-secondary hover:text-white transition-colors flex items-center gap-1.5 text-xs font-mono cursor-pointer"
+                leadingIcon={copied ? <Check className="w-3.5 h-3.5 text-[#55C99A]" /> : <Copy className="w-3.5 h-3.5" />}
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-accent-android" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copied ? "Copied" : "Copy"}</span>
-              </button>
+                {copied ? "Copied" : "Copy"}
+              </Button>
             </div>
+
             {copyError && (
-              <p role="alert" className="text-[11px] font-mono text-rose-400">
+              <p role="alert" className="text-xs font-mono text-[#EF7777]">
                 {copyError}
               </p>
             )}
-            <p className="text-xs text-typography-secondary font-sans leading-relaxed">
-              Direct inbox checked daily. Send engineering roles, architecture questions, or collaboration notes.
-            </p>
-          </div>
+          </Card>
 
-          {/* Social Proof Links */}
+          {/* Direct Links */}
           <div className="grid grid-cols-2 gap-3">
             <a
               href="https://github.com/Vaidik04"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-4 rounded-2xl bg-surface border border-white/5 hover:border-white/20 transition-all flex items-center justify-between group"
+              className="p-4 rounded-2xl bg-[#0C1524] border border-[rgba(145,161,181,0.15)] hover:border-[#39D0BD]/40 transition-all flex items-center justify-between group"
             >
               <div className="flex items-center gap-2.5">
-                <Github className="w-4 h-4 text-typography-muted group-hover:text-white transition-colors" />
-                <span className="text-xs font-mono text-typography-secondary group-hover:text-white">
+                <Github className="w-4 h-4 text-[#91A1B5] group-hover:text-[#F1F5F9] transition-colors" />
+                <span className="text-xs font-mono text-[#91A1B5] group-hover:text-[#F1F5F9]">
                   GitHub
                 </span>
               </div>
-              <ArrowUpRight className="w-3.5 h-3.5 text-typography-muted group-hover:text-accent-android transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#708198] group-hover:text-[#39D0BD] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
 
             <a
               href="https://in.linkedin.com/in/vaidik-gandhi-395b11378"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-4 rounded-2xl bg-surface border border-white/5 hover:border-white/20 transition-all flex items-center justify-between group"
+              className="p-4 rounded-2xl bg-[#0C1524] border border-[rgba(145,161,181,0.15)] hover:border-[#79A9ED]/50 transition-all flex items-center justify-between group"
             >
               <div className="flex items-center gap-2.5">
-                <Linkedin className="w-4 h-4 text-accent-violet" />
-                <span className="text-xs font-mono text-typography-secondary group-hover:text-white">
+                <Linkedin className="w-4 h-4 text-[#79A9ED]" />
+                <span className="text-xs font-mono text-[#91A1B5] group-hover:text-[#F1F5F9]">
                   LinkedIn
                 </span>
               </div>
-              <ArrowUpRight className="w-3.5 h-3.5 text-typography-muted group-hover:text-accent-android transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#708198] group-hover:text-[#79A9ED] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
 
             <a
               href="https://play.google.com/store/apps/developer?id=VaidikTech"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-4 rounded-2xl bg-surface border border-white/5 hover:border-white/20 transition-all flex items-center justify-between group"
+              className="p-4 rounded-2xl bg-[#0C1524] border border-[rgba(145,161,181,0.15)] hover:border-[#39D0BD]/40 transition-all flex items-center justify-between group"
             >
               <div className="flex items-center gap-2.5">
-                <Play className="w-4 h-4 text-accent-android fill-current" />
-                <span className="text-xs font-mono text-typography-secondary group-hover:text-white">
+                <Play className="w-4 h-4 text-[#39D0BD] fill-current" />
+                <span className="text-xs font-mono text-[#91A1B5] group-hover:text-[#F1F5F9]">
                   Google Play
                 </span>
               </div>
-              <ArrowUpRight className="w-3.5 h-3.5 text-typography-muted group-hover:text-accent-android transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#708198] group-hover:text-[#39D0BD] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
 
             <button
@@ -194,173 +252,305 @@ export const DeployBeaconSection: React.FC = () => {
                 proceduralAudio.tick();
                 openTerminal();
               }}
-              className="p-4 rounded-2xl bg-surface border border-white/5 hover:border-accent-cyan/40 transition-all flex items-center justify-between group text-left"
+              className="p-4 rounded-2xl bg-[#0C1524] border border-[rgba(145,161,181,0.15)] hover:border-[#65CFE5]/45 transition-all flex items-center justify-between group text-left cursor-pointer"
             >
               <div className="flex items-center gap-2.5">
-                <Terminal className="w-4 h-4 text-accent-cyan" />
-                <span className="text-xs font-mono text-typography-secondary group-hover:text-white">
+                <Terminal className="w-4 h-4 text-[#65CFE5]" />
+                <span className="text-xs font-mono text-[#91A1B5] group-hover:text-[#F1F5F9]">
                   CLI Terminal
                 </span>
               </div>
-              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/5 text-typography-muted">
+              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#132238] text-[#91A1B5]">
                 `
               </span>
             </button>
           </div>
         </div>
 
-        {/* Right Column: Direct Dispatch Form (6 Cols) */}
-        <div className="lg:col-span-6">
+        {/* Right Column: Guided 5-Step Enquiry Wizard */}
+        <div className="lg:col-span-7">
           <form
             onSubmit={submitContactInquiry}
             noValidate
-            className="obsidian-glass-strong p-6 sm:p-8 rounded-2xl border border-white/10 flex flex-col gap-4"
+            className="p-6 sm:p-7 rounded-2xl bg-[#0C1524] border border-[rgba(145,161,181,0.18)] flex flex-col gap-5 shadow-[0_16px_48px_rgba(0,0,0,0.4)]"
           >
-            <div className="flex items-center justify-between border-b border-white/5 pb-3">
-              <span className="font-heading font-bold text-base text-typography-primary">
-                Direct Dispatch Request
-              </span>
-              <span className="text-[11px] font-mono text-accent-android">
-                Mailto Draft · Instant
-              </span>
+            {/* Header & Progress Bar */}
+            <div className="flex flex-col gap-3 border-b border-[rgba(145,161,181,0.14)] pb-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-heading font-bold text-base text-[#F1F5F9]">
+                  Guided Engineering Enquiry
+                </span>
+                <span className="text-[11px] font-mono text-[#39D0BD] tabular-nums">
+                  Step {submitted ? TOTAL_STEPS : step} / {TOTAL_STEPS}
+                </span>
+              </div>
+              <div className="grid grid-cols-5 gap-1.5" aria-hidden="true">
+                {[1, 2, 3, 4, 5].map((idx) => (
+                  <div
+                    key={idx}
+                    className={`h-1.5 rounded-full transition-colors ${
+                      idx <= (submitted ? TOTAL_STEPS : step)
+                        ? "bg-[#39D0BD]"
+                        : "bg-[#132238]"
+                    }`}
+                  />
+                ))}
+              </div>
             </div>
 
             {formError && (
-              <div role="alert" className="p-3 rounded-lg border border-rose-500/40 bg-rose-500/10 text-xs font-mono text-rose-300">
+              <div
+                role="alert"
+                className="p-3 rounded-xl border border-[#EF7777]/45 bg-[#EF7777]/10 text-xs font-mono text-[#EF7777]"
+              >
                 {formError}
               </div>
             )}
 
             {submitted ? (
-              <div className="p-8 text-center flex flex-col items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-accent-android/20 border border-accent-android flex items-center justify-center text-accent-android">
+              <motion.div
+                key="submitted"
+                initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={shouldReduceMotion ? { duration: 0 } : { type: "spring", stiffness: 360, damping: 28 }}
+                className="p-6 sm:p-8 text-center flex flex-col items-center gap-3"
+              >
+                <div className="w-12 h-12 rounded-full bg-[#39D0BD]/15 border border-[#39D0BD] flex items-center justify-center text-[#39D0BD]">
                   <Check className="w-6 h-6" />
                 </div>
-                <h4 className="font-heading font-bold text-lg text-white">
-                  Mail Draft Prepared
+                <h4 className="font-heading font-bold text-lg text-[#F1F5F9]">
+                  Mailto Draft Prepared
                 </h4>
-                <p className="text-xs font-sans text-typography-secondary max-w-xs">
-                  Your email client should open with a pre-filled draft to {directEmail}. If it did not open, copy the address on the left and send directly.
+                <p className="text-xs sm:text-sm font-sans text-[#91A1B5] max-w-md leading-relaxed">
+                  Your email client should open with a structured draft addressed to {directEmail}. If no client opened, copy the email address on the left.
                 </p>
-                <button
+                <Button
                   type="button"
+                  variant="outline"
+                  size="sm"
                   onClick={() => setSubmitted(false)}
-                  className="mt-3 text-xs font-mono text-accent-android hover:underline"
+                  className="mt-2"
                 >
                   Edit or compose another message
-                </button>
-              </div>
+                </Button>
+              </motion.div>
             ) : (
               <>
-                {/* Selectable Scope Chips */}
-                <div className="flex flex-col gap-2">
-                  <span className="text-xs font-mono text-typography-muted">
-                    Scope / Focus
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {SCOPE_OPTIONS.map((scope) => {
-                      const active = selectedScopes.includes(scope);
-                      return (
-                        <button
-                          key={scope}
-                          type="button"
-                          onClick={() => toggleScope(scope)}
-                          className={`px-2.5 py-1.5 rounded-md font-mono text-[11px] border inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
-                            active
-                              ? "bg-accent-android/15 border-accent-android/60 text-accent-android font-semibold"
-                              : "bg-black/30 border-white/10 text-typography-muted hover:text-white hover:border-white/25"
-                          }`}
-                        >
-                          {active && <Check className="w-3 h-3" />}
-                          <span>{scope}</span>
-                        </button>
-                      );
-                    })}
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={`step-${step}`}
+                    initial={shouldReduceMotion ? false : { opacity: 0, x: 14 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: -14 }}
+                    transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                {step === 1 && (
+                  <div className="space-y-3">
+                    <div className="text-xs font-mono uppercase tracking-wider text-[#91A1B5]">
+                      1. Purpose of Enquiry
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {PURPOSE_OPTIONS.map((opt) => {
+                        const active = purpose === opt;
+                        return (
+                          <button
+                            key={opt}
+                            type="button"
+                            onClick={() => {
+                              proceduralAudio.tick();
+                              setPurpose(opt);
+                            }}
+                            className={`min-h-[48px] p-3.5 rounded-xl border text-left text-xs font-mono transition-all cursor-pointer flex items-center justify-between gap-2 ${
+                              active
+                                ? "bg-[#39D0BD]/15 border-[#39D0BD] text-[#F1F5F9] font-semibold"
+                                : "bg-[#0A1320] border-[rgba(145,161,181,0.16)] text-[#91A1B5] hover:border-[rgba(145,161,181,0.34)]"
+                            }`}
+                          >
+                            <span>{opt}</span>
+                            {active && <Check className="w-3.5 h-3.5 text-[#39D0BD] shrink-0" />}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
+                )}
 
-                {/* Timeline Chips */}
-                <div className="flex flex-col gap-2">
-                  <span className="text-xs font-mono text-typography-muted">
-                    Timeline
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {TIMELINE_OPTIONS.map((t) => {
-                      const active = timeline === t;
-                      return (
-                        <button
-                          key={t}
-                          type="button"
-                          onClick={() => {
-                            proceduralAudio.tick();
-                            setTimeline(t);
-                          }}
-                          className={`px-2.5 py-1 rounded-md font-mono text-[11px] border transition-colors cursor-pointer ${
-                            active
-                              ? "bg-[#F4F4F5] text-[#050608] border-[#F4F4F5] font-bold"
-                              : "bg-black/30 border-white/10 text-typography-muted hover:text-white"
-                          }`}
-                        >
-                          {t}
-                        </button>
-                      );
-                    })}
+                {step === 2 && (
+                  <div className="space-y-3">
+                    <div className="text-xs font-mono uppercase tracking-wider text-[#91A1B5]">
+                      2. Technical Areas (Select one or more)
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {SCOPE_OPTIONS.map((scope) => {
+                        const active = selectedScopes.includes(scope);
+                        return (
+                          <button
+                            key={scope}
+                            type="button"
+                            onClick={() => toggleScope(scope)}
+                            className={`min-h-[48px] p-3.5 rounded-xl font-mono text-xs border inline-flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                              active
+                                ? "bg-[#39D0BD]/15 border-[#39D0BD] text-[#F1F5F9] font-semibold"
+                                : "bg-[#0A1320] border-[rgba(145,161,181,0.16)] text-[#91A1B5] hover:text-[#F1F5F9]"
+                            }`}
+                          >
+                            <span>{scope}</span>
+                            {active && <Check className="w-3.5 h-3.5 text-[#39D0BD] shrink-0" />}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
+                )}
 
-                <div className="flex flex-col gap-1.5">
-                  <label htmlFor="beacon-name" className="text-xs font-mono text-typography-muted">
-                    Your Name / Organization
-                  </label>
-                  <input
-                    id="beacon-name"
-                    type="text"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Your name or organization"
-                    className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-xs font-mono text-typography-primary placeholder:text-typography-muted/50 focus:outline-none focus:border-accent-android/50"
-                  />
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <label htmlFor="beacon-email" className="text-xs font-mono text-typography-muted">
-                    Contact Email
-                  </label>
-                  <input
-                    id="beacon-email"
-                    type="email"
-                    required
-                    value={emailInput}
-                    onChange={(e) => setEmailInput(e.target.value)}
-                    placeholder="you@company.com"
-                    className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-xs font-mono text-typography-primary placeholder:text-typography-muted/50 focus:outline-none focus:border-accent-android/50"
-                  />
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <label htmlFor="beacon-message" className="text-xs font-mono text-typography-muted">
-                    Project Scope / Requirements
-                  </label>
-                  <textarea
+                {step === 3 && (
+                  <FieldWrapper
                     id="beacon-message"
+                    label="3. Project Scope / Role Brief"
                     required
-                    rows={4}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Describe your Android offline workflow, security boundary, or contract proposal..."
-                    className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-xs font-mono text-typography-primary placeholder:text-typography-muted/50 focus:outline-none focus:border-accent-android/50 resize-none"
-                  />
-                </div>
+                    helperText="Minimum 10 characters. Describe your Android workflow, AI pipeline, or engineering role."
+                  >
+                    <Textarea
+                      id="beacon-message"
+                      required
+                      rows={4}
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      placeholder="Describe your requirements, offline constraints, or team context..."
+                    />
+                  </FieldWrapper>
+                )}
 
-                <button
-                  type="submit"
-                  style={{ backgroundColor: "#38BDF8", color: "#06080D" }}
-                  className="mt-2 flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-mono font-black text-xs tracking-wider uppercase transition-all shadow-[0_0_20px_rgba(61,220,132,0.35)] hover:scale-[1.02] active:scale-95 hover:brightness-105"
-                >
-                  <Send className="w-3.5 h-3.5 stroke-[2.5]" />
-                  <span>Transmit Inquiry</span>
-                </button>
+                {step === 4 && (
+                  <div className="space-y-4">
+                    <div className="space-y-2.5">
+                      <span className="text-xs font-mono uppercase tracking-wider text-[#91A1B5]">
+                        4. Timeline
+                      </span>
+                      <div className="flex flex-wrap gap-2">
+                        {TIMELINE_OPTIONS.map((t) => {
+                          const active = timeline === t;
+                          return (
+                            <button
+                              key={t}
+                              type="button"
+                              onClick={() => {
+                                proceduralAudio.tick();
+                                setTimeline(t);
+                              }}
+                              className={`min-h-[40px] px-3.5 py-2 rounded-xl font-mono text-xs border transition-colors cursor-pointer ${
+                                active
+                                  ? "bg-[#39D0BD] text-[#070C15] border-[#39D0BD] font-bold"
+                                  : "bg-[#0A1320] border-[rgba(145,161,181,0.16)] text-[#91A1B5] hover:text-[#F1F5F9]"
+                              }`}
+                            >
+                              {t}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <FieldWrapper
+                      id="beacon-budget"
+                      label="Optional Compensation / Budget Note"
+                      helperText="Leave blank for general engineering roles or open-ended discussions."
+                    >
+                      <Input
+                        id="beacon-budget"
+                        type="text"
+                        value={budgetNote}
+                        onChange={(e) => setBudgetNote(e.target.value)}
+                        placeholder="e.g., Full-time SDE / Fixed milestone"
+                      />
+                    </FieldWrapper>
+                  </div>
+                )}
+
+                {step === 5 && (
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <FieldWrapper id="beacon-name" label="Your Name / Organization" required>
+                        <Input
+                          id="beacon-name"
+                          type="text"
+                          required
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          placeholder="Your name or team"
+                        />
+                      </FieldWrapper>
+
+                      <FieldWrapper id="beacon-email" label="Contact Email" required>
+                        <Input
+                          id="beacon-email"
+                          type="email"
+                          required
+                          value={emailInput}
+                          onChange={(e) => setEmailInput(e.target.value)}
+                          placeholder="you@company.com"
+                        />
+                      </FieldWrapper>
+                    </div>
+
+                    <div className="p-3.5 rounded-xl bg-[#0A1320] border border-[rgba(145,161,181,0.14)] text-xs font-mono text-[#91A1B5] space-y-1">
+                      <div>
+                        <span className="text-[#708198]">Purpose:</span>{" "}
+                        <span className="text-[#F1F5F9]">{purpose}</span>
+                      </div>
+                      <div>
+                        <span className="text-[#708198]">Areas:</span>{" "}
+                        <span className="text-[#39D0BD]">{selectedScopes.join(", ")}</span>
+                      </div>
+                      <div>
+                        <span className="text-[#708198]">Timeline:</span>{" "}
+                        <span className="text-[#F1F5F9]">{timeline}</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Navigation Controls */}
+                <div className="flex items-center justify-between gap-3 pt-2 border-t border-[rgba(145,161,181,0.12)]">
+                  {step > 1 ? (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="md"
+                      onClick={handleBack}
+                      leadingIcon={<ArrowLeft className="w-4 h-4" />}
+                    >
+                      Back
+                    </Button>
+                  ) : (
+                    <span className="text-[11px] font-mono text-[#708198]">
+                      Mailto Draft · No Server Tracking
+                    </span>
+                  )}
+
+                  {step < TOTAL_STEPS ? (
+                    <Button
+                      type="button"
+                      variant="primary"
+                      size="md"
+                      onClick={handleNext}
+                      trailingIcon={<ArrowRight className="w-4 h-4" />}
+                    >
+                      Continue
+                    </Button>
+                  ) : (
+                    <Button
+                      type="submit"
+                      variant="primary"
+                      size="md"
+                      leadingIcon={<Send className="w-4 h-4" />}
+                    >
+                      Prepare Email Draft
+                    </Button>
+                  )}
+                </div>
               </>
             )}
           </form>
@@ -369,4 +559,3 @@ export const DeployBeaconSection: React.FC = () => {
     </section>
   );
 };
-

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { RotateCcw, ArrowRight, Play, FileCode, AlertTriangle } from "lucide-react";
 import { PRODUCT_ANATOMIES, type ProductAnatomy } from "@/data/atlas";
 import { Card } from "@/components/ds/Card";
@@ -17,6 +18,7 @@ export const ProductAnatomyViewer: React.FC<ProductAnatomyViewerProps> = ({
 }) => {
   const [selectedAppId, setSelectedAppId] = useState<"girvi" | "jewelbill" | "advokosh">(initialAppId);
   const [stepIdx, setStepIdx] = useState(0);
+  const shouldReduceMotion = useReducedMotion();
 
   const product: ProductAnatomy =
     PRODUCT_ANATOMIES.find((p) => p.id === selectedAppId) || PRODUCT_ANATOMIES[0];
@@ -123,7 +125,15 @@ export const ProductAnatomyViewer: React.FC<ProductAnatomyViewerProps> = ({
       </div>
 
       {/* Flow Split: 4-Stage Pipeline + Authentic Screenshot */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={`${product.id}-${currentStep.id}`}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+          transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+        >
         <div className="lg:col-span-7 space-y-3">
           {[
             { label: "01 · User Action", value: currentStep.userAction, tone: product.accent },
@@ -182,7 +192,8 @@ export const ProductAnatomyViewer: React.FC<ProductAnatomyViewerProps> = ({
             />
           </div>
         </div>
-      </div>
+        </motion.div>
+      </AnimatePresence>
     </Card>
   );
 };

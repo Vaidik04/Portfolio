@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Volume2, VolumeX, ArrowUpRight, Menu, X, Terminal, Sparkles, Zap, Command } from "lucide-react";
+import { Volume2, VolumeX, ArrowUpRight, Menu, X, Terminal, Sparkles, Zap, Command, Home, Compass, Layers, FlaskConical, Mail } from "lucide-react";
 import { useWorldStore } from "@/store/useWorldStore";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 
@@ -23,6 +23,14 @@ const NAV_ITEMS: NavItem[] = [
   { num: "04", name: "Proof", href: "/proof" },
   { num: "05", name: "About", href: "/about" },
   { num: "06", name: "Certs", href: "/credentials" },
+];
+
+const MOBILE_DOCK_ITEMS = [
+  { name: "Home", href: "/", icon: Home },
+  { name: "Atlas", href: "/atlas", icon: Compass },
+  { name: "Works", href: "/projects", icon: Layers },
+  { name: "Lab", href: "/lab", icon: FlaskConical },
+  { name: "Contact", href: "/contact", icon: Mail },
 ];
 
 export const Navbar: React.FC = () => {
@@ -75,6 +83,20 @@ export const Navbar: React.FC = () => {
     proceduralAudio.tick();
     setMobileMenuOpen(false);
   };
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [mobileMenuOpen]);
 
   return (
     <>
@@ -152,7 +174,7 @@ export const Navbar: React.FC = () => {
                           ? { duration: 0 }
                           : { type: "spring", stiffness: 380, damping: 30 }
                       }
-                      className="absolute -bottom-[19px] inset-x-0 h-[1.5px] bg-[#38BDF8] shadow-[0_0_8px_rgba(56,189,248,0.6)]"
+                      className="absolute -bottom-[19px] inset-x-0 h-[1.5px] bg-[#39D0BD] shadow-[0_0_8px_rgba(57,208,189,0.6)]"
                     />
                   )}
                 </Link>
@@ -187,7 +209,7 @@ export const Navbar: React.FC = () => {
                 }`}
                 title="Fast 2D Editorial Mode (Zero WebGL)"
               >
-                <Zap className="w-2.5 h-2.5 text-sky-400" />
+                <Zap className="w-2.5 h-2.5 text-[#65CFE5]" />
                 <span>2D</span>
               </button>
             </div>
@@ -252,6 +274,7 @@ export const Navbar: React.FC = () => {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="lg:hidden w-9 h-9 rounded-lg border border-white/15 bg-white/[0.04] flex items-center justify-center text-white"
               aria-label="Toggle navigation drawer"
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -262,11 +285,50 @@ export const Navbar: React.FC = () => {
         {pathname !== "/" && (
           <div
             aria-hidden="true"
-            className="h-[1.5px] w-full bg-gradient-to-r from-[#3B82F6] via-[#38BDF8] to-[#F8FAFC] origin-left transition-transform duration-75"
+            className="h-[1.5px] w-full bg-gradient-to-r from-[#39D0BD] via-[#65CFE5] to-[#F1F5F9] origin-left transition-transform duration-75"
             style={{ transform: `scaleX(${Math.max(0, Math.min(1, scrollProgress))})` }}
           />
         )}
       </header>
+
+      {/* Mobile Floating Bottom Dock (Phones & Tablets < lg) */}
+      <nav
+        aria-label="Mobile quick dock"
+        className="lg:hidden fixed bottom-[calc(0.65rem+env(safe-area-inset-bottom))] inset-x-3 z-40 max-w-md mx-auto pointer-events-auto"
+      >
+        <div className="grid grid-cols-5 items-center p-1.5 rounded-2xl bg-[#0C1524]/92 backdrop-blur-xl border border-[rgba(145,161,181,0.22)] shadow-[0_16px_44px_rgba(0,0,0,0.75)]">
+          {MOBILE_DOCK_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const isActive =
+              item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                onClick={handleNavClick}
+                className={`relative flex flex-col items-center justify-center gap-0.5 py-2 rounded-xl text-[10px] font-mono transition-colors active:scale-95 ${
+                  isActive ? "text-[#070C15] font-bold" : "text-[#91A1B5] hover:text-[#F1F5F9]"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="mobileDockActivePill"
+                    transition={
+                      shouldReduceMotion
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 420, damping: 32 }
+                    }
+                    className="absolute inset-0 rounded-xl bg-[#39D0BD] shadow-[0_0_18px_rgba(57,208,189,0.28)]"
+                  />
+                )}
+                <Icon className="relative z-10 w-4 h-4" />
+                <span className="relative z-10 leading-none">{item.name}</span>
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
 
       {/* Mobile / Tablet Editorial Drawer */}
       <AnimatePresence>
@@ -276,9 +338,9 @@ export const Navbar: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-40 bg-[#06080D]/96 backdrop-blur-2xl flex flex-col justify-between p-6 pt-24 pb-[calc(1.5rem+env(safe-area-inset-bottom))] lg:hidden"
+            className="fixed inset-0 z-[45] bg-[#070C15]/96 backdrop-blur-2xl flex flex-col justify-between p-6 pt-24 pb-[calc(2rem+env(safe-area-inset-bottom))] lg:hidden overflow-y-auto"
           >
-            <div className="flex flex-col divide-y divide-[#E2E8F0]/[0.08] border-y border-[#E2E8F0]/[0.08] my-auto">
+            <div className="flex flex-col divide-y divide-[#91A1B5]/[0.12] border-y border-[#91A1B5]/[0.12] my-auto">
               {NAV_ITEMS.map((item, idx) => {
                 const isActive =
                   pathname === item.href ||
@@ -299,11 +361,11 @@ export const Navbar: React.FC = () => {
                       href={item.href}
                       onClick={handleNavClick}
                       className={`py-4 flex items-center justify-between transition-colors ${
-                        isActive ? "text-[#38BDF8]" : "text-[#F8FAFC] hover:text-[#38BDF8]"
+                        isActive ? "text-[#39D0BD]" : "text-[#F1F5F9] hover:text-[#39D0BD]"
                       }`}
                     >
                       <span className="text-2xl font-heading font-bold tracking-tight">{item.name}</span>
-                      <span className="text-xs font-mono text-[#64748B]">{item.num}</span>
+                      <span className="text-xs font-mono text-[#708198]">{item.num}</span>
                     </Link>
                   </motion.div>
                 );
@@ -318,19 +380,19 @@ export const Navbar: React.FC = () => {
                   setMobileMenuOpen(false);
                   setPaletteOpen(true);
                 }}
-                className="w-full py-3 rounded-full border border-[#E2E8F0]/15 bg-[#0B101B] text-[#F8FAFC] font-mono text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 rounded-full border border-[#91A1B5]/20 bg-[#0C1524] text-[#F1F5F9] font-mono text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Command className="w-3.5 h-3.5 text-[#38BDF8]" />
+                <Command className="w-3.5 h-3.5 text-[#39D0BD]" />
                 <span>Search Portfolio (⌘K)</span>
               </button>
               <Link
                 href="/contact"
                 onClick={handleNavClick}
-                className="w-full text-center py-3.5 rounded-full bg-[#F8FAFC] hover:bg-[#38BDF8] text-[#06080D] font-mono font-bold text-xs uppercase tracking-wider transition-colors"
+                className="w-full text-center py-3.5 rounded-full bg-[#39D0BD] hover:bg-[#57E0CF] text-[#070C15] font-mono font-bold text-xs uppercase tracking-wider transition-colors"
               >
                 Get in touch
               </Link>
-              <div className="text-center text-xs font-mono text-[#94A3B8]">
+              <div className="text-center text-xs font-mono text-[#91A1B5]">
                 vaidik.gandhi1@gmail.com
               </div>
             </div>

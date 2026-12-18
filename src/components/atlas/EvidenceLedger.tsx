@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Search } from "lucide-react";
 import { EVIDENCE_RECORDS, type EvidenceStatus } from "@/data/atlas";
 import { Badge, type BadgeStatus } from "@/components/ds/Badge";
@@ -17,6 +18,7 @@ const STATUS_TO_BADGE: Record<EvidenceStatus, BadgeStatus> = {
 export const EvidenceLedger: React.FC = () => {
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<EvidenceStatus | "All">("All");
+  const shouldReduceMotion = useReducedMotion();
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -73,8 +75,19 @@ export const EvidenceLedger: React.FC = () => {
         </Card>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {filtered.map((rec) => (
-            <Card key={rec.id} variant="standard" className="p-5 space-y-3 flex flex-col justify-between">
+          {filtered.map((rec, idx) => (
+            <motion.div
+              key={rec.id}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              whileHover={shouldReduceMotion ? undefined : { y: -3 }}
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0 }
+                  : { duration: 0.25, delay: Math.min(idx * 0.04, 0.2), ease: [0.16, 1, 0.3, 1] }
+              }
+            >
+              <Card variant="standard" className="p-5 space-y-3 flex flex-col justify-between h-full">
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[10px] font-mono uppercase tracking-wider text-[#65CFE5]">
@@ -103,7 +116,8 @@ export const EvidenceLedger: React.FC = () => {
                   <span>Verified: {rec.verificationDate}</span>
                 </div>
               </div>
-            </Card>
+              </Card>
+            </motion.div>
           ))}
         </div>
       )}

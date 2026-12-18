@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Search,
   ZoomIn,
@@ -296,7 +296,16 @@ export const EngineeringAtlasMap: React.FC = () => {
         </Card>
 
         {/* Right 5 Cols: TRACE Selected-Node Detail Inspector */}
-        <Card variant="elevated" className="lg:col-span-5 p-5 sm:p-6 space-y-4">
+        <Card variant="elevated" className="lg:col-span-5 p-5 sm:p-6">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={selectedNode.id}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+              transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              className="space-y-4"
+            >
           <div className="flex items-center justify-between gap-2">
             <Badge accentColor={getTerritoryAccent(selectedNode.territory)}>
               {selectedNode.territory}
@@ -355,6 +364,8 @@ export const EngineeringAtlasMap: React.FC = () => {
               </span>
             </div>
           )}
+            </motion.div>
+          </AnimatePresence>
         </Card>
       </div>
     </div>
