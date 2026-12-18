@@ -4,6 +4,8 @@ import { CustomCursor } from "@/components/ui/CustomCursor";
 import { ServiceWorkerSentinel } from "@/components/offline/ServiceWorkerSentinel";
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import { DeveloperTerminal } from "@/components/ui/DeveloperTerminal";
+import { BackToTop } from "@/components/ui/BackToTop";
+import { Toaster } from "@/components/ds/Toast";
 import { getSiteUrl } from "@/lib/siteUrl";
 import "./globals.css";
 
@@ -257,6 +259,8 @@ export default function RootLayout({
         {/* Global Keyboard Power Tools (Cmd+K & Backtick CLI) */}
         <CommandPalette />
         <DeveloperTerminal />
+        <BackToTop />
+        <Toaster />
 
         {children}
       </body>

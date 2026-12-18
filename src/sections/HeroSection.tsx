@@ -3,14 +3,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Check, Command, Copy } from "lucide-react";
 import { useWorldStore } from "@/store/useWorldStore";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { Magnetic } from "@/components/ui/Magnetic";
+import { toast } from "@/components/ds/Toast";
 import TiltedCard from "@/components/reactbits/TiltedCard";
-import BlurText from "@/components/reactbits/BlurText";
-import ShinyText from "@/components/reactbits/ShinyText";
 import DotGrid from "@/components/reactbits/DotGrid";
 import StarBorder from "@/components/reactbits/StarBorder";
 import Aurora from "@/components/reactbits/Aurora";
@@ -71,6 +70,7 @@ export const HeroSection: React.FC = () => {
     try {
       await navigator.clipboard.writeText("vaidik.gandhi1@gmail.com");
       setCopiedEmail(true);
+      toast.success("Email copied", "vaidik.gandhi1@gmail.com");
       setTimeout(() => setCopiedEmail(false), 2000);
     } catch {
       setCopiedEmail(false);
@@ -92,7 +92,7 @@ export const HeroSection: React.FC = () => {
         const y = ((e.clientY - rect.top) / rect.height) * 100;
         spotlightRef.current.style.background = `radial-gradient(620px circle at ${x}% ${y}%, rgba(57, 208, 189, 0.08), rgba(101, 207, 229, 0.035) 40%, transparent 72%)`;
       }}
-      className="relative min-h-[100dvh] flex flex-col justify-between pt-16 sm:pt-24 pb-[calc(5.25rem+env(safe-area-inset-bottom))] lg:pb-7 px-4 sm:px-6 lg:px-8 max-w-7xl 2xl:max-w-[1440px] mx-auto w-full z-10 pointer-events-auto"
+      className="relative md:min-h-[100dvh] flex flex-col justify-between pt-20 sm:pt-24 pb-8 md:pb-7 px-4 sm:px-6 lg:px-8 max-w-7xl 2xl:max-w-[1440px] mx-auto w-full z-10 pointer-events-auto"
     >
       {/* Volumetric WebGL Aurora + Interactive DotGrid + Coordinate Backdrop */}
       <div
@@ -172,12 +172,12 @@ export const HeroSection: React.FC = () => {
         className="relative z-10 my-auto py-2 sm:py-6 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 lg:gap-12 items-center pointer-events-auto"
       >
         {/* Mobile Compact Portrait Card (< md / < 768px) */}
-        <div className="md:hidden relative flex items-center gap-3.5 p-3 rounded-2xl border border-[#E2E8F0]/[0.12] bg-[#0B101B]/85 backdrop-blur-md overflow-hidden">
+        <div className="md:hidden relative flex items-center gap-3.5 p-3.5 rounded-2xl border border-[rgba(145,161,181,0.18)] bg-[#0C1524] overflow-hidden">
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#38BDF8]/60 to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#39D0BD]/70 to-transparent"
           />
-          <div className="relative w-14 h-14 rounded-xl overflow-hidden border border-[#38BDF8]/25 bg-[#111827] flex-shrink-0">
+          <div className="relative w-14 h-14 rounded-xl overflow-hidden border border-[#39D0BD]/35 bg-[#070C15] flex-shrink-0">
             <Image
               src="/assets/vaidik_hero_portrait.jpg"
               alt="Vaidik Gandhi"
@@ -189,14 +189,14 @@ export const HeroSection: React.FC = () => {
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
-              <span className="text-[#F8FAFC] font-semibold truncate">Vaidik Gandhi</span>
-              <span className="text-[#38BDF8] flex-shrink-0 text-[10px]">Bhopal, IN</span>
+              <span className="text-[#F1F5F9] font-semibold truncate">Vaidik Gandhi</span>
+              <span className="text-[#39D0BD] flex-shrink-0 text-[10px]">Bhopal, IN</span>
             </div>
-            <div className="mt-1.5 flex flex-wrap gap-1 text-[9px] font-mono text-[#94A3B8]">
+            <div className="mt-1.5 flex flex-wrap gap-1 text-[9px] font-mono text-[#91A1B5]">
               {IDENTITY_TRAITS.slice(0, 3).map((trait) => (
                 <span
                   key={trait}
-                  className="px-1.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08]"
+                  className="px-1.5 py-0.5 rounded-md bg-[#132238] border border-[rgba(145,161,181,0.16)]"
                 >
                   {trait}
                 </span>
@@ -212,56 +212,23 @@ export const HeroSection: React.FC = () => {
           transition={entryTransition}
           className="md:col-span-7 flex flex-col"
         >
-          <div className="mb-5 inline-flex flex-wrap items-center gap-2 w-fit max-w-full px-3 sm:px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-white/[0.03] border border-white/[0.09] backdrop-blur-md text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.15em] text-typography-muted">
+          <div className="mb-4 sm:mb-5 inline-flex flex-wrap items-center gap-2 w-fit max-w-full px-3 sm:px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-[#0C1524] border border-[rgba(145,161,181,0.18)] text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.15em] text-[#91A1B5]">
             <span
               className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
-                isDisconnected ? "bg-accent-android animate-ping" : "bg-[#38BDF8] shadow-[0_0_8px_#38BDF8]"
+                isDisconnected ? "bg-[#F0A35D] animate-ping" : "bg-[#39D0BD] shadow-[0_0_8px_#39D0BD]"
               }`}
             />
-            <ShinyText
-              text="Vaidik Gandhi · Bhopal, IN"
-              color="#94A3B8"
-              shineColor="#38BDF8"
-              speed={3.2}
-              className="font-medium"
-            />
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#3B82F6]/12 border border-[#38BDF8]/35 text-[#38BDF8] text-[10px] font-mono tracking-wider min-w-[96px] justify-center overflow-hidden">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={FOCUS_TOPICS[focusIdx]}
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 6, filter: "blur(4px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, filter: "blur(4px)" }}
-                  transition={{ duration: 0.25, ease: "easeOut" }}
-                  className="inline-block whitespace-nowrap"
-                >
-                  {FOCUS_TOPICS[focusIdx]}
-                </motion.span>
-              </AnimatePresence>
+            <span className="font-medium text-[#91A1B5]">Vaidik Gandhi · Bhopal, IN</span>
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#39D0BD]/12 border border-[#39D0BD]/35 text-[#39D0BD] text-[10px] font-mono tracking-wider">
+              {FOCUS_TOPICS[focusIdx]}
             </span>
           </div>
 
-          <h1 className="swiss-display font-heading font-bold text-white">
-            <BlurText
-              text="Quietly focused."
-              trigger="load"
-              delay={60}
-              animateBy="words"
-              direction="bottom"
-              blur={8}
-              distance={22}
-              className="block"
-            />
-            <BlurText
-              text="Restlessly curious."
-              trigger="load"
-              delay={75}
-              animateBy="words"
-              direction="bottom"
-              blur={8}
-              distance={22}
-              className="font-editorial-serif text-slate-300 tracking-[-0.015em] text-[1.04em] mt-2"
-            />
+          <h1 className="swiss-display font-heading font-bold text-[#F1F5F9]">
+            <span className="block">Quietly focused.</span>
+            <span className="block font-editorial-serif text-[#91A1B5] tracking-[-0.015em] text-[1.04em] mt-1.5 sm:mt-2">
+              Restlessly curious.
+            </span>
           </h1>
 
           <motion.p
@@ -285,12 +252,12 @@ export const HeroSection: React.FC = () => {
                 type="button"
                 onClick={() => {
                   proceduralAudio.tick();
-                  document.getElementById("about-me")?.scrollIntoView({ behavior: "smooth" });
+                  document.getElementById("selected-works")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="btn-chrome-sweep inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-gradient-to-r from-[#F8FAFC] via-[#F1F5F9] to-[#DBEAFE] text-[#06080D] font-mono font-bold text-xs uppercase tracking-wider shadow-[0_0_32px_-8px_rgba(56,189,248,0.55)] transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
+                className="btn-chrome-sweep inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-[#39D0BD] hover:bg-[#57E0CF] text-[#070C15] font-mono font-bold text-xs uppercase tracking-wider shadow-[0_0_28px_-8px_rgba(57,208,189,0.5)] transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6]" />
-                <span>Who I Am</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#070C15]" />
+                <span>Selected Works</span>
                 <ArrowDown className="w-3.5 h-3.5" />
               </button>
             </Magnetic>

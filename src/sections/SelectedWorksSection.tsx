@@ -102,12 +102,8 @@ export const SelectedWorksSection: React.FC = () => {
         </Link>
       </div>
 
-      {/* Swipe-Native Rail on Mobile (< md), 2-Col on Tablet, 3-Col Spotlight Grid on Desktop */}
-      <div className="mt-6 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-[#708198] md:hidden">
-        <span>Flagship Showcase</span>
-        <span className="text-[#39D0BD]">Swipe cards →</span>
-      </div>
-      <div className="mt-2 md:mt-8 flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-4 sm:gap-5 pb-3 md:pb-0 no-scrollbar">
+      {/* 1-Col Stack on Mobile (Zero Horizontal Scroll Trap), 3-Col Grid on Tablet/Desktop */}
+      <div className="mt-6 md:mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
         {FLAGSHIPS.map((app, idx) => (
           <motion.div
             key={app.id}
@@ -120,7 +116,7 @@ export const SelectedWorksSection: React.FC = () => {
                 ? { duration: 0 }
                 : { duration: 0.38, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }
             }
-            className="snap-start flex-shrink-0 w-[82vw] sm:w-[56vw] md:w-auto"
+            className="w-full"
           >
             <SpotlightCard
               spotlightColor={app.spotlight}

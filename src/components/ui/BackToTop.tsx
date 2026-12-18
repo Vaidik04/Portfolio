@@ -1,0 +1,90 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowUp } from "lucide-react";
+import { proceduralAudio } from "@/lib/proceduralAudio";
+
+export const BackToTop: React.FC = () => {
+  const [visible, setVisible] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    let raf = false;
+    const update = () => {
+      raf = false;
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setVisible(y > 320);
+      setProgress(max > 0 ? Math.min(1, Math.max(0, y / max)) : 0);
+    };
+    const onScroll = () => {
+      if (!raf) {
+        raf = true;
+        requestAnimationFrame(update);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    update();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const radius = 16;
+  const circumference = 2 * Math.PI * radius;
+  const strokeDashoffset = circumference * (1 - progress);
+
+  return (
+    <AnimatePresence>
+      {visible && (
+        <motion.button
+          type="button"
+          onClick={() => {
+            proceduralAudio.tick();
+            window.scrollTo({ top: 0, behavior: shouldReduceMotion ? "auto" : "smooth" });
+          }}
+          initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.85, y: 12 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85, y: 12 }}
+          whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+          whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
+          transition={
+            shouldReduceMotion
+              ? { duration: 0 }
+              : { type: "spring", stiffness: 380, damping: 28 }
+          }
+          aria-label="Scroll back to top"
+          title="Back to top"
+          className="fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-40 w-11 h-11 rounded-full bg-[#0C1524]/92 backdrop-blur-xl border border-[rgba(145,161,181,0.24)] hover:border-[#39D0BD]/60 shadow-[0_10px_30px_rgba(0,0,0,0.6)] flex items-center justify-center text-[#F1F5F9] cursor-pointer"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 40 40"
+            className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none"
+          >
+            <circle
+              cx="20"
+              cy="20"
+              r={radius}
+              fill="none"
+              stroke="rgba(145,161,181,0.16)"
+              strokeWidth="2"
+            />
+            <circle
+              cx="20"
+              cy="20"
+              r={radius}
+              fill="none"
+              stroke="#39D0BD"
+              strokeWidth="2"
+              strokeDasharray={circumference}
+              strokeDashoffset={strokeDashoffset}
+              strokeLinecap="round"
+            />
+          </svg>
+          <ArrowUp className="w-4 h-4 text-[#39D0BD] relative z-10" />
+        </motion.button>
+      )}
+    </AnimatePresence>
+  );
+};

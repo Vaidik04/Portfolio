@@ -16,3 +16,5 @@ export { Accordion } from "./Accordion";
 export type { AccordionProps, AccordionItem } from "./Accordion";
 export { Tooltip } from "./Tooltip";
 export type { TooltipProps } from "./Tooltip";
+export { Toaster, toast } from "./Toast";
+export type { ToastItem, ToastTone } from "./Toast";

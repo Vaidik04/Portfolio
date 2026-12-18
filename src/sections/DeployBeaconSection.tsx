@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { useWorldStore } from "@/store/useWorldStore";
-import { Button, FieldWrapper, Input, Textarea, Card, Badge } from "@/components/ds";
+import { Button, FieldWrapper, Input, Textarea, Card, Badge, toast } from "@/components/ds";
 
 const PURPOSE_OPTIONS = [
   "Full-Time Engineering Role",
@@ -62,6 +62,7 @@ export const DeployBeaconSection: React.FC = () => {
       await navigator.clipboard.writeText(directEmail);
       setCopyError("");
       setCopied(true);
+      toast.success("Email copied", directEmail);
       setTimeout(() => setCopied(false), 2200);
     } catch {
       setCopyError("Clipboard permission denied. Copy manually: vaidik.gandhi1@gmail.com");

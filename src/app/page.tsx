@@ -7,11 +7,9 @@ import { ScrollProgressBeam } from "@/components/ui/ScrollProgressBeam";
 import { EasterEggs } from "@/components/ui/EasterEggs";
 import { Navbar } from "@/components/navbar/Navbar";
 
-// Clean-Slate 5-Act Personal Engineering Portfolio
+// Minimal 2-Act Personal Engineering Portfolio
 import { HeroSection } from "@/sections/HeroSection";
 import { SelectedWorksSection } from "@/sections/SelectedWorksSection";
-import { AboutCredentialsSection } from "@/sections/AboutCredentialsSection";
-import { HomeBeaconTeaser } from "@/sections/HomeBeaconTeaser";
 import { FooterSection } from "@/sections/FooterSection";
 import ClickSpark from "@/components/reactbits/ClickSpark";
 
@@ -94,11 +92,9 @@ export default function Home() {
         sparkCount={8}
         duration={420}
       >
-        <main className="relative z-10 flex flex-col min-h-screen pointer-events-none w-full max-w-full overflow-x-clip">
+        <main className="relative z-10 flex flex-col min-h-screen pointer-events-auto w-full max-w-full overflow-x-clip">
           <HeroSection />
-          <AboutCredentialsSection />
           <SelectedWorksSection />
-          <HomeBeaconTeaser />
           <FooterSection />
         </main>
       </ClickSpark>
