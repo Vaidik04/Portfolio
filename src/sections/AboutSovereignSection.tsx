@@ -65,7 +65,7 @@ export const AboutSovereignSection: React.FC = () => {
             </div>
 
             <div className="flex items-start gap-2.5">
-              <MapPin className="w-4 h-4 text-accent-violet flex-shrink-0 mt-0.5" />
+              <MapPin className="w-4 h-4 text-[#65CFE5] flex-shrink-0 mt-0.5" />
               <div>
                 <span className="font-heading font-bold text-typography-primary block">Base</span>
                 <span className="text-typography-muted">Bhopal, India (IST)</span>
@@ -106,7 +106,7 @@ export const AboutSovereignSection: React.FC = () => {
                     proceduralAudio.tick();
                     setAvatarMode("avatar");
                   }}
-                  style={avatarMode === "avatar" ? { backgroundColor: "#7C5CFF", color: "#FFFFFF" } : {}}
+                  style={avatarMode === "avatar" ? { backgroundColor: "#65CFE5", color: "#070C15" } : {}}
                   className={`px-3 py-1 rounded-md transition-all font-mono font-bold text-[10px] ${
                     avatarMode === "avatar"
                       ? "shadow-sm"

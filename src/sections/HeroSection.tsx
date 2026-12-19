@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Check, Command, Copy } from "lucide-react";
 import { useWorldStore } from "@/store/useWorldStore";
 import { proceduralAudio } from "@/lib/proceduralAudio";
@@ -12,7 +12,6 @@ import { toast } from "@/components/ds/Toast";
 import TiltedCard from "@/components/reactbits/TiltedCard";
 import DotGrid from "@/components/reactbits/DotGrid";
 import StarBorder from "@/components/reactbits/StarBorder";
-import Aurora from "@/components/reactbits/Aurora";
 
 const IDENTITY_TRAITS = ["Curious", "First Principles", "Patient", "Independent"];
 const FOCUS_TOPICS = ["Systems", "Applied AI", "Offline-First Android", "First Principles"];
@@ -62,7 +61,6 @@ export const HeroSection: React.FC = () => {
     return () => clearInterval(id);
   }, [shouldReduceMotion]);
   const sectionRef = useRef<HTMLElement>(null);
-  const isHeroInView = useInView(sectionRef, { amount: 0.05 });
   const isDisconnected = isPlugPulled || isOffline;
 
   const copyEmail = async () => {
@@ -90,7 +88,7 @@ export const HeroSection: React.FC = () => {
         const rect = e.currentTarget.getBoundingClientRect();
         const x = ((e.clientX - rect.left) / rect.width) * 100;
         const y = ((e.clientY - rect.top) / rect.height) * 100;
-        spotlightRef.current.style.background = `radial-gradient(620px circle at ${x}% ${y}%, rgba(57, 208, 189, 0.08), rgba(101, 207, 229, 0.035) 40%, transparent 72%)`;
+        spotlightRef.current.style.background = `radial-gradient(520px circle at ${x}% ${y}%, rgba(57, 208, 189, 0.05), transparent 65%)`;
       }}
       className="relative md:min-h-[100dvh] flex flex-col justify-between pt-20 sm:pt-24 pb-8 md:pb-7 px-4 sm:px-6 lg:px-8 max-w-7xl 2xl:max-w-[1440px] mx-auto w-full z-10 pointer-events-auto"
     >
@@ -99,36 +97,15 @@ export const HeroSection: React.FC = () => {
         aria-hidden="true"
         className="hero-coord-grid pointer-events-none absolute inset-0 z-0"
       />
-      {/* Lightweight CSS Radial Aura on Mobile, WebGL Aurora on Tablet/Desktop (paused offscreen) */}
+      {/* Clean architectural backdrop (no heavy blur blobs on mobile) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 md:hidden"
+        className="pointer-events-none absolute inset-0 z-0"
         style={{
           background:
-            "radial-gradient(ellipse 85% 55% at 30% 15%, rgba(57, 208, 189, 0.16), rgba(101, 207, 229, 0.05) 50%, transparent 75%)",
+            "linear-gradient(180deg, rgba(19, 34, 56, 0.32) 0%, rgba(7, 12, 21, 0) 60%)",
         }}
       />
-      {!shouldReduceMotion && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden hidden md:block"
-        >
-          <Aurora
-            colorStops={["#39D0BD", "#65CFE5", "#132238"]}
-            amplitude={0.72}
-            blend={0.6}
-            speed={0.35}
-            height={0.5}
-            glow={0.82}
-            layers={1}
-            opacity={0.28}
-            dpr={1}
-            intro={false}
-            mouseInteraction={false}
-            paused={!isHeroInView}
-          />
-        </div>
-      )}
       {!shouldReduceMotion && (
         <div
           aria-hidden="true"
@@ -157,15 +134,8 @@ export const HeroSection: React.FC = () => {
           ref={spotlightRef}
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 hidden lg:block"
-          style={{
-            background: "radial-gradient(620px circle at 50% 35%, rgba(57, 208, 189, 0.08), rgba(101, 207, 229, 0.035) 40%, transparent 72%)",
-          }}
         />
       )}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-10 right-[4%] w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.065)_0%,rgba(59,130,246,0.025)_42%,transparent_72%)] blur-2xl z-0 hidden lg:block"
-      />
 
       {/* Responsive Asymmetric Monolith: 1-Col Mobile, 7+5 Split Tablet/Desktop/Ultrawide */}
       <motion.div
@@ -418,16 +388,6 @@ export const HeroSection: React.FC = () => {
               </motion.svg>
             </>
           )}
-          <motion.div
-            aria-hidden="true"
-            animate={
-              shouldReduceMotion
-                ? undefined
-                : { opacity: [0.65, 0.95, 0.65], scale: [1, 1.04, 1] }
-            }
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            className="pointer-events-none absolute -inset-4 rounded-3xl bg-[radial-gradient(circle_at_60%_35%,rgba(59,130,246,0.16),rgba(56,189,248,0.06)_45%,transparent_72%)] blur-2xl"
-          />
           <TiltedCard
             containerHeight={450}
             containerWidth={390}

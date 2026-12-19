@@ -19,10 +19,9 @@ export const WorldCanvas: React.FC = () => {
     return (
       <div
         aria-hidden="true"
-        className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#050608]"
+        className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#070C15]"
       >
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full bg-accent-android/10 blur-[140px]" />
-        <div className="absolute bottom-1/3 left-1/4 w-96 h-96 rounded-full bg-accent-violet/10 blur-[140px]" />
+        <div className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full bg-[#39D0BD]/[0.04] blur-[120px]" />
       </div>
     );
   }

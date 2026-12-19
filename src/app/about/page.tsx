@@ -27,7 +27,7 @@ export default function AboutPage() {
       title: "Quantum & Combinatorial Optimization",
       desc: "Quantum-inspired simulated annealing, Kalman-filtered state tracking, and heuristic graph search solving complex transit and infrastructure routing problems.",
       icon: Cpu,
-      accent: "#7C5CFF",
+      accent: "#65CFE5",
     },
     {
       title: "Mathematical & Cryptographic Rigor",

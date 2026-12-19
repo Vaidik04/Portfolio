@@ -8,7 +8,7 @@ export const GlassSlabShader = {
     uColor: { value: new THREE.Color("#161820") },
     uEdgeColor: { value: new THREE.Color("#3DDC84") },
     uEncryptionSweep: { value: 0.0 },
-    uCipherColor: { value: new THREE.Color("#7C5CFF") },
+    uCipherColor: { value: new THREE.Color("#65CFE5") },
     uFresnelPower: { value: 2.5 },
     uOpacity: { value: 0.88 },
     uRoughness: { value: 0.12 },

@@ -23,7 +23,7 @@ export default function ProofPage() {
       value: "256-bit AES-GCM",
       provenance: "MEASURED",
       desc: "Hardware-backed Android Keystore StrongBox with 64,000 PBKDF2 iterations",
-      accent: "#818CF8",
+      accent: "#65CFE5",
       icon: ShieldCheck,
     },
     {

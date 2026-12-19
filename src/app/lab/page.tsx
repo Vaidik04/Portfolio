@@ -15,7 +15,7 @@ type SandboxTab = "nodemeld" | "paise" | "webaudio";
 const DAG_NODES = [
   { id: "A", label: "Node-A · Coordinator", role: "Kahn DAG Planner", accent: "#3DDC84" },
   { id: "B", label: "Node-B · Worker", role: "Pre-process & Deskew", accent: "#22D3EE" },
-  { id: "C", label: "Node-C · OCR Core", role: "ML Kit Devanagari + Latin", accent: "#7C5CFF" },
+  { id: "C", label: "Node-C · OCR Core", role: "ML Kit Devanagari + Latin", accent: "#79A9ED" },
   { id: "D", label: "Node-D · Ledger", role: "SHA-256 Reassembly", accent: "#F5C26B" },
 ];
 

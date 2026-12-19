@@ -25,7 +25,7 @@ export const LabConstellation: React.FC = () => {
   const { nodes, linePositions } = useMemo(() => {
     const categoryColors: Record<string, string> = {
       commercial: "#3DDC84",
-      systems: "#7C5CFF",
+      systems: "#65CFE5",
       ai: "#22D3EE",
       tools: "#F5C26B",
     };

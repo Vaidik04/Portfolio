@@ -43,7 +43,7 @@ export const WorldBeaconArtifact: React.FC = () => {
       {/* Orbiting Equatorial Rings */}
       <mesh rotation={[Math.PI / 3, 0, 0]}>
         <ringGeometry args={[3.2, 3.25, 64]} />
-        <meshBasicMaterial color="#7C5CFF" transparent opacity={0.4} side={THREE.DoubleSide} />
+        <meshBasicMaterial color="#65CFE5" transparent opacity={0.4} side={THREE.DoubleSide} />
       </mesh>
       <mesh rotation={[-Math.PI / 4, 0, 0]}>
         <ringGeometry args={[3.6, 3.64, 64]} />

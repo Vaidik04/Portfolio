@@ -27,11 +27,11 @@ const SWARM_NODES: SwarmNodeDef[] = [
 ];
 
 const LAYER_COLORS = [
-  { base: "#0D121D", edge: "#38BDF8", cipher: "#38BDF8" },
-  { base: "#0D121D", edge: "#818CF8", cipher: "#818CF8" },
-  { base: "#0C1418", edge: "#22D3EE", cipher: "#22D3EE" },
-  { base: "#12101D", edge: "#3DDC84", cipher: "#7C5CFF" },
-  { base: "#0E1614", edge: "#3DDC84", cipher: "#3DDC84" },
+  { base: "#0C1524", edge: "#39D0BD", cipher: "#39D0BD" },
+  { base: "#0C1524", edge: "#79A9ED", cipher: "#79A9ED" },
+  { base: "#0C1524", edge: "#65CFE5", cipher: "#65CFE5" },
+  { base: "#0C1524", edge: "#D6B56E", cipher: "#D6B56E" },
+  { base: "#0C1524", edge: "#F0A35D", cipher: "#F0A35D" },
 ];
 
 /**
@@ -273,7 +273,7 @@ export const SovereignMonolith: React.FC = () => {
         <mesh ref={cloudRingRef} rotation={[Math.PI / 2.6, 0.25, 0]}>
           <torusGeometry args={[2.35, 0.008, 12, 96]} />
           <meshBasicMaterial
-            color={isDisconnected ? "#F43F5E" : "#818CF8"}
+            color={isDisconnected ? "#F43F5E" : "#65CFE5"}
             transparent
             opacity={isDisconnected ? 0.18 : 0.45}
           />

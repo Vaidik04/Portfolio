@@ -269,7 +269,7 @@ export const DeveloperTerminal: React.FC = () => {
                   : line.type === "success"
                   ? "text-accent-cyan font-bold"
                   : line.type === "system"
-                  ? "text-accent-violet font-semibold"
+                  ? "text-[#65CFE5] font-semibold"
                   : "text-typography-secondary"
               }`}
             >

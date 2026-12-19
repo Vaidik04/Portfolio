@@ -168,8 +168,8 @@ export default function ProjectCaseStudyPage({ params }: { params: { id: string 
                   <div
                     className="relative rounded-[2.2rem] p-2.5 border shadow-2xl bg-[#090B12]"
                     style={{
-                      borderColor: `${project.accentColor || "#7C5CFF"}50`,
-                      boxShadow: `0 0 40px ${project.accentColor || "#7C5CFF"}25`,
+                      borderColor: `${project.accentColor || "#39D0BD"}50`,
+                      boxShadow: `0 0 40px ${project.accentColor || "#39D0BD"}20`,
                     }}
                   >
                     <div className="absolute top-4 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-black z-20" />

@@ -243,7 +243,7 @@ public class EscPosThermalPrinter {
       "/assets/apps/advokosh/10_legal_notices.png",
       "/assets/apps/advokosh/11_billing_ledger.png"
     ],
-    accentColor: "#7C5CFF",
+    accentColor: "#65CFE5",
     problem:
       "Indian advocates and law chambers manage sensitive client dossiers, court hearing schedules, and statutory transitions (IPC to Bharatiya Nyaya Sanhita - BNS, CrPC to BNSS, IEA to BSA). Leaking privileged case communications or missing critical limitation deadlines carries severe disciplinary and legal consequences.",
     solution:
@@ -844,7 +844,7 @@ class QuantumAnnealingRouter:
     platform: "Python 3.12+ · Qiskit / QAOA · QUBO · CVRPLIB Benchmarks · Pytest",
     icon: "/assets/vaidiktech_symbol.svg",
     heroImage: "/assets/vaidiktech_symbol.svg",
-    accentColor: "#7C5CFF",
+    accentColor: "#65CFE5",
     problem:
       "Capacitated Vehicle Routing (CVRP) is NP-hard. Classical exact solvers scale exponentially with fleet size, failing to optimize dynamic urban transit fleets and delivery grids within operational real-time deadlines.",
     solution:
@@ -1322,7 +1322,7 @@ def extract_and_solve_grid(frame, cnn_model, solver_engine):
     platform: "Python · Scikit-Learn, Pandas & Flask",
     icon: "/assets/vaidiktech_symbol.svg",
     heroImage: "/assets/vaidiktech_symbol.svg",
-    accentColor: "#EC4899",
+    accentColor: "#F0A35D",
     problem:
       "Retailers face unpredictable inventory stockouts and customer churn due to static, retrospective sales reports that fail to predict future purchasing patterns.",
     solution:
@@ -1410,7 +1410,7 @@ def extract_and_solve_grid(frame, cnn_model, solver_engine):
     platform: "Android & Kotlin",
     icon: "/assets/vaidiktech_symbol.svg",
     heroImage: "/assets/vaidiktech_symbol.svg",
-    accentColor: "#6366F1",
+    accentColor: "#39D0BD",
     problem:
       "Independent freelancers and small kirana owners need to create professional GST-compliant PDF bills without paying costly monthly SaaS subscriptions.",
     solution:
@@ -1543,7 +1543,7 @@ def extract_and_solve_grid(frame, cnn_model, solver_engine):
     platform: "Python 3.12+ · OpenCV 4.10 · TensorFlow / Keras · Spotify API",
     icon: "/assets/vaidiktech_symbol.svg",
     heroImage: "/assets/vaidiktech_symbol.svg",
-    accentColor: "#7C5CFF",
+    accentColor: "#65CFE5",
     problem:
       "Modern music streaming services require continuous active interaction to select genres and playlists. When users undergo emotional fatigue, high-intensity focus, or stress, they have no passive, hands-free mechanism to calibrate background music according to their real-time psychological state.",
     solution:
@@ -1589,7 +1589,7 @@ def extract_and_solve_grid(frame, cnn_model, solver_engine):
     platform: "Python & Jetpack Compose · Desktop & Android",
     icon: "/assets/vaidiktech_symbol.svg",
     heroImage: "/assets/vaidiktech_symbol.svg",
-    accentColor: "#6366F1",
+    accentColor: "#39D0BD",
     problem:
       "Developers and knowledge workers face constant digital fragmentation, social media distraction loops, and multitasking fatigue, preventing sustained deep work sessions.",
     solution:
@@ -1632,7 +1632,7 @@ def extract_and_solve_grid(frame, cnn_model, solver_engine):
     platform: "Native Android · Kotlin 2.0+ · Jetpack Compose M3 · Claude API & StateFlow",
     icon: "/assets/vaidiktech_symbol.svg",
     heroImage: "/assets/vaidiktech_symbol.svg",
-    accentColor: "#7C5CFF",
+    accentColor: "#65CFE5",
     problem:
       "Modern knowledge workers and developers battle chronic cognitive fragmentation. Existing habit trackers and Pomodoro timers operate on static intervals that ignore biological circadian energy rhythms and provide zero intelligent feedback on deep work debt.",
     solution:
@@ -1945,7 +1945,7 @@ def extract_and_solve_grid(frame, cnn_model, solver_engine):
     platform: "Python 3.12+ · Flask · Minimax with Alpha-Beta Pruning · HTML5 Canvas",
     icon: "/assets/vaidiktech_symbol.svg",
     heroImage: "/assets/vaidiktech_symbol.svg",
-    accentColor: "#A855F7",
+    accentColor: "#79A9ED",
     problem:
       "Building an algorithmic board game engine requires solving combinatorial move explosion while maintaining responsive browser gameplay without relying on heavy external third-party chess APIs.",
     solution:
@@ -1990,7 +1990,7 @@ def extract_and_solve_grid(frame, cnn_model, solver_engine):
     platform: "HTML5 · CSS3 · Modern JavaScript · PHP Contact Backend",
     icon: "/assets/vaidiktech_symbol.svg",
     heroImage: "/assets/vaidiktech_symbol.svg",
-    accentColor: "#EC4899",
+    accentColor: "#F0A35D",
     problem:
       "Grassroots changemakers, local artisans, and entrepreneurs in Tier-2 Indian cities like Bhopal lack dedicated digital storytelling platforms to document their journeys and connect with community supporters.",
     solution:
