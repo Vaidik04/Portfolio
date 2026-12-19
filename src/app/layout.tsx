@@ -6,6 +6,7 @@ import { CommandPalette } from "@/components/ui/CommandPalette";
 import { DeveloperTerminal } from "@/components/ui/DeveloperTerminal";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { Toaster } from "@/components/ds/Toast";
+import { MotionProvider } from "@/components/providers/MotionProvider";
 import { getSiteUrl } from "@/lib/siteUrl";
 import "./globals.css";
 
@@ -241,6 +242,7 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-bg text-text font-sans antialiased min-h-screen relative selection:bg-accent selection:text-accent-on">
+        <MotionProvider>
         {/* Fine Architectural Film Grain Texture */}
         <div className="noise-overlay" />
 
@@ -263,6 +265,7 @@ export default function RootLayout({
         <Toaster />
 
         {children}
+        </MotionProvider>
       </body>
     </html>
   );

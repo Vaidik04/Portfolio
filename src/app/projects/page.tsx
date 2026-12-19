@@ -1,275 +1,394 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Navbar } from "@/components/navbar/Navbar";
-import { FooterSection } from "@/sections/FooterSection";
-import { PROJECTS, Project } from "@/data/projects";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
-  Search,
   Play,
   Github,
   ArrowUpRight,
   ArrowLeft,
   LayoutGrid,
   List,
-  Calendar,
   Layers,
-  Sparkles,
-  ShieldCheck,
   Radio,
+  Cpu,
+  RotateCcw,
 } from "lucide-react";
+import { Navbar } from "@/components/navbar/Navbar";
+import { FooterSection } from "@/sections/FooterSection";
+import { PROJECTS } from "@/data/projects";
 import { proceduralAudio } from "@/lib/proceduralAudio";
+import {
+  Badge,
+  Button,
+  MetricCard,
+  Reveal,
+  SearchInput,
+  Tabs,
+} from "@/components/ds";
 
 export default function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const shouldReduceMotion = useReducedMotion();
+
+  const playStoreCount = useMemo(
+    () => PROJECTS.filter((p) => Boolean(p.links.playStore)).length,
+    []
+  );
+  const liveWebCount = useMemo(
+    () => PROJECTS.filter((p) => Boolean(p.links.demo)).length,
+    []
+  );
+  const aiCount = useMemo(
+    () => PROJECTS.filter((p) => p.category === "ai").length,
+    []
+  );
 
   const categories = [
-    { id: "all", label: `All (${PROJECTS.length})` },
-    { id: "playstore", label: `Google Play`, isSpecial: true },
-    { id: "liveweb", label: `Live Web` },
-    { id: "commercial", label: `Commercial Sovereign` },
-    { id: "systems", label: `Systems & Mesh` },
-    { id: "ai", label: `Edge AI & Vision` },
-    { id: "tools", label: `Developer Tools` },
+    { id: "all", label: "All", count: PROJECTS.length },
+    { id: "playstore", label: "Google Play", count: playStoreCount },
+    { id: "liveweb", label: "Live Web", count: liveWebCount },
+    { id: "commercial", label: "Commercial", count: PROJECTS.filter((p) => p.category === "commercial").length },
+    { id: "systems", label: "Systems", count: PROJECTS.filter((p) => p.category === "systems").length },
+    { id: "ai", label: "Edge AI", count: aiCount },
+    { id: "tools", label: "Dev Tools", count: PROJECTS.filter((p) => p.category === "tools").length },
   ];
 
-  const filtered = PROJECTS.filter((p) => {
-    let matchCat = true;
-    if (selectedCategory === "playstore") {
-      matchCat = Boolean(p.links.playStore);
-    } else if (selectedCategory === "liveweb") {
-      matchCat = Boolean(p.links.demo);
-    } else if (selectedCategory !== "all") {
-      matchCat = p.category === selectedCategory;
-    }
+  const filtered = useMemo(() => {
+    const q = searchQuery.toLowerCase().trim();
+    return PROJECTS.filter((p) => {
+      let matchCat = true;
+      if (selectedCategory === "playstore") {
+        matchCat = Boolean(p.links.playStore);
+      } else if (selectedCategory === "liveweb") {
+        matchCat = Boolean(p.links.demo);
+      } else if (selectedCategory !== "all") {
+        matchCat = p.category === selectedCategory;
+      }
 
-    if (!searchQuery) return matchCat;
-    const q = searchQuery.toLowerCase();
-    const inName = p.name.toLowerCase().includes(q);
-    const inTagline = p.tagline.toLowerCase().includes(q);
-    const inTech = p.techStack.some((t) => t.toLowerCase().includes(q));
-    const inProblem = p.problem.toLowerCase().includes(q);
-    return matchCat && (inName || inTagline || inTech || inProblem);
-  });
+      if (!q) return matchCat;
+      const inName = p.name.toLowerCase().includes(q);
+      const inTagline = p.tagline.toLowerCase().includes(q);
+      const inTech = p.techStack.some((t) => t.toLowerCase().includes(q));
+      const inProblem = p.problem.toLowerCase().includes(q);
+      return matchCat && (inName || inTagline || inTech || inProblem);
+    });
+  }, [selectedCategory, searchQuery]);
+
+  const resetFilters = () => {
+    proceduralAudio.tick();
+    setSearchQuery("");
+    setSelectedCategory("all");
+  };
 
   return (
-    <div className="min-h-screen bg-bg text-text flex flex-col selection:bg-accent selection:text-accent-on relative">
+    <div className="min-h-screen bg-[#070C15] text-[#F1F5F9] flex flex-col selection:bg-[#39D0BD] selection:text-[#070C15] relative">
       <Navbar />
 
       <main className="relative z-10 flex-1 max-w-6xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-20 w-full">
-        {/* Navigation Breadcrumb */}
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-xs font-mono text-typography-muted hover:text-accent-android transition-colors mb-6"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to Home</span>
-        </Link>
+        <Reveal>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-xs font-mono text-[#91A1B5] hover:text-[#39D0BD] transition-colors mb-6"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to Home</span>
+          </Link>
 
-        {/* Hero Banner */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/[0.08]">
-          <div>
-            <div className="text-[11px] font-mono uppercase tracking-widest text-accent-android mb-2">
+          <div className="pb-8 border-b border-[rgba(145,161,181,0.15)]">
+            <div className="text-[11px] font-mono uppercase tracking-widest text-[#39D0BD] mb-2">
               01 // Full Engineering Catalog
             </div>
-            <h1 className="swiss-display font-heading font-bold text-white">
+            <h1 className="swiss-display font-heading font-bold text-[#F1F5F9]">
               Applications &amp; Systems
             </h1>
-            <p className="text-typography-muted text-sm sm:text-base max-w-2xl mt-3 font-sans leading-relaxed">
-              Verified production Android applications on Google Play, air-gapped wireless mesh protocols, on-device vision systems, and mathematical financial models.
+            <p className="text-[#91A1B5] text-sm sm:text-base max-w-2xl mt-3 font-sans leading-relaxed">
+              Verified production Android applications on Google Play, air-gapped wireless mesh protocols, on-device vision systems, and deterministic financial software.
             </p>
           </div>
+        </Reveal>
 
-          {/* Controls: Search & View Toggle */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <div className="relative w-full sm:w-72">
-              <Search className="w-4 h-4 text-text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
+        {/* Animated KPI Summary Strip */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 my-6">
+          <MetricCard
+            label="Canonical Builds"
+            value={PROJECTS.length}
+            helper="Documented in registry"
+            accentColor="#39D0BD"
+            icon={<Layers className="w-4 h-4" />}
+          />
+          <MetricCard
+            label="Google Play"
+            value={playStoreCount}
+            helper="Published Android apps"
+            accentColor="#F0A35D"
+            icon={<Play className="w-4 h-4 fill-current" />}
+          />
+          <MetricCard
+            label="Live Web"
+            value={liveWebCount}
+            helper="Deployed web platforms"
+            accentColor="#65CFE5"
+            icon={<Radio className="w-4 h-4" />}
+          />
+          <MetricCard
+            label="Edge AI & ML"
+            value={aiCount}
+            helper="Vision & inference builds"
+            accentColor="#79A9ED"
+            icon={<Cpu className="w-4 h-4" />}
+          />
+        </div>
+
+        {/* Filter & Search Toolbar (Wrapping Tabs — Zero Mobile Scroll Trap) */}
+        <div className="flex flex-col gap-4 p-4 rounded-2xl bg-[#0C1524] border border-[rgba(145,161,181,0.16)] mb-6">
+          <Tabs
+            ariaLabel="Filter applications by category"
+            variant="pill"
+            value={selectedCategory}
+            onChange={(val) => {
+              proceduralAudio.tick();
+              setSelectedCategory(val);
+            }}
+            options={categories}
+          />
+
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-3 border-t border-[rgba(145,161,181,0.12)]">
+            <div className="w-full sm:w-80">
+              <SearchInput
                 placeholder="Search projects or tech..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 rounded-full bg-surface-2/80 border border-border text-xs text-text placeholder:text-text-muted focus:outline-none focus:border-accent transition-colors font-sans"
+                onClear={() => setSearchQuery("")}
+                aria-label="Search applications and systems"
               />
             </div>
 
-            {/* View Mode Toggle */}
-            <div className="flex items-center p-1 rounded-full bg-surface-2/80 border border-border self-start sm:self-auto">
-              <button
-                onClick={() => {
+            <div className="flex items-center justify-between sm:justify-end gap-3">
+              <span className="text-xs font-mono text-[#91A1B5] tabular-nums">
+                {filtered.length} / {PROJECTS.length} shown
+              </span>
+              <Tabs
+                variant="segmented"
+                ariaLabel="Toggle project layout view"
+                value={viewMode}
+                onChange={(val) => {
                   proceduralAudio.tick();
-                  setViewMode("grid");
+                  setViewMode(val);
                 }}
-                style={viewMode === "grid" ? { backgroundColor: "#38BDF8", color: "#06080D" } : {}}
-                className={`p-1.5 rounded-full transition-colors ${
-                  viewMode === "grid"
-                    ? "font-bold shadow-sm"
-                    : "text-text-muted hover:text-text"
-                }`}
-                title="Grid view"
-              >
-                <LayoutGrid className="w-3.5 h-3.5" />
-              </button>
-              <button
-                onClick={() => {
-                  proceduralAudio.tick();
-                  setViewMode("list");
-                }}
-                style={viewMode === "list" ? { backgroundColor: "#38BDF8", color: "#06080D" } : {}}
-                className={`p-1.5 rounded-full transition-colors ${
-                  viewMode === "list"
-                    ? "font-bold shadow-sm"
-                    : "text-text-muted hover:text-text"
-                }`}
-                title="List view"
-              >
-                <List className="w-3.5 h-3.5" />
-              </button>
+                options={[
+                  { id: "grid", label: "Grid", icon: <LayoutGrid className="w-3.5 h-3.5" /> },
+                  { id: "list", label: "List", icon: <List className="w-3.5 h-3.5" /> },
+                ]}
+              />
             </div>
           </div>
         </div>
 
-        {/* Category Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto py-6 no-scrollbar">
-          {categories.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => {
-                proceduralAudio.tick();
-                setSelectedCategory(cat.id);
-              }}
-              style={selectedCategory === cat.id ? { backgroundColor: "#38BDF8", color: "#06080D" } : {}}
-              className={`px-4 py-2 rounded-full text-xs font-mono transition-all whitespace-nowrap flex-shrink-0 cursor-pointer ${
-                selectedCategory === cat.id
-                  ? "shadow-sm font-bold"
-                  : "bg-surface-1/80 border border-border text-text-muted hover:text-text"
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Results Count */}
-        <div className="text-xs font-mono text-text-muted mb-6 flex items-center justify-between">
-          <span>Showing {filtered.length} of {PROJECTS.length} documented projects</span>
-          <span className="text-[11px] text-accent-android">Mobile, Systems &amp; Applied AI</span>
-        </div>
-
         {filtered.length === 0 ? (
-          <div className="p-10 rounded-xl border border-white/[0.08] bg-[#080A0F] text-center flex flex-col items-center gap-3">
-            <p className="text-sm font-mono text-white">
-              No projects matched &quot;{searchQuery || selectedCategory}&quot;.
+          <div className="p-10 rounded-2xl border border-[rgba(145,161,181,0.16)] bg-[#0C1524] text-center flex flex-col items-center gap-4">
+            <p className="text-sm font-mono text-[#F1F5F9]">
+              No projects matched &ldquo;{searchQuery || selectedCategory}&rdquo;.
             </p>
-            <button
+            <Button
               type="button"
-              onClick={() => {
-                proceduralAudio.tick();
-                setSearchQuery("");
-                setSelectedCategory("all");
-              }}
-              className="px-4 py-2 rounded-md bg-white text-[#050608] hover:bg-accent-android font-mono font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+              variant="primary"
+              size="sm"
+              onClick={resetFilters}
+              leadingIcon={<RotateCcw className="w-3.5 h-3.5" />}
             >
               Reset Search &amp; Filters
-            </button>
+            </Button>
           </div>
-        ) : viewMode === "grid" ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filtered.map((project) => {
-              const hasPlayStore = Boolean(project.links.playStore);
-              const hasLiveDemo = Boolean(project.links.demo);
-              return (
-                <div
-                  key={project.id}
-                  className={`p-6 rounded-3xl bg-[#0E1118]/85 backdrop-blur-md border transition-all flex flex-col justify-between group hover:scale-[1.01] ${
-                    hasPlayStore
-                      ? "border-accent-android/30 hover:border-accent-android shadow-[0_0_20px_rgba(61,220,132,0.1)]"
-                      : hasLiveDemo
-                      ? "border-accent-cyan/30 hover:border-accent-cyan shadow-[0_0_20px_rgba(34,211,238,0.1)]"
-                      : "border-white/10 hover:border-white/25"
-                  }`}
-                >
-                  <div className="flex flex-col gap-4">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="w-12 h-12 rounded-2xl bg-surface-elevated/80 border border-white/10 p-2 flex items-center justify-center overflow-hidden">
+        ) : (
+          <AnimatePresence mode="wait">
+            {viewMode === "grid" ? (
+              <motion.div
+                key="projects-grid"
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+                transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.22 }}
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+              >
+                {filtered.map((project, idx) => {
+                  const hasPlayStore = Boolean(project.links.playStore);
+                  const hasLiveDemo = Boolean(project.links.demo);
+                  const accent = project.accentColor || (hasPlayStore ? "#39D0BD" : hasLiveDemo ? "#65CFE5" : "#91A1B5");
+                  return (
+                    <motion.div
+                      key={project.id}
+                      initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      whileHover={shouldReduceMotion ? undefined : { y: -3 }}
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0 }
+                          : { duration: 0.28, delay: Math.min(idx * 0.025, 0.24), ease: [0.16, 1, 0.3, 1] }
+                      }
+                      className="relative overflow-hidden p-5 rounded-2xl bg-[#0C1524] border border-[rgba(145,161,181,0.16)] hover:border-[#39D0BD]/45 transition-colors flex flex-col justify-between group"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] opacity-60 group-hover:opacity-100 transition-opacity"
+                        style={{
+                          background: `linear-gradient(90deg, transparent, ${accent}, transparent)`,
+                        }}
+                      />
+
+                      <div className="flex flex-col gap-3.5">
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="w-11 h-11 rounded-xl bg-[#070C15] border border-[rgba(145,161,181,0.18)] p-1.5 flex items-center justify-center overflow-hidden flex-shrink-0">
+                            <Image
+                              src={project.icon}
+                              alt={project.name}
+                              width={36}
+                              height={36}
+                              className="w-full h-full object-contain"
+                            />
+                          </div>
+                          <Badge
+                            status={hasPlayStore ? "published" : hasLiveDemo ? "deployed" : "neutral"}
+                            accentColor={hasPlayStore ? accent : undefined}
+                          >
+                            {project.badge}
+                          </Badge>
+                        </div>
+
+                        <div>
+                          <Link
+                            href={`/projects/${project.id}`}
+                            onClick={() => proceduralAudio.tick()}
+                            className="text-base sm:text-lg font-heading font-bold text-[#F1F5F9] group-hover:text-[#39D0BD] transition-colors block"
+                          >
+                            {project.name}
+                          </Link>
+                          <p className="text-xs text-[#91A1B5] mt-1.5 line-clamp-2 leading-relaxed font-sans">
+                            {project.tagline}
+                          </p>
+                        </div>
+
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {project.techStack.slice(0, 3).map((t, i) => (
+                            <span
+                              key={i}
+                              className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#132238] text-[#91A1B5] border border-[rgba(145,161,181,0.14)]"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="pt-4 mt-5 border-t border-[rgba(145,161,181,0.12)] flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-mono text-[#708198] tabular-nums">
+                          {project.timeline}
+                        </span>
+                        <div className="flex items-center gap-1.5">
+                          {project.links.playStore && (
+                            <a
+                              href={project.links.playStore}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-2 rounded-lg bg-[#132238] text-[#39D0BD] hover:bg-[#39D0BD]/20 transition-colors"
+                              title="View on Google Play"
+                              aria-label={`${project.name} on Google Play`}
+                            >
+                              <Play className="w-3.5 h-3.5 fill-current" />
+                            </a>
+                          )}
+                          {project.links.demo && (
+                            <a
+                              href={project.links.demo}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-2 rounded-lg bg-[#132238] text-[#65CFE5] hover:bg-[#65CFE5]/20 transition-colors"
+                              title="Visit Live Website"
+                              aria-label={`${project.name} live website`}
+                            >
+                              <Radio className="w-3.5 h-3.5" />
+                            </a>
+                          )}
+                          {project.links.github && (
+                            <a
+                              href={project.links.github}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-2 rounded-lg bg-[#132238] text-[#91A1B5] hover:text-[#F1F5F9] transition-colors"
+                              title="Source Code"
+                              aria-label={`${project.name} GitHub repository`}
+                            >
+                              <Github className="w-3.5 h-3.5" />
+                            </a>
+                          )}
+                          <Link
+                            href={`/projects/${project.id}`}
+                            onClick={() => proceduralAudio.tick()}
+                            className="p-2 rounded-lg bg-[#132238] text-[#91A1B5] hover:text-[#39D0BD] transition-colors"
+                            title="Architecture & Case Study"
+                            aria-label={`${project.name} case study`}
+                          >
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                          </Link>
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </motion.div>
+            ) : (
+              <motion.div
+                key="projects-list"
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+                transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.22 }}
+                className="flex flex-col divide-y divide-[rgba(145,161,181,0.12)] rounded-2xl border border-[rgba(145,161,181,0.16)] bg-[#0C1524] overflow-hidden"
+              >
+                {filtered.map((project) => (
+                  <div
+                    key={project.id}
+                    className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#132238]/60 transition-colors"
+                  >
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <div className="w-10 h-10 rounded-xl bg-[#070C15] border border-[rgba(145,161,181,0.18)] p-1.5 flex-shrink-0 flex items-center justify-center">
                         <Image
                           src={project.icon}
                           alt={project.name}
-                          width={40}
-                          height={40}
+                          width={32}
+                          height={32}
                           className="w-full h-full object-contain"
                         />
                       </div>
-                      <span
-                        className={`text-[10px] font-mono px-2.5 py-0.5 rounded-full border ${
-                          hasPlayStore
-                            ? "bg-accent-android/10 text-accent-android border-accent-android/30"
-                            : hasLiveDemo
-                            ? "bg-accent-cyan/10 text-accent-cyan border-accent-cyan/30"
-                            : "bg-white/5 text-typography-muted border-white/10"
-                        }`}
-                      >
-                        {project.badge}
-                      </span>
-                    </div>
-
-                    <div>
-                      <Link
-                        href={`/projects/${project.id}`}
-                        onClick={() => proceduralAudio.tick()}
-                        className="text-lg font-heading font-bold text-typography-primary hover:text-accent-android transition-colors block"
-                      >
-                        {project.name}
-                      </Link>
-                      <p className="text-xs text-typography-secondary mt-1.5 line-clamp-2 leading-relaxed">
-                        {project.tagline}
-                      </p>
-                    </div>
-
-                    {hasPlayStore && project.heroImage && (
-                      <div className="relative mt-1 h-28 w-full rounded-xl overflow-hidden border border-white/10 bg-[#07080D]">
-                        <Image
-                          src={project.heroImage}
-                          alt={`${project.name} Screenshot`}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 33vw"
-                          className="object-cover object-top opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                        <span className="absolute bottom-1.5 left-2 text-[9px] font-mono text-typography-secondary">
-                          Live Release Screen
-                        </span>
-                      </div>
-                    )}
-
-                    <div className="flex flex-wrap gap-1 pt-2">
-                      {project.techStack.slice(0, 3).map((t, i) => (
-                        <span
-                          key={i}
-                          className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white/5 text-typography-muted border border-white/5"
+                      <div className="min-w-0">
+                        <Link
+                          href={`/projects/${project.id}`}
+                          onClick={() => proceduralAudio.tick()}
+                          className="font-heading font-bold text-sm text-[#F1F5F9] hover:text-[#39D0BD] transition-colors block truncate"
                         >
-                          {t}
-                        </span>
-                      ))}
+                          {project.name}
+                        </Link>
+                        <p className="text-xs text-[#91A1B5] line-clamp-1 font-sans">
+                          {project.tagline}
+                        </p>
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="pt-6 mt-6 border-t border-white/10 flex items-center justify-between">
-                    <span className="text-[11px] font-mono text-typography-muted">
-                      {project.timeline}
-                    </span>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-3 self-end sm:self-center flex-shrink-0">
+                      <span className="text-xs font-mono text-[#708198] tabular-nums">
+                        {project.timeline}
+                      </span>
                       {project.links.playStore && (
                         <a
                           href={project.links.playStore}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-1.5 text-accent-android hover:brightness-125 transition-all"
-                          title="View on Google Play"
+                          className="p-2 rounded-lg bg-[#132238] text-[#39D0BD] hover:bg-[#39D0BD]/20 transition-colors"
+                          title="Google Play"
                         >
                           <Play className="w-3.5 h-3.5 fill-current" />
                         </a>
@@ -279,106 +398,25 @@ export default function ProjectsPage() {
                           href={project.links.demo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-1.5 text-accent-cyan hover:brightness-125 transition-all"
+                          className="p-2 rounded-lg bg-[#132238] text-[#65CFE5] hover:bg-[#65CFE5]/20 transition-colors"
                           title="Visit Live Website"
                         >
                           <Radio className="w-3.5 h-3.5" />
                         </a>
                       )}
-                      {project.links.github && (
-                        <a
-                          href={project.links.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="p-1.5 text-typography-muted hover:text-white transition-colors"
-                          title="Source Code"
-                        >
-                          <Github className="w-3.5 h-3.5" />
-                        </a>
-                      )}
                       <Link
                         href={`/projects/${project.id}`}
                         onClick={() => proceduralAudio.tick()}
-                        className="p-1.5 text-typography-muted hover:text-accent-android transition-colors"
-                        title="Architecture & Case Study"
+                        className="p-2 rounded-lg border border-[rgba(145,161,181,0.18)] hover:border-[#39D0BD] text-[#91A1B5] hover:text-[#39D0BD] transition-colors"
                       >
-                        <ArrowUpRight className="w-3.5 h-3.5" />
+                        <ArrowUpRight className="w-4 h-4" />
                       </Link>
                     </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-          /* List View */
-          <div className="flex flex-col divide-y divide-white/10 rounded-3xl border border-white/10 bg-[#0E1118]/85 backdrop-blur-md overflow-hidden">
-            {filtered.map((project) => (
-              <div
-                key={project.id}
-                className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/[0.04] transition-colors"
-              >
-                <div className="flex items-center gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-surface-elevated/80 border border-white/10 p-1.5 flex-shrink-0 flex items-center justify-center">
-                    <Image
-                      src={project.icon}
-                      alt={project.name}
-                      width={32}
-                      height={32}
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                  <div>
-                    <Link
-                      href={`/projects/${project.id}`}
-                      onClick={() => proceduralAudio.tick()}
-                      className="font-heading font-bold text-sm text-typography-primary hover:text-accent-android transition-colors block"
-                    >
-                      {project.name}
-                    </Link>
-                    <p className="text-xs text-typography-secondary line-clamp-1">
-                      {project.tagline}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-4 self-end sm:self-center">
-                  <span className="text-xs font-mono text-typography-muted">
-                    {project.timeline}
-                  </span>
-                  {project.links.playStore && (
-                    <a
-                      href={project.links.playStore}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-1.5 text-accent-android hover:brightness-125 transition-all"
-                      title="Google Play"
-                    >
-                      <Play className="w-3.5 h-3.5 fill-current" />
-                    </a>
-                  )}
-                  {project.links.demo && (
-                    <a
-                      href={project.links.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-1.5 text-accent-cyan hover:brightness-125 transition-all"
-                      title="Visit Live Website"
-                    >
-                      <Radio className="w-3.5 h-3.5" />
-                    </a>
-                  )}
-                  <Link
-                    href={`/projects/${project.id}`}
-                    onClick={() => proceduralAudio.tick()}
-                    className="p-1.5 rounded-lg border border-white/10 hover:border-accent-android text-typography-secondary hover:text-accent-android transition-colors"
-                  >
-                    <ArrowUpRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
         )}
       </main>
 

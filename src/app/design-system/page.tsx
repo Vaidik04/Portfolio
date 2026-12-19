@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Sparkles, Terminal, Layers } from "lucide-react";
+import { Sparkles, Terminal, Layers, ShieldCheck, Cpu } from "lucide-react";
 import {
   Accordion,
   Badge,
@@ -11,10 +11,16 @@ import {
   Dialog,
   FieldWrapper,
   Input,
+  MetricCard,
+  ProgressBar,
+  Reveal,
   SearchInput,
+  Switch,
   Tabs,
   Textarea,
+  Timeline,
   Tooltip,
+  toast,
 } from "@/components/ds";
 
 const SWATCHES = [
@@ -30,45 +36,51 @@ const SWATCHES = [
 ];
 
 export default function DesignSystemPage() {
-  const [tab, setTab] = useState<"buttons" | "inputs" | "overlays">("buttons");
+  const [tab, setTab] = useState<"buttons" | "inputs" | "overlays" | "motion">("buttons");
   const [search, setSearch] = useState("Room WAL");
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [offlineEnabled, setOfflineEnabled] = useState(true);
+  const [progress, setProgress] = useState(72);
 
   return (
     <main className="min-h-screen pt-24 pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-12">
-      <header className="space-y-3 border-b border-[rgba(145,161,181,0.16)] pb-6">
-        <Badge status="live">
-          Internal Component Laboratory · VaidikTech DS
-        </Badge>
-        <h1 className="swiss-heading font-heading font-bold text-[#F1F5F9]">
-          Design System &amp; Component States
-        </h1>
-        <p className="text-sm font-sans text-[#91A1B5] max-w-2xl">
-          Canonical UI primitives, semantic tokens, and interactive states powering the Engineering Atlas portfolio.
-        </p>
-      </header>
+      <Reveal>
+        <header className="space-y-3 border-b border-[rgba(145,161,181,0.16)] pb-6">
+          <Badge status="live">
+            Internal Component Laboratory · VaidikTech DS
+          </Badge>
+          <h1 className="swiss-heading font-heading font-bold text-[#F1F5F9]">
+            Design System &amp; Component States
+          </h1>
+          <p className="text-sm font-sans text-[#91A1B5] max-w-2xl">
+            Canonical UI primitives, semantic tokens, and GPU-composited Framer Motion components powering the Engineering Atlas portfolio.
+          </p>
+        </header>
+      </Reveal>
 
       {/* Color Tokens */}
-      <section className="space-y-4">
-        <h2 className="text-lg font-heading font-bold text-[#F1F5F9]">01 // Color Tokens</h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-          {SWATCHES.map((s) => (
-            <div
-              key={s.name}
-              className="rounded-xl border border-[rgba(145,161,181,0.16)] bg-[#0C1524] p-3 flex items-center gap-3"
-            >
-              <span
-                className="w-8 h-8 rounded-lg border border-white/15 shrink-0"
-                style={{ backgroundColor: s.hex }}
-              />
-              <div className="min-w-0">
-                <div className="text-xs font-sans font-semibold text-[#F1F5F9] truncate">{s.name}</div>
-                <div className="text-[11px] font-mono text-[#708198]">{s.hex}</div>
+      <Reveal delay={0.05}>
+        <section className="space-y-4">
+          <h2 className="text-lg font-heading font-bold text-[#F1F5F9]">01 // Color Tokens</h2>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+            {SWATCHES.map((s) => (
+              <div
+                key={s.name}
+                className="rounded-xl border border-[rgba(145,161,181,0.16)] bg-[#0C1524] p-3 flex items-center gap-3"
+              >
+                <span
+                  className="w-8 h-8 rounded-lg border border-white/15 shrink-0"
+                  style={{ backgroundColor: s.hex }}
+                />
+                <div className="min-w-0">
+                  <div className="text-xs font-sans font-semibold text-[#F1F5F9] truncate">{s.name}</div>
+                  <div className="text-[11px] font-mono text-[#708198]">{s.hex}</div>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
+      </Reveal>
 
       {/* Interactive Tabs Showcase */}
       <section className="space-y-6">
@@ -82,6 +94,7 @@ export default function DesignSystemPage() {
               { id: "buttons", label: "Buttons & Badges" },
               { id: "inputs", label: "Inputs & Fields" },
               { id: "overlays", label: "Dialogs & Disclosure" },
+              { id: "motion", label: "Motion & Data" },
             ]}
           />
         </div>
@@ -89,7 +102,11 @@ export default function DesignSystemPage() {
         {tab === "buttons" && (
           <Card variant="elevated" className="p-6 space-y-6">
             <div className="flex flex-wrap items-center gap-3">
-              <Button variant="primary" leadingIcon={<Sparkles className="w-4 h-4" />}>
+              <Button
+                variant="primary"
+                leadingIcon={<Sparkles className="w-4 h-4" />}
+                onClick={() => toast.success("Primary action triggered", "Design System Toaster")}
+              >
                 Primary Action
               </Button>
               <Button variant="secondary" leadingIcon={<Terminal className="w-4 h-4" />}>
@@ -189,6 +206,82 @@ export default function DesignSystemPage() {
                 Verified accessible dialog primitive rendering on both desktop modals and mobile bottom sheets.
               </p>
             </Dialog>
+          </div>
+        )}
+
+        {tab === "motion" && (
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <MetricCard
+                label="Drift Guarantee"
+                value="0 paise"
+                helper="Verified across 10k ops"
+                accentColor="#39D0BD"
+                icon={<ShieldCheck className="w-4 h-4" />}
+              />
+              <MetricCard
+                label="Published Apps"
+                value="3"
+                helper="Girvi · JewelBill · AdvoKosh"
+                accentColor="#F0A35D"
+                icon={<Sparkles className="w-4 h-4" />}
+              />
+              <MetricCard
+                label="Thermal Print"
+                value="240 ms"
+                helper="Simulated benchmark"
+                accentColor="#65CFE5"
+                icon={<Cpu className="w-4 h-4" />}
+              />
+            </div>
+
+            <Card variant="elevated" className="p-6 space-y-5">
+              <Switch
+                checked={offlineEnabled}
+                onChange={setOfflineEnabled}
+                label="Air-Gapped Offline Mode"
+                description="Tactile spring toggle with keyboard & screen-reader switch semantics."
+                stateLabels={["OFF", "ACTIVE"]}
+              />
+
+              <div className="space-y-3">
+                <ProgressBar
+                  value={progress}
+                  max={100}
+                  label="Animated Progress Primitive"
+                  valueText={`${progress}%`}
+                  accentColor="#39D0BD"
+                />
+                <div className="flex flex-wrap gap-2">
+                  {[25, 50, 72, 100].map((v) => (
+                    <Button key={v} variant="outline" size="xs" onClick={() => setProgress(v)}>
+                      {v}%
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            </Card>
+
+            <Timeline
+              items={[
+                {
+                  id: "tl-1",
+                  title: "Spring UI Primitives",
+                  meta: "Phase 01 · Design System",
+                  accentColor: "#39D0BD",
+                  badge: <Badge status="verified">VERIFIED</Badge>,
+                  description: "Added Switch, MetricCard, ProgressBar, Timeline, and MotionReveal primitives.",
+                },
+                {
+                  id: "tl-2",
+                  title: "Global Reduced Motion",
+                  meta: "Phase 02 · Accessibility",
+                  accentColor: "#65CFE5",
+                  badge: <Badge status="published">ACTIVE</Badge>,
+                  description: "Wrapped RootLayout in MotionConfig reducedMotion='user' for seamless accessibility.",
+                },
+              ]}
+            />
           </div>
         )}
       </section>

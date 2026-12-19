@@ -6,6 +6,7 @@ import { ArrowUp, ArrowUpRight, Command, Terminal } from "lucide-react";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { useWorldStore } from "@/store/useWorldStore";
 import { PROJECTS } from "@/data/projects";
+import { Kbd } from "@/components/ds/Kbd";
 
 export const FooterSection: React.FC = () => {
   const { setPaletteOpen, openTerminal } = useWorldStore();
@@ -81,10 +82,11 @@ export const FooterSection: React.FC = () => {
                 proceduralAudio.tick();
                 setPaletteOpen(true);
               }}
-              className="px-3 py-1.5 rounded-lg border border-[rgba(145,161,181,0.18)] hover:border-[#39D0BD]/50 bg-[#0C1524] text-[#91A1B5] hover:text-[#F1F5F9] transition-colors inline-flex items-center gap-1.5 cursor-pointer text-[11px]"
+              className="px-3 py-1.5 rounded-lg border border-[rgba(145,161,181,0.18)] hover:border-[#39D0BD]/50 bg-[#0C1524] text-[#91A1B5] hover:text-[#F1F5F9] transition-colors inline-flex items-center gap-2 cursor-pointer text-[11px]"
             >
               <Command className="w-3 h-3 text-[#39D0BD]" />
-              <span>Palette (⌘K)</span>
+              <span>Palette</span>
+              <Kbd>⌘K</Kbd>
             </button>
             <button
               type="button"
@@ -92,10 +94,11 @@ export const FooterSection: React.FC = () => {
                 proceduralAudio.tick();
                 openTerminal();
               }}
-              className="px-3 py-1.5 rounded-lg border border-[rgba(145,161,181,0.18)] hover:border-[#65CFE5]/50 bg-[#0C1524] text-[#91A1B5] hover:text-[#65CFE5] transition-colors inline-flex items-center gap-1.5 cursor-pointer text-[11px]"
+              className="px-3 py-1.5 rounded-lg border border-[rgba(145,161,181,0.18)] hover:border-[#65CFE5]/50 bg-[#0C1524] text-[#91A1B5] hover:text-[#65CFE5] transition-colors inline-flex items-center gap-2 cursor-pointer text-[11px]"
             >
               <Terminal className="w-3 h-3" />
-              <span>CLI (`)</span>
+              <span>CLI</span>
+              <Kbd>`</Kbd>
             </button>
           </div>
 
