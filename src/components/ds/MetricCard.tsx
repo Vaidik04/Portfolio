@@ -3,10 +3,14 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { RollingNumber } from "./RollingNumber";
 
 export interface MetricCardProps {
   label: string;
   value: string | number;
+  numericValue?: number;
+  prefix?: string;
+  suffix?: string;
   helper?: string;
   accentColor?: string;
   icon?: React.ReactNode;
@@ -16,6 +20,9 @@ export interface MetricCardProps {
 export const MetricCard: React.FC<MetricCardProps> = ({
   label,
   value,
+  numericValue,
+  prefix,
+  suffix,
   helper,
   accentColor = "#39D0BD",
   icon,
@@ -55,7 +62,11 @@ export const MetricCard: React.FC<MetricCardProps> = ({
         )}
       </div>
       <div className="mt-2 text-2xl sm:text-3xl font-heading font-bold text-[#F1F5F9] tabular-nums tracking-tight">
-        {value}
+        {typeof numericValue === "number" ? (
+          <RollingNumber value={numericValue} prefix={prefix} suffix={suffix} />
+        ) : (
+          value
+        )}
       </div>
       {helper && (
         <div className="mt-1 text-[11px] font-sans text-[#708198] truncate">

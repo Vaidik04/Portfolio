@@ -117,6 +117,7 @@ export default function ProjectsPage() {
           <MetricCard
             label="Canonical Builds"
             value={PROJECTS.length}
+            numericValue={PROJECTS.length}
             helper="Documented in registry"
             accentColor="#39D0BD"
             icon={<Layers className="w-4 h-4" />}
@@ -124,6 +125,7 @@ export default function ProjectsPage() {
           <MetricCard
             label="Google Play"
             value={playStoreCount}
+            numericValue={playStoreCount}
             helper="Published Android apps"
             accentColor="#F0A35D"
             icon={<Play className="w-4 h-4 fill-current" />}
@@ -131,6 +133,7 @@ export default function ProjectsPage() {
           <MetricCard
             label="Live Web"
             value={liveWebCount}
+            numericValue={liveWebCount}
             helper="Deployed web platforms"
             accentColor="#65CFE5"
             icon={<Radio className="w-4 h-4" />}
@@ -138,6 +141,7 @@ export default function ProjectsPage() {
           <MetricCard
             label="Edge AI & ML"
             value={aiCount}
+            numericValue={aiCount}
             helper="Vision & inference builds"
             accentColor="#79A9ED"
             icon={<Cpu className="w-4 h-4" />}

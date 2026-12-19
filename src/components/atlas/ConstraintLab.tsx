@@ -7,6 +7,8 @@ import { Card } from "@/components/ds/Card";
 import { Badge } from "@/components/ds/Badge";
 import { Switch } from "@/components/ds/Switch";
 import { ProgressBar } from "@/components/ds/ProgressBar";
+import { SpringSlider } from "@/components/ds/SpringSlider";
+import { RollingNumber } from "@/components/ds/RollingNumber";
 
 export const ConstraintLab: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
@@ -117,52 +119,37 @@ export const ConstraintLab: React.FC = () => {
             <Badge status="simulated">SIMULATED</Badge>
           </div>
 
-          <div className="space-y-3 text-xs font-mono">
-            <label className="block">
-              <div className="flex justify-between text-[#91A1B5] mb-1">
-                <span>Principal (₹)</span>
-                <span className="text-[#F1F5F9] tabular-nums">₹{principalInr.toLocaleString("en-IN")}</span>
-              </div>
-              <input
-                type="range"
-                min={5000}
-                max={200000}
-                step={5000}
-                value={principalInr}
-                onChange={(e) => setPrincipalInr(Number(e.target.value))}
-                className="w-full accent-[#F0A35D] cursor-pointer"
-              />
-            </label>
-            <label className="block">
-              <div className="flex justify-between text-[#91A1B5] mb-1">
-                <span>Monthly Rate (%)</span>
-                <span className="text-[#F1F5F9] tabular-nums">{rateMonthlyPct.toFixed(1)}%</span>
-              </div>
-              <input
-                type="range"
-                min={0.5}
-                max={5}
-                step={0.5}
-                value={rateMonthlyPct}
-                onChange={(e) => setRateMonthlyPct(Number(e.target.value))}
-                className="w-full accent-[#F0A35D] cursor-pointer"
-              />
-            </label>
-            <label className="block">
-              <div className="flex justify-between text-[#91A1B5] mb-1">
-                <span>Duration (Months)</span>
-                <span className="text-[#F1F5F9] tabular-nums">{months} mo</span>
-              </div>
-              <input
-                type="range"
-                min={1}
-                max={24}
-                step={1}
-                value={months}
-                onChange={(e) => setMonths(Number(e.target.value))}
-                className="w-full accent-[#F0A35D] cursor-pointer"
-              />
-            </label>
+          <div className="space-y-3">
+            <SpringSlider
+              label="Principal (₹)"
+              value={principalInr}
+              min={5000}
+              max={200000}
+              step={5000}
+              onChange={setPrincipalInr}
+              formatValue={(v) => `₹${v.toLocaleString("en-IN")}`}
+              accentColor="#F0A35D"
+            />
+            <SpringSlider
+              label="Monthly Rate (%)"
+              value={rateMonthlyPct}
+              min={0.5}
+              max={5}
+              step={0.5}
+              onChange={setRateMonthlyPct}
+              formatValue={(v) => `${v.toFixed(1)}%`}
+              accentColor="#F0A35D"
+            />
+            <SpringSlider
+              label="Duration (Months)"
+              value={months}
+              min={1}
+              max={24}
+              step={1}
+              onChange={setMonths}
+              formatValue={(v) => `${v} mo`}
+              accentColor="#F0A35D"
+            />
           </div>
 
           <ProgressBar
@@ -201,51 +188,37 @@ export const ConstraintLab: React.FC = () => {
             <Badge status="simulated">SIMULATED</Badge>
           </div>
 
-          <div className="space-y-3 text-xs font-mono">
-            <label className="block">
-              <div className="flex justify-between text-[#91A1B5] mb-1">
-                <span>Nearby Peers</span>
-                <span className="text-[#F1F5F9] tabular-nums">{peers} devices</span>
-              </div>
-              <input
-                type="range"
-                min={1}
-                max={8}
-                value={peers}
-                onChange={(e) => setPeers(Number(e.target.value))}
-                className="w-full accent-[#65CFE5] cursor-pointer"
-              />
-            </label>
-            <label className="block">
-              <div className="flex justify-between text-[#91A1B5] mb-1">
-                <span>OCR Job Batch</span>
-                <span className="text-[#F1F5F9] tabular-nums">{tasks} tasks</span>
-              </div>
-              <input
-                type="range"
-                min={2}
-                max={32}
-                step={2}
-                value={tasks}
-                onChange={(e) => setTasks(Number(e.target.value))}
-                className="w-full accent-[#65CFE5] cursor-pointer"
-              />
-            </label>
-            <label className="block">
-              <div className="flex justify-between text-[#91A1B5] mb-1">
-                <span>Simulated Link Latency</span>
-                <span className="text-[#F1F5F9] tabular-nums">{latencyMs} ms</span>
-              </div>
-              <input
-                type="range"
-                min={10}
-                max={120}
-                step={5}
-                value={latencyMs}
-                onChange={(e) => setLatencyMs(Number(e.target.value))}
-                className="w-full accent-[#65CFE5] cursor-pointer"
-              />
-            </label>
+          <div className="space-y-3">
+            <SpringSlider
+              label="Nearby Peers"
+              value={peers}
+              min={1}
+              max={8}
+              step={1}
+              onChange={setPeers}
+              formatValue={(v) => `${v} devices`}
+              accentColor="#65CFE5"
+            />
+            <SpringSlider
+              label="OCR Job Batch"
+              value={tasks}
+              min={2}
+              max={32}
+              step={2}
+              onChange={setTasks}
+              formatValue={(v) => `${v} tasks`}
+              accentColor="#65CFE5"
+            />
+            <SpringSlider
+              label="Simulated Link Latency"
+              value={latencyMs}
+              min={10}
+              max={120}
+              step={5}
+              onChange={setLatencyMs}
+              formatValue={(v) => `${v} ms`}
+              accentColor="#65CFE5"
+            />
           </div>
 
           <ProgressBar
@@ -263,7 +236,7 @@ export const ConstraintLab: React.FC = () => {
             </div>
             <div className="flex justify-between text-[#65CFE5]">
               <span>Est. Model Wave:</span>
-              <span>{estWaveMs} ms (simulated)</span>
+              <span><RollingNumber value={estWaveMs} suffix=" ms (simulated)" /></span>
             </div>
             <div className="text-[10px] text-[#687B92] pt-1 flex items-center gap-1.5">
               <Database className="w-3 h-3 flex-shrink-0" aria-hidden="true" />

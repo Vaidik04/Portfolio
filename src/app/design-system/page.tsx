@@ -8,13 +8,16 @@ import {
   Button,
   Card,
   CodeBlock,
+  CommandDock,
   Dialog,
   FieldWrapper,
   Input,
   MetricCard,
   ProgressBar,
   Reveal,
+  RollingNumber,
   SearchInput,
+  SpringSlider,
   Switch,
   Tabs,
   Textarea,
@@ -222,6 +225,7 @@ export default function DesignSystemPage() {
               <MetricCard
                 label="Published Apps"
                 value="3"
+                numericValue={3}
                 helper="Girvi · JewelBill · AdvoKosh"
                 accentColor="#F0A35D"
                 icon={<Sparkles className="w-4 h-4" />}
@@ -229,6 +233,8 @@ export default function DesignSystemPage() {
               <MetricCard
                 label="Thermal Print"
                 value="240 ms"
+                numericValue={240}
+                suffix=" ms"
                 helper="Simulated benchmark"
                 accentColor="#65CFE5"
                 icon={<Cpu className="w-4 h-4" />}
@@ -244,6 +250,17 @@ export default function DesignSystemPage() {
                 stateLabels={["OFF", "ACTIVE"]}
               />
 
+              <SpringSlider
+                label="Spring Slider · Target Progress"
+                value={progress}
+                min={0}
+                max={100}
+                step={1}
+                onChange={setProgress}
+                formatValue={(v) => `${v}%`}
+                accentColor="#39D0BD"
+              />
+
               <div className="space-y-3">
                 <ProgressBar
                   value={progress}
@@ -252,13 +269,33 @@ export default function DesignSystemPage() {
                   valueText={`${progress}%`}
                   accentColor="#39D0BD"
                 />
-                <div className="flex flex-wrap gap-2">
-                  {[25, 50, 72, 100].map((v) => (
-                    <Button key={v} variant="outline" size="xs" onClick={() => setProgress(v)}>
-                      {v}%
-                    </Button>
-                  ))}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap gap-2">
+                    {[25, 50, 72, 100].map((v) => (
+                      <Button key={v} variant="outline" size="xs" onClick={() => setProgress(v)}>
+                        {v}%
+                      </Button>
+                    ))}
+                  </div>
+                  <div className="font-heading text-xl font-bold text-[#39D0BD]">
+                    <RollingNumber value={progress} suffix="%" />
+                  </div>
                 </div>
+              </div>
+
+              <div className="pt-4 border-t border-[rgba(145,161,181,0.14)] flex flex-col items-start gap-2.5">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#91A1B5]">
+                  Magnifying Command Dock
+                </span>
+                <CommandDock
+                  items={[
+                    { id: "spark", label: "Overview", icon: <Sparkles className="w-4 h-4" />, active: true, onClick: () => toast.info("Overview selected") },
+                    { id: "layers", label: "Stack", icon: <Layers className="w-4 h-4" />, onClick: () => toast.info("Stack selected") },
+                    { id: "shield", label: "Security", icon: <ShieldCheck className="w-4 h-4" />, onClick: () => toast.info("Security selected") },
+                    { id: "cli", label: "Terminal", icon: <Terminal className="w-4 h-4" />, onClick: () => toast.info("Terminal selected") },
+                    { id: "cpu", label: "Benchmarks", icon: <Cpu className="w-4 h-4" />, onClick: () => toast.info("Benchmarks selected") },
+                  ]}
+                />
               </div>
             </Card>
 
