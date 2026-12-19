@@ -11,6 +11,7 @@ import { Navbar } from "@/components/navbar/Navbar";
 import { HeroSection } from "@/sections/HeroSection";
 import { SelectedWorksSection } from "@/sections/SelectedWorksSection";
 import { FooterSection } from "@/sections/FooterSection";
+import { SignalFlowStrip } from "@/components/graphics/SignalFlowStrip";
 import ClickSpark from "@/components/reactbits/ClickSpark";
 
 import { useWorldStore } from "@/store/useWorldStore";
@@ -94,6 +95,7 @@ export default function Home() {
       >
         <main className="relative z-10 flex flex-col min-h-screen pointer-events-auto w-full max-w-full overflow-x-clip">
           <HeroSection />
+          <SignalFlowStrip />
           <SelectedWorksSection />
           <FooterSection />
         </main>

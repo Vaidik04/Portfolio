@@ -59,7 +59,7 @@ export const Toaster: React.FC = () => {
     <div
       aria-live="polite"
       aria-label="Notifications"
-      className="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 lg:left-auto lg:right-6 lg:translate-x-0 z-[150] flex flex-col gap-2 w-[calc(100vw-2rem)] max-w-sm pointer-events-none"
+      className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 lg:left-auto lg:right-6 lg:translate-x-0 z-[150] flex flex-col gap-2 w-[calc(100vw-2rem)] max-w-sm pointer-events-none"
     >
       <AnimatePresence>
         {toasts.map((t) => (

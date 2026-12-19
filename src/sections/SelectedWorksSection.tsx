@@ -172,13 +172,23 @@ export const SelectedWorksSection: React.FC = () => {
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-35"
+                className="pointer-events-none absolute inset-0 opacity-30"
                 style={{
                   background: `radial-gradient(circle at 50% 35%, ${app.spotlight}, transparent 70%)`,
                 }}
               />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-2.5 left-2.5 w-2.5 h-2.5 border-t border-l opacity-60 group-hover/shot:opacity-100 transition-opacity"
+                style={{ borderColor: app.accent }}
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-2.5 right-2.5 w-2.5 h-2.5 border-t border-r opacity-60 group-hover/shot:opacity-100 transition-opacity"
+                style={{ borderColor: app.accent }}
+              />
               <div className="relative pt-4 pb-2 px-4 flex justify-center">
-                <div className="relative w-[142px] sm:w-[152px] aspect-[9/17] rounded-2xl overflow-hidden border border-white/15 bg-[#0C1524] shadow-[0_14px_34px_rgba(0,0,0,0.65)] transition-transform duration-300 group-hover/shot:scale-[1.03]">
+                <div className="relative w-[142px] sm:w-[152px] aspect-[9/17] rounded-2xl overflow-hidden border border-white/15 bg-[#0C1524] shadow-[0_14px_34px_rgba(0,0,0,0.65)] transition-transform duration-300 group-hover/shot:scale-[1.03] group-hover/shot:-translate-y-0.5">
                   <Image
                     src={app.screen}
                     alt={`${app.name} ${app.screenLabel}`}

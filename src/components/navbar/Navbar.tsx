@@ -291,10 +291,10 @@ export const Navbar: React.FC = () => {
         )}
       </header>
 
-      {/* Mobile Floating Bottom Dock (Phones & Tablets < lg) */}
+      {/* Mobile Floating Bottom Dock (Phones < md only so it never overlaps tablet content) */}
       <nav
         aria-label="Mobile quick dock"
-        className="lg:hidden fixed bottom-[calc(0.65rem+env(safe-area-inset-bottom))] inset-x-3 z-40 max-w-md mx-auto pointer-events-auto"
+        className="md:hidden fixed bottom-[calc(0.65rem+env(safe-area-inset-bottom))] inset-x-3 z-40 max-w-md mx-auto pointer-events-auto"
       >
         <div className="grid grid-cols-5 items-center p-1.5 rounded-2xl bg-[#0C1524]/92 backdrop-blur-xl border border-[rgba(145,161,181,0.22)] shadow-[0_16px_44px_rgba(0,0,0,0.75)]">
           {MOBILE_DOCK_ITEMS.map((item) => {

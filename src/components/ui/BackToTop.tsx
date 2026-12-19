@@ -55,7 +55,7 @@ export const BackToTop: React.FC = () => {
           }
           aria-label="Scroll back to top"
           title="Back to top"
-          className="fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-40 w-11 h-11 rounded-full bg-[#0C1524]/92 backdrop-blur-xl border border-[rgba(145,161,181,0.24)] hover:border-[#39D0BD]/60 shadow-[0_10px_30px_rgba(0,0,0,0.6)] flex items-center justify-center text-[#F1F5F9] cursor-pointer"
+          className="fixed bottom-20 md:bottom-6 right-4 lg:right-6 z-40 w-11 h-11 rounded-full bg-[#0C1524]/92 backdrop-blur-xl border border-[rgba(145,161,181,0.24)] hover:border-[#39D0BD]/60 shadow-[0_10px_30px_rgba(0,0,0,0.6)] flex items-center justify-center text-[#F1F5F9] cursor-pointer"
         >
           <svg
             aria-hidden="true"

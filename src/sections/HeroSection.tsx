@@ -12,6 +12,7 @@ import { toast } from "@/components/ds/Toast";
 import TiltedCard from "@/components/reactbits/TiltedCard";
 import DotGrid from "@/components/reactbits/DotGrid";
 import StarBorder from "@/components/reactbits/StarBorder";
+import { SystemsSchematic } from "@/components/graphics/SystemsSchematic";
 
 const IDENTITY_TRAITS = ["Curious", "First Principles", "Patient", "Independent"];
 const FOCUS_TOPICS = ["Systems", "Applied AI", "Offline-First Android", "First Principles"];
@@ -90,14 +91,14 @@ export const HeroSection: React.FC = () => {
         const y = ((e.clientY - rect.top) / rect.height) * 100;
         spotlightRef.current.style.background = `radial-gradient(520px circle at ${x}% ${y}%, rgba(57, 208, 189, 0.05), transparent 65%)`;
       }}
-      className="relative md:min-h-[100dvh] flex flex-col justify-between pt-20 sm:pt-24 pb-8 md:pb-7 px-4 sm:px-6 lg:px-8 max-w-7xl 2xl:max-w-[1440px] mx-auto w-full z-10 pointer-events-auto"
+      className="relative md:min-h-[100dvh] flex flex-col justify-between pt-20 sm:pt-24 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-7 px-4 sm:px-6 lg:px-8 max-w-7xl 2xl:max-w-[1440px] mx-auto w-full z-10 pointer-events-auto"
     >
       {/* Volumetric WebGL Aurora + Interactive DotGrid + Coordinate Backdrop */}
       <div
         aria-hidden="true"
         className="hero-coord-grid pointer-events-none absolute inset-0 z-0"
       />
-      {/* Clean architectural backdrop (no heavy blur blobs on mobile) */}
+      {/* Clean architectural backdrop + Custom Animated SVG Systems Schematic */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
@@ -106,6 +107,7 @@ export const HeroSection: React.FC = () => {
             "linear-gradient(180deg, rgba(19, 34, 56, 0.32) 0%, rgba(7, 12, 21, 0) 60%)",
         }}
       />
+      <SystemsSchematic />
       {!shouldReduceMotion && (
         <div
           aria-hidden="true"
