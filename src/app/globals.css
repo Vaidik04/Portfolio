@@ -63,6 +63,11 @@ body {
   min-width: 0;
 }
 
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
 ::selection {
   background-color: var(--accent);
   color: var(--accent-on);

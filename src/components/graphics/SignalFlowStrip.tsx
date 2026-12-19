@@ -114,9 +114,9 @@ export const SignalFlowStrip: React.FC = () => {
           </div>
         </div>
 
-        {/* Interactive 5-Node Signal Pipeline (Responsive Grid, Zero Scroll Trap) */}
+        {/* Interactive 5-Node Signal Pipeline (2+2+1 Full Bento on Phones, 5-Col on Desktop) */}
         <div className="relative grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
-          {STAGES.map((stage) => {
+          {STAGES.map((stage, idx) => {
             const Icon = stage.icon;
             const isActive = stage.id === active.id;
             return (
@@ -124,7 +124,9 @@ export const SignalFlowStrip: React.FC = () => {
                 key={stage.id}
                 type="button"
                 onClick={() => setActiveId(stage.id)}
-                className={`relative p-3 rounded-xl border text-left transition-colors cursor-pointer overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#39D0BD] ${
+                className={`relative p-3 rounded-xl border text-left transition-colors cursor-pointer overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#39D0BD] active:scale-[0.98] ${
+                  idx === 4 ? "col-span-2 sm:col-span-1" : ""
+                } ${
                   isActive
                     ? "border-transparent text-[#F1F5F9]"
                     : "bg-[#070C15] border-[rgba(145,161,181,0.14)] text-[#91A1B5] hover:border-[rgba(145,161,181,0.34)] hover:text-[#F1F5F9]"

@@ -91,7 +91,7 @@ export const HeroSection: React.FC = () => {
         const y = ((e.clientY - rect.top) / rect.height) * 100;
         spotlightRef.current.style.background = `radial-gradient(520px circle at ${x}% ${y}%, rgba(57, 208, 189, 0.05), transparent 65%)`;
       }}
-      className="relative md:min-h-[100dvh] flex flex-col justify-between pt-20 sm:pt-24 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-7 px-4 sm:px-6 lg:px-8 max-w-7xl 2xl:max-w-[1440px] mx-auto w-full z-10 pointer-events-auto"
+      className="relative md:min-h-[100dvh] flex flex-col justify-between pt-20 sm:pt-24 pb-6 md:pb-7 px-4 sm:px-6 lg:px-8 max-w-7xl 2xl:max-w-[1440px] mx-auto w-full z-10 pointer-events-auto"
     >
       {/* Volumetric WebGL Aurora + Interactive DotGrid + Coordinate Backdrop */}
       <div
@@ -108,6 +108,20 @@ export const HeroSection: React.FC = () => {
         }}
       />
       <SystemsSchematic />
+      {/* Lightweight Static Blueprint Hairlines on Phones (Zero GPU Cost) */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 390 640"
+        fill="none"
+        className="pointer-events-none absolute inset-0 z-0 w-full h-full md:hidden opacity-45"
+      >
+        <path d="M 16 86 H 96 L 116 106 H 374" stroke="rgba(57,208,189,0.22)" strokeWidth="1" />
+        <path d="M 16 560 H 210 L 230 540 H 374" stroke="rgba(101,207,229,0.16)" strokeWidth="1" />
+        <circle cx="96" cy="86" r="2.5" fill="#070C15" stroke="#39D0BD" strokeWidth="1.2" />
+        <circle cx="210" cy="560" r="2.5" fill="#070C15" stroke="#65CFE5" strokeWidth="1.2" />
+        <path d="M 16 620 V 632 H 28" stroke="rgba(57,208,189,0.25)" strokeWidth="1" />
+        <path d="M 374 620 V 632 H 362" stroke="rgba(145,161,181,0.22)" strokeWidth="1" />
+      </svg>
       {!shouldReduceMotion && (
         <div
           aria-hidden="true"
@@ -217,16 +231,16 @@ export const HeroSection: React.FC = () => {
             initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.45, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-8 flex flex-wrap items-center gap-3.5"
+            className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3.5"
           >
-            <Magnetic strength={0.16}>
+            <Magnetic strength={0.16} className="w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => {
                   proceduralAudio.tick();
                   document.getElementById("selected-works")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="btn-chrome-sweep inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-[#39D0BD] hover:bg-[#57E0CF] text-[#070C15] font-mono font-bold text-xs uppercase tracking-wider shadow-[0_0_28px_-8px_rgba(57,208,189,0.5)] transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
+                className="btn-chrome-sweep w-full sm:w-auto justify-center inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-6 min-h-[46px] rounded-full bg-[#39D0BD] hover:bg-[#57E0CF] text-[#070C15] font-mono font-bold text-xs uppercase tracking-wider shadow-[0_0_28px_-8px_rgba(57,208,189,0.5)] transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-[#070C15]" />
                 <span>Selected Works</span>
@@ -234,34 +248,37 @@ export const HeroSection: React.FC = () => {
               </button>
             </Magnetic>
 
-            <Magnetic strength={0.16}>
-              <StarBorder
-                as={Link}
-                href="/atlas"
-                onClick={() => proceduralAudio.tick()}
-                color="#39D0BD"
-                trailColor="#65CFE5"
-                duration={4.2}
-                radius={999}
-                backgroundColor="rgba(12, 21, 36, 0.88)"
-                borderColor="rgba(145, 161, 181, 0.2)"
-                className="!px-5 sm:!px-6 !py-3 sm:!py-3.5 font-mono text-xs uppercase tracking-wider text-[#F1F5F9] backdrop-blur-md hover:!bg-[#132238] transition-colors"
-              >
-                <span>Engineering Atlas</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#39D0BD]" />
-              </StarBorder>
-            </Magnetic>
+            <div className="grid grid-cols-2 sm:flex sm:items-center gap-2.5 sm:gap-3.5 w-full sm:w-auto">
+              <Magnetic strength={0.16} className="w-full sm:w-auto">
+                <StarBorder
+                  as={Link}
+                  href="/atlas"
+                  onClick={() => proceduralAudio.tick()}
+                  color="#39D0BD"
+                  trailColor="#65CFE5"
+                  duration={4.2}
+                  radius={999}
+                  backgroundColor="rgba(12, 21, 36, 0.88)"
+                  borderColor="rgba(145, 161, 181, 0.2)"
+                  className="w-full sm:w-auto justify-center !px-4 sm:!px-6 !py-3 min-h-[44px] font-mono text-[11px] sm:text-xs uppercase tracking-wider text-[#F1F5F9] backdrop-blur-md hover:!bg-[#132238] transition-colors whitespace-nowrap"
+                >
+                  <span>Atlas</span>
+                  <span className="hidden sm:inline">&nbsp;Map</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#39D0BD]" />
+                </StarBorder>
+              </Magnetic>
 
-            <Magnetic strength={0.12}>
-              <Link
-                href="/contact"
-                onClick={() => proceduralAudio.tick()}
-                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full border border-[#91A1B5]/20 hover:border-[#65CFE5]/50 text-[#91A1B5] hover:text-[#F1F5F9] font-mono text-xs uppercase tracking-wider transition-colors"
-              >
-                <span>Say Hello</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </Link>
-            </Magnetic>
+              <Magnetic strength={0.12} className="w-full sm:w-auto">
+                <Link
+                  href="/contact"
+                  onClick={() => proceduralAudio.tick()}
+                  className="w-full sm:w-auto justify-center inline-flex items-center gap-1.5 px-4 min-h-[44px] rounded-full border border-[#91A1B5]/20 hover:border-[#65CFE5]/50 text-[#91A1B5] hover:text-[#F1F5F9] font-mono text-[11px] sm:text-xs uppercase tracking-wider transition-colors whitespace-nowrap active:scale-[0.98]"
+                >
+                  <span>Say Hello</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+              </Magnetic>
+            </div>
           </motion.div>
 
           {/* Quiet Inline Email */}
@@ -520,18 +537,18 @@ export const HeroSection: React.FC = () => {
         </div>
       </motion.div>
 
-      {/* Compact Shipped Apps Quick-Jump Bar (Zero-Repetition First-Screen Presence) */}
-      <div className="relative z-10 pt-3 pointer-events-auto flex flex-wrap items-center justify-between gap-3 border-t border-[rgba(145,161,181,0.12)]">
+      {/* Compact Shipped Apps Quick-Jump Bar (Balanced 3-Col Grid on Phones, Inline on Desktop) */}
+      <div className="relative z-10 pt-3.5 pointer-events-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-t border-[rgba(145,161,181,0.12)]">
         <span className="text-[10px] font-mono uppercase tracking-widest text-[#708198]">
           Shipped on Google Play
         </span>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2">
           {HERO_FLAGSHIPS.map((app) => (
             <Link
               key={app.id}
               href={app.href}
               onClick={() => proceduralAudio.tick()}
-              className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0C1524] hover:bg-[#132238] border border-[rgba(145,161,181,0.16)] hover:border-[#39D0BD]/45 transition-colors"
+              className="group inline-flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-3 min-h-[38px] sm:min-h-0 sm:py-1.5 rounded-full bg-[#0C1524] hover:bg-[#132238] border border-[rgba(145,161,181,0.16)] hover:border-[#39D0BD]/45 transition-colors active:scale-[0.97]"
             >
               <span className="relative w-4 h-4 rounded overflow-hidden flex-shrink-0">
                 <Image
@@ -542,11 +559,11 @@ export const HeroSection: React.FC = () => {
                   className="object-cover"
                 />
               </span>
-              <span className="text-[11px] font-mono font-semibold text-[#F1F5F9]">
-                {app.name}
+              <span className="text-[10px] sm:text-[11px] font-mono font-semibold text-[#F1F5F9] truncate">
+                {app.name.split(" ")[0]}
               </span>
               <span
-                className="w-1.5 h-1.5 rounded-full"
+                className="hidden sm:inline-block w-1.5 h-1.5 rounded-full"
                 style={{ backgroundColor: app.accent }}
               />
             </Link>

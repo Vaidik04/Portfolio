@@ -184,8 +184,8 @@ export const Navbar: React.FC = () => {
 
           {/* Right: Mode, Telemetry Tools & Contact */}
           <div className="flex items-center gap-2">
-            {/* Dual Mode Switch: 3D vs Editorial Fast */}
-            <div className="flex items-center p-0.5 rounded-md bg-white/[0.03] border border-white/10 text-[10px] font-mono">
+            {/* Dual Mode Switch: 3D vs Editorial Fast (hidden on small phones to keep wordmark untruncated) */}
+            <div className="hidden sm:flex items-center p-0.5 rounded-md bg-white/[0.03] border border-white/10 text-[10px] font-mono">
               <button
                 type="button"
                 onClick={() => setDisplayMode("experience")}

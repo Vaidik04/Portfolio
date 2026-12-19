@@ -122,7 +122,7 @@ export const SelectedWorksSection: React.FC = () => {
               spotlightColor={app.spotlight}
               intensity={0.16}
               borderGlow={0.35}
-              className="group relative h-full !rounded-2xl !bg-[#0C1524] border border-[rgba(145,161,181,0.16)] hover:border-[#39D0BD]/45 !p-5 flex flex-col justify-between gap-4 overflow-hidden transition-colors duration-300"
+              className="group relative h-full !rounded-2xl !bg-[#0C1524] border border-[rgba(145,161,181,0.16)] hover:border-[#39D0BD]/45 !p-4 sm:!p-5 flex flex-col justify-between gap-4 overflow-hidden transition-colors duration-300"
             >
             <span
               aria-hidden="true"
