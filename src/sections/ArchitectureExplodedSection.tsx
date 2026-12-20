@@ -145,29 +145,29 @@ export const ArchitectureExplodedSection: React.FC = () => {
                 setFocusedLayer(next);
                 proceduralAudio.tick();
               }}
-              className={`p-6 rounded-3xl border transition-all duration-300 cursor-pointer ${
+              className={`p-6 rounded-3xl border min-w-0 overflow-hidden transition-all duration-300 cursor-pointer ${
                 isFocused
-                  ? "bg-[#141824]/95 backdrop-blur-xl border-accent-android shadow-[0_0_35px_rgba(61,220,132,0.25)] scale-[1.02]"
-                  : "bg-[#0E1118]/95 backdrop-blur-xl border-white/10 hover:border-white/25 hover:bg-[#121622]/95 shadow-xl"
+                  ? "bg-[#132238]/95 border-[#39D0BD]/70 shadow-[0_0_28px_rgba(57,208,189,0.18)] scale-[1.01]"
+                  : "bg-[#0C1524]/95 border-[rgba(145,161,181,0.15)] hover:border-[#39D0BD]/40 hover:bg-[#132238]/80 shadow-xl"
               }`}
             >
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2.5">
+              <div className="flex items-start justify-between gap-2 mb-3">
+                <div className="flex items-center gap-2 min-w-0 flex-wrap">
                   <span
-                    className="w-2.5 h-2.5 rounded-full"
+                    className="w-2.5 h-2.5 rounded-full flex-shrink-0"
                     style={{ backgroundColor: layer.accent }}
                   />
-                  <span className="text-xs font-mono font-bold text-typography-muted">
+                  <span className="text-xs font-mono font-bold text-[#91A1B5]">
                     {layer.label}
                   </span>
-                  <span className="text-sm font-heading font-bold text-typography-primary">
+                  <span className="text-sm font-heading font-bold text-[#F1F5F9]">
                     {layer.name}
                   </span>
                 </div>
 
-                <div className="flex items-center gap-1.5 text-xs font-mono text-accent-android">
+                <div className="flex items-center gap-1.5 text-xs font-mono text-[#39D0BD] flex-shrink-0 whitespace-nowrap">
                   <Eye className="w-3.5 h-3.5" />
-                  <span>{isFocused ? "Inspect Mode Active" : "Inspect 3D"}</span>
+                  <span>{isFocused ? "Active" : "Inspect"}</span>
                 </div>
               </div>
 
@@ -175,19 +175,19 @@ export const ArchitectureExplodedSection: React.FC = () => {
                 {layer.tech}
               </div>
 
-              <h4 className="text-base font-heading font-bold text-typography-primary mb-2">
+              <h4 className="text-base font-heading font-bold text-[#F1F5F9] mb-2">
                 {layer.headline}
               </h4>
 
-              <p className="text-xs sm:text-sm font-sans text-typography-secondary leading-relaxed mb-4">
+              <p className="text-xs sm:text-sm font-sans text-[#91A1B5] leading-relaxed mb-4">
                 {layer.description}
               </p>
 
-              <div className="space-y-1.5 border-t border-white/5 pt-3">
+              <div className="space-y-1.5 border-t border-[rgba(145,161,181,0.12)] pt-3">
                 {layer.spec.map((item, idx) => (
-                  <div key={idx} className="flex items-center gap-2 text-xs font-mono text-typography-muted">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-accent-android flex-shrink-0" />
-                    <span>{item}</span>
+                  <div key={idx} className="flex items-start gap-2 text-xs font-mono text-[#91A1B5] min-w-0">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#39D0BD] flex-shrink-0 mt-0.5" />
+                    <span className="min-w-0 [overflow-wrap:anywhere]">{item}</span>
                   </div>
                 ))}
               </div>

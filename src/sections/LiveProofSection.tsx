@@ -197,27 +197,27 @@ export const LiveProofSection: React.FC = () => {
         {/* Left Column: Tabbed Kotlin Architecture Snippets (7 Cols) */}
         <div className="lg:col-span-7 flex flex-col rounded-3xl bg-[#090C14] border border-white/10 shadow-2xl overflow-hidden min-w-0 max-w-full">
           {/* Window Bar with Tabs */}
-          <div className="flex items-center justify-between px-3 sm:px-4 py-3 bg-[#0E121E] border-b border-white/10">
-            <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-[#FF5F56]/80" />
-              <span className="w-3 h-3 rounded-full bg-[#FFBD2E]/80" />
-              <span className="w-3 h-3 rounded-full bg-[#27C93F]/80" />
-              <span className="text-[11px] sm:text-xs font-mono text-typography-muted ml-1 sm:ml-2 truncate max-w-[140px] sm:max-w-none">
+          <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-3 bg-[#0E121E] border-b border-white/10">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="w-3 h-3 rounded-full bg-[#FF5F56]/80 shrink-0" />
+              <span className="w-3 h-3 rounded-full bg-[#FFBD2E]/80 shrink-0" />
+              <span className="w-3 h-3 rounded-full bg-[#27C93F]/80 shrink-0" />
+              <span className="text-[11px] sm:text-xs font-mono text-typography-muted ml-1 sm:ml-2 truncate">
                 src/main/kotlin/sovereign/
               </span>
             </div>
 
             <button
               onClick={handleCopyCode}
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg bg-white/[0.05] hover:bg-white/10 text-[10px] sm:text-[11px] font-mono text-typography-secondary hover:text-white transition-colors"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg bg-white/[0.05] hover:bg-white/10 text-[10px] sm:text-[11px] font-mono text-typography-secondary hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-accent-android" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied ? <Check className="w-3.5 h-3.5 text-[#39D0BD]" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? "Copied!" : "Copy Code"}</span>
             </button>
           </div>
 
           {/* Sub-Tabs */}
-          <div className="flex items-center border-b border-white/10 bg-[#0A0D16] px-3 sm:px-4 gap-1.5 sm:gap-2 overflow-x-auto scrollbar-none max-w-full">
+          <div className="flex flex-wrap sm:flex-nowrap items-center border-b border-[rgba(145,161,181,0.14)] bg-[#0A1320] px-2.5 sm:px-4 gap-1 sm:gap-2 max-w-full">
             {(["money", "security", "statute"] as const).map((tab) => (
               <button
                 key={tab}
@@ -225,13 +225,13 @@ export const LiveProofSection: React.FC = () => {
                   proceduralAudio.tick();
                   setActiveTab(tab);
                 }}
-                className={`py-2.5 px-2.5 sm:px-3 text-[11px] sm:text-xs font-mono border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap ${
+                className={`py-2.5 px-2.5 sm:px-3 text-[11px] sm:text-xs font-mono border-b-2 transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 min-h-[40px] ${
                   activeTab === tab
-                    ? "border-accent-android text-white font-bold"
-                    : "border-transparent text-typography-muted hover:text-typography-primary"
+                    ? "border-[#39D0BD] text-[#F1F5F9] font-bold"
+                    : "border-transparent text-[#91A1B5] hover:text-[#F1F5F9]"
                 }`}
               >
-                <FileCode className="w-3.5 h-3.5" />
+                <FileCode className="w-3.5 h-3.5 shrink-0" />
                 <span>{KOTLIN_SNIPPETS[tab].filename}</span>
               </button>
             ))}
