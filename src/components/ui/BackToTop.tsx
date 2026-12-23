@@ -7,6 +7,7 @@ import { proceduralAudio } from "@/lib/proceduralAudio";
 
 export const BackToTop: React.FC = () => {
   const [visible, setVisible] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const [progress, setProgress] = useState(0);
   const shouldReduceMotion = useReducedMotion();
 
@@ -30,32 +31,36 @@ export const BackToTop: React.FC = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const radius = 16;
+  const radius = 17;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference * (1 - progress);
+  const pct = Math.round(progress * 100);
 
   return (
     <AnimatePresence>
       {visible && (
         <motion.button
           type="button"
+          data-cursor="TOP"
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
           onClick={() => {
             proceduralAudio.tick();
             window.scrollTo({ top: 0, behavior: shouldReduceMotion ? "auto" : "smooth" });
           }}
-          initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.85, y: 12 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.8, y: 14 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85, y: 12 }}
-          whileHover={shouldReduceMotion ? undefined : { y: -2 }}
-          whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
+          exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.8, y: 14 }}
+          whileHover={shouldReduceMotion ? undefined : { y: -3 }}
+          whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
           transition={
             shouldReduceMotion
               ? { duration: 0 }
               : { type: "spring", stiffness: 380, damping: 28 }
           }
           aria-label="Scroll back to top"
-          title="Back to top"
-          className="fixed bottom-20 md:bottom-6 right-4 lg:right-6 z-40 w-11 h-11 rounded-full bg-[#0C1524]/92 backdrop-blur-xl border border-[rgba(145,161,181,0.24)] hover:border-[#39D0BD]/60 shadow-[0_10px_30px_rgba(0,0,0,0.6)] flex items-center justify-center text-[#F1F5F9] cursor-pointer"
+          title={`Back to top (${pct}%)`}
+          className="fixed bottom-20 md:bottom-6 right-4 lg:right-6 z-40 w-11 h-11 rounded-full bg-[#0C1524]/92 backdrop-blur-xl border border-[rgba(145,161,181,0.24)] hover:border-[#39D0BD]/70 shadow-[0_12px_32px_rgba(0,0,0,0.65)] flex items-center justify-center text-[#F1F5F9] cursor-pointer"
         >
           <svg
             aria-hidden="true"
@@ -82,7 +87,31 @@ export const BackToTop: React.FC = () => {
               strokeLinecap="round"
             />
           </svg>
-          <ArrowUp className="w-4 h-4 text-[#39D0BD] relative z-10" />
+          <AnimatePresence mode="wait" initial={false}>
+            {hovered ? (
+              <motion.span
+                key="pct"
+                initial={{ opacity: 0, scale: 0.7 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.7 }}
+                transition={{ duration: 0.14 }}
+                className="relative z-10 text-[9px] font-mono font-bold text-[#39D0BD] tabular-nums"
+              >
+                {pct}%
+              </motion.span>
+            ) : (
+              <motion.span
+                key="arrow"
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.14 }}
+                className="relative z-10 flex items-center justify-center"
+              >
+                <ArrowUp className="w-4 h-4 text-[#39D0BD]" />
+              </motion.span>
+            )}
+          </AnimatePresence>
         </motion.button>
       )}
     </AnimatePresence>
