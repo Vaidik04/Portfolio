@@ -1,9 +1,10 @@
 "use client";
 
 import React from "react";
-import { Shield, Layers, Cpu, Database, Smartphone, Lock, CheckCircle2, Eye, Sparkles } from "lucide-react";
+import { Layers, CheckCircle2, Eye, Sparkles } from "lucide-react";
 import { useWorldStore } from "@/store/useWorldStore";
 import { proceduralAudio } from "@/lib/proceduralAudio";
+import { IsometricStackDiagram } from "@/components/graphics/IsometricStackDiagram";
 
 interface LayerInfo {
   id: number;
@@ -30,7 +31,7 @@ const ARCHITECTURE_LAYERS: LayerInfo[] = [
       "Sub-16ms touch dispatch on mid-range Android silicon",
       "Devanagari script support (गिरवी, एडवोकोश) with zero glyph distortion",
     ],
-    accent: "#3DDC84",
+    accent: "#39D0BD",
   },
   {
     id: 2,
@@ -60,7 +61,7 @@ const ARCHITECTURE_LAYERS: LayerInfo[] = [
       "Deterministic database migration testing suite",
       "Direct binary BLOB handling for ESC/POS thermal print bitmaps",
     ],
-    accent: "#22D3EE",
+    accent: "#79A9ED",
   },
   {
     id: 4,
@@ -75,7 +76,7 @@ const ARCHITECTURE_LAYERS: LayerInfo[] = [
       "Plaintext rows sweep into ciphertext at the persistence barrier",
       "Zero telemetry, zero diagnostic dumps, zero third-party SDK leaks",
     ],
-    accent: "#F5C26B",
+    accent: "#D6B56E",
   },
   {
     id: 5,
@@ -90,7 +91,7 @@ const ARCHITECTURE_LAYERS: LayerInfo[] = [
       "Tamper-resistant dedicated hardware security enclave",
       "Private keys physically cannot leave hardware silicon",
     ],
-    accent: "#E05638",
+    accent: "#F0A35D",
   },
 ];
 
@@ -124,12 +125,23 @@ export const ArchitectureExplodedSection: React.FC = () => {
               proceduralAudio.tick();
               toggleManualExploded();
             }}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#0C1524] border border-[#39D0BD]/50 hover:border-[#39D0BD] text-xs font-mono font-bold text-[#F1F5F9] transition-colors cursor-pointer"
+            data-cursor={manualExploded ? "ASSEMBLE" : "EXPLODE"}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#0C1524] border border-[#39D0BD]/50 hover:border-[#39D0BD] text-xs font-mono font-bold text-[#F1F5F9] transition-colors cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5 text-[#39D0BD]" />
-            <span>{manualExploded ? "Assemble Stack" : "Highlight All 5 Slabs"}</span>
+            <span>{manualExploded ? "Assemble Stack" : "Explode 5 Slabs"}</span>
           </button>
         </div>
+      </div>
+
+      {/* Interactive Isometric 5-Slab Blueprint Diagram */}
+      <div className="mb-8">
+        <IsometricStackDiagram
+          layers={ARCHITECTURE_LAYERS}
+          focusedLayer={focusedLayer}
+          exploded={manualExploded}
+          onSelectLayer={(id) => setFocusedLayer(id)}
+        />
       </div>
 
       {/* Layer Cards Stack (Grid on Tablet & Desktop) */}
