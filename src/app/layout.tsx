@@ -7,6 +7,7 @@ import { DeveloperTerminal } from "@/components/ui/DeveloperTerminal";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { Toaster } from "@/components/ds/Toast";
 import { MotionProvider } from "@/components/providers/MotionProvider";
+import { AmbientGridAtmosphere } from "@/components/graphics/AmbientGridAtmosphere";
 import { getSiteUrl } from "@/lib/siteUrl";
 import "./globals.css";
 
@@ -245,6 +246,9 @@ export default function RootLayout({
         <MotionProvider>
         {/* Fine Architectural Film Grain Texture */}
         <div className="noise-overlay" />
+
+        {/* Ambient Blueprint Grid, Coordinate Reticles & Inner-Route TopoField */}
+        <AmbientGridAtmosphere />
 
         {/* Subtle Desktop Architectural Container Blueprint Rails */}
         <div

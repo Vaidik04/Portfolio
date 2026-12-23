@@ -137,7 +137,15 @@ export const Navbar: React.FC = () => {
                   <>
                     <span className="text-white/20">·</span>
                     <span className="text-typography-muted">
-                      {localTime}
+                      {localTime.includes(":") ? (
+                        <>
+                          {localTime.split(":")[0]}
+                          <span className="animate-colon-blink text-[#39D0BD]">:</span>
+                          {localTime.split(":")[1]}
+                        </>
+                      ) : (
+                        localTime
+                      )}
                       <span className="hidden sm:inline"> IST</span>
                     </span>
                   </>
@@ -261,8 +269,9 @@ export const Navbar: React.FC = () => {
             {/* Contact CTA */}
             <Link
               href="/contact"
+              data-cursor="CONTACT"
               onClick={handleNavClick}
-              className="btn-chrome-sweep hidden sm:inline-flex items-center gap-1.5 px-3.5 h-8 rounded-md bg-white text-[#050608] hover:bg-accent-android font-mono font-semibold text-[11px] tracking-wide transition-colors"
+              className="btn-chrome-sweep hidden sm:inline-flex items-center gap-1.5 px-3.5 h-8 rounded-full bg-[#39D0BD] text-[#070C15] hover:bg-[#65CFE5] font-mono font-bold text-[11px] tracking-wide transition-colors shadow-[0_0_20px_-8px_rgba(57,208,189,0.55)]"
             >
               <span>Contact</span>
               <ArrowUpRight className="w-3.5 h-3.5" />

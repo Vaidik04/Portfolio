@@ -17,7 +17,10 @@ export const FooterSection: React.FC = () => {
   };
 
   return (
-    <footer className="relative pt-10 pb-28 lg:pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full border-t border-[rgba(145,161,181,0.15)] text-xs font-mono text-[#708198] z-10 pointer-events-auto">
+    <footer
+      id="footer"
+      className="relative pt-10 pb-28 lg:pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full border-t border-[rgba(145,161,181,0.15)] specular-edge text-xs font-mono text-[#708198] z-10 pointer-events-auto"
+    >
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-[rgba(145,161,181,0.12)]">
         {/* Col 1: Identity & Availability */}
         <div className="md:col-span-5 flex flex-col justify-between gap-3">
@@ -25,7 +28,10 @@ export const FooterSection: React.FC = () => {
             <div className="flex items-center gap-2.5">
               <span className="font-heading font-bold text-base text-[#F1F5F9]">Vaidik Gandhi</span>
               <span className="px-2.5 py-0.5 rounded-full bg-[#39D0BD]/10 border border-[#39D0BD]/30 text-[10px] text-[#39D0BD] inline-flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#39D0BD]" />
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#39D0BD] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#39D0BD]" />
+                </span>
                 <span>Open to Work</span>
               </span>
             </div>

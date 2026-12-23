@@ -70,10 +70,10 @@ export default function Home() {
 
   return (
     <>
-      {/* 1. Carbon Backdrop */}
+      {/* 1. Sovereign Navy Backdrop */}
       <div
         aria-hidden="true"
-        className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#06080D]"
+        className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#070C15]"
       />
 
       {/* 2. Scroll Progress Laser, Bootloader & Offline Sentinel */}

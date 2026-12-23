@@ -94,9 +94,14 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
           </div>
 
           {/* Stage */}
-          <div
+          <motion.div
+            key={current.src}
+            initial={{ opacity: 0, scale: 0.94, y: 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: -6 }}
+            transition={{ type: "spring", stiffness: 320, damping: 28 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-5xl h-[70vh] sm:h-[78vh] rounded-xl border border-white/[0.1] bg-[#06080D] overflow-hidden flex items-center justify-center"
+            className="relative w-full max-w-5xl h-[70vh] sm:h-[78vh] rounded-2xl border border-[rgba(145,161,181,0.22)] bg-[#070C15] tech-frame specular-edge overflow-hidden flex items-center justify-center shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
           >
             {current.src.toLowerCase().endsWith(".pdf") ? (
               <iframe
@@ -130,6 +135,7 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
                 </button>
                 <button
                   type="button"
+                  data-cursor="NEXT"
                   onClick={() => {
                     proceduralAudio.tick();
                     onIndexChange((currentIdx + 1) % slides.length);
@@ -141,7 +147,7 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
                 </button>
               </>
             )}
-          </div>
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
