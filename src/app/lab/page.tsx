@@ -117,8 +117,8 @@ export default function LabPage() {
           </p>
 
           {/* Interactive 3-Tab Workbench */}
-          <div className="mt-8 rounded-2xl border border-white/[0.1] bg-[#090B10]/95 overflow-hidden">
-            <div className="flex items-center gap-1 p-2 border-b border-white/[0.08] bg-[#06080C] overflow-x-auto no-scrollbar">
+          <div className="mt-8 rounded-2xl border border-[rgba(145,161,181,0.18)] bg-[#0C1524]/95 overflow-hidden tech-frame specular-edge">
+            <div className="flex items-center gap-1 p-2 border-b border-[rgba(145,161,181,0.14)] bg-[#070C15] overflow-x-auto no-scrollbar">
               {sandboxTabs.map((tab) => {
                 const Icon = tab.icon;
                 const active = activeTab === tab.id;
@@ -130,10 +130,10 @@ export default function LabPage() {
                       proceduralAudio.tick();
                       setActiveTab(tab.id);
                     }}
-                    className={`px-3.5 py-2 rounded-lg font-mono text-xs inline-flex items-center gap-2 whitespace-nowrap flex-shrink-0 transition-colors cursor-pointer ${
+                    className={`px-3.5 py-2 rounded-full font-mono text-xs inline-flex items-center gap-2 whitespace-nowrap flex-shrink-0 transition-colors cursor-pointer ${
                       active
-                        ? "bg-[#F4F4F5] text-[#050608] font-bold"
-                        : "text-typography-muted hover:text-white hover:bg-white/[0.04]"
+                        ? "bg-[#39D0BD] text-[#070C15] font-bold shadow-[0_0_20px_-8px_rgba(57,208,189,0.6)]"
+                        : "text-[#91A1B5] hover:text-[#F1F5F9] hover:bg-[#132238]"
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
@@ -172,10 +172,10 @@ export default function LabPage() {
                         return (
                           <div
                             key={node.id}
-                            className={`p-3.5 rounded-xl border font-mono transition-colors ${
+                            className={`p-3.5 rounded-xl border font-mono transition-all duration-200 ${
                               isActive
-                                ? "bg-white/[0.05] border-accent-android/60"
-                                : "bg-[#050608] border-white/[0.08]"
+                                ? "bg-[#132238] border-[#39D0BD]/70 shadow-[0_0_24px_-10px_rgba(57,208,189,0.45)] scale-[1.01]"
+                                : "bg-[#070C15] border-[rgba(145,161,181,0.14)]"
                             }`}
                           >
                             <div className="flex items-center justify-between text-[10px]">

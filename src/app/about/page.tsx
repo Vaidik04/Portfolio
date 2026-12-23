@@ -78,7 +78,7 @@ export default function AboutPage() {
                     spotlightColor="rgba(57, 208, 189, 0.14)"
                     intensity={0.12}
                     borderGlow={0.28}
-                    className="!p-6 !rounded-2xl !bg-[#0C1524] border border-[rgba(145,161,181,0.16)] hover:border-[#39D0BD]/40 flex flex-col justify-between transition-colors"
+                    className="!p-6 !rounded-2xl !bg-[#0C1524] border border-[rgba(145,161,181,0.16)] card-telemetry-glow specular-edge flex flex-col justify-between"
                   >
                     <div className="flex items-center justify-between mb-3">
                       <h4 className="font-heading font-bold text-base sm:text-lg text-[#F1F5F9]">

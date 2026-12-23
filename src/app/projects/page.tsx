@@ -234,7 +234,7 @@ export default function ProjectsPage() {
                           ? { duration: 0 }
                           : { duration: 0.28, delay: Math.min(idx * 0.025, 0.24), ease: [0.16, 1, 0.3, 1] }
                       }
-                      className="relative overflow-hidden p-5 rounded-2xl bg-[#0C1524] border border-[rgba(145,161,181,0.16)] hover:border-[#39D0BD]/45 transition-colors flex flex-col justify-between group"
+                      className="relative overflow-hidden p-5 rounded-2xl bg-[#0C1524] border border-[rgba(145,161,181,0.16)] card-telemetry-glow flex flex-col justify-between group"
                     >
                       <span
                         aria-hidden="true"
@@ -246,7 +246,7 @@ export default function ProjectsPage() {
 
                       <div className="flex flex-col gap-3.5">
                         <div className="flex items-start justify-between gap-3">
-                          <div className="w-11 h-11 rounded-xl bg-[#070C15] border border-[rgba(145,161,181,0.18)] p-1.5 flex items-center justify-center overflow-hidden flex-shrink-0">
+                          <div className="w-11 h-11 rounded-xl bg-[#070C15] border border-[rgba(145,161,181,0.18)] p-1.5 flex items-center justify-center overflow-hidden flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
                             <Image
                               src={project.icon}
                               alt={project.name}
