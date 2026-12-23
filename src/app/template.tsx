@@ -8,14 +8,14 @@ export default function Template({ children }: { children: React.ReactNode }) {
 
   return (
     <motion.div
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 12, filter: "blur(4px)" }}
-      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={
         shouldReduceMotion
           ? { duration: 0 }
-          : { duration: 0.36, ease: [0.16, 1, 0.3, 1] }
+          : { duration: 0.26, ease: [0.16, 1, 0.3, 1] }
       }
-      className="w-full"
+      className="w-full will-change-[transform,opacity]"
     >
       {children}
     </motion.div>
