@@ -80,9 +80,10 @@ export const BootloaderOverlay: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-label="VaidikTech Bootloader"
+          onClick={dismiss}
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.36, ease: [0.16, 1, 0.3, 1] } }}
-          className="fixed inset-0 z-[100] flex flex-col justify-between p-6 sm:p-10 select-none overflow-hidden"
+          exit={{ opacity: 0, transition: { duration: 0.34, ease: [0.16, 1, 0.3, 1] } }}
+          className="fixed inset-0 z-[100] flex flex-col justify-between p-6 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:p-10 select-none overflow-hidden cursor-pointer"
         >
           {/* Aperture Split Shutter Halves */}
           <motion.div

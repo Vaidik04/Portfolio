@@ -19,7 +19,7 @@ export const FooterSection: React.FC = () => {
   return (
     <footer
       id="footer"
-      className="relative pt-10 pb-28 lg:pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full border-t border-[rgba(145,161,181,0.15)] specular-edge text-xs font-mono text-[#708198] z-10 pointer-events-auto"
+      className="relative pt-10 pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full border-t border-[rgba(145,161,181,0.15)] specular-edge text-xs font-mono text-[#708198] z-10 pointer-events-auto"
     >
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-[rgba(145,161,181,0.12)]">
         {/* Col 1: Identity & Availability */}

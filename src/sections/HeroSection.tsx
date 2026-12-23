@@ -53,7 +53,16 @@ export const HeroSection: React.FC = () => {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const spotlightRef = useRef<HTMLDivElement>(null);
   const [focusIdx, setFocusIdx] = useState(0);
+  const [isDesktop, setIsDesktop] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     if (shouldReduceMotion) return;
@@ -92,19 +101,21 @@ export const HeroSection: React.FC = () => {
         const y = ((e.clientY - rect.top) / rect.height) * 100;
         spotlightRef.current.style.background = `radial-gradient(520px circle at ${x}% ${y}%, rgba(57, 208, 189, 0.05), transparent 65%)`;
       }}
-      className="relative md:min-h-[100dvh] flex flex-col justify-between pt-20 sm:pt-24 pb-6 md:pb-7 px-4 sm:px-6 lg:px-8 max-w-7xl 2xl:max-w-[1440px] mx-auto w-full z-10 pointer-events-auto"
+      className="relative md:min-h-[100dvh] flex flex-col justify-between pt-[calc(4.75rem+env(safe-area-inset-top))] sm:pt-24 pb-6 md:pb-7 px-4 sm:px-6 lg:px-8 max-w-7xl 2xl:max-w-[1440px] mx-auto w-full z-10 pointer-events-auto"
     >
       {/* Volumetric Blueprint Coordinate Grid + Live Topographic Isolines + Systems Schematic */}
       <div
         aria-hidden="true"
         className="hero-coord-grid pointer-events-none absolute inset-0 z-0"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 hidden md:block"
-      >
-        <TopoField opacity={0.58} levels={6} speed={0.34} interactive />
-      </div>
+      {isDesktop && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0"
+        >
+          <TopoField opacity={0.56} levels={6} speed={0.3} interactive />
+        </div>
+      )}
       {/* Clean architectural backdrop + Custom Animated SVG Systems Schematic */}
       <div
         aria-hidden="true"
@@ -129,22 +140,22 @@ export const HeroSection: React.FC = () => {
         <path d="M 16 620 V 632 H 28" stroke="rgba(57,208,189,0.25)" strokeWidth="1" />
         <path d="M 374 620 V 632 H 362" stroke="rgba(145,161,181,0.22)" strokeWidth="1" />
       </svg>
-      {!shouldReduceMotion && (
+      {!shouldReduceMotion && isDesktop && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 opacity-80 hidden md:block"
+          className="pointer-events-none absolute inset-0 z-0 opacity-75"
         >
           <DotGrid
             dotSize={2.5}
-            gap={34}
+            gap={36}
             baseColor="#132238"
             activeColor="#39D0BD"
-            proximity={135}
-            shockRadius={220}
-            shockStrength={3}
-            glow={0.55}
+            proximity={130}
+            shockRadius={210}
+            shockStrength={2.8}
+            glow={0.5}
             fade={0.35}
-            opacity={0.62}
+            opacity={0.56}
             dpr={1}
             intro={false}
             mouseInteraction
@@ -212,7 +223,7 @@ export const HeroSection: React.FC = () => {
               }`}
             />
             <span className="font-medium text-[#91A1B5]">Vaidik Gandhi · Bhopal, IN</span>
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#39D0BD]/12 border border-[#39D0BD]/35 text-[#39D0BD] text-[10px] font-mono tracking-wider overflow-hidden min-w-[116px] justify-center">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#39D0BD]/12 border border-[#39D0BD]/35 text-[#39D0BD] text-[10px] font-mono tracking-wider overflow-hidden min-w-[152px] sm:min-w-[164px] justify-center">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
                   key={FOCUS_TOPICS[focusIdx]}

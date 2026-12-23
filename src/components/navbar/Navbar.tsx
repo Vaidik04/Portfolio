@@ -63,16 +63,23 @@ export const Navbar: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    let raf = false;
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      setScrolled(currentScrollY > 24);
+      if (raf) return;
+      raf = true;
+      requestAnimationFrame(() => {
+        raf = false;
+        const currentScrollY = Math.max(0, window.scrollY);
+        setScrolled(currentScrollY > 24);
 
-      if (currentScrollY > 180 && currentScrollY > lastScrollY.current + 8) {
-        setVisible(false);
-      } else if (currentScrollY < lastScrollY.current - 8 || currentScrollY <= 180) {
-        setVisible(true);
-      }
-      lastScrollY.current = currentScrollY;
+        // Ignore tiny bounce deltas so mobile momentum scroll feels calm and rock-solid
+        if (currentScrollY > 180 && currentScrollY > lastScrollY.current + 14) {
+          setVisible(false);
+        } else if (currentScrollY < lastScrollY.current - 12 || currentScrollY <= 180) {
+          setVisible(true);
+        }
+        lastScrollY.current = currentScrollY;
+      });
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -101,12 +108,12 @@ export const Navbar: React.FC = () => {
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b ${
+        className={`fixed top-0 inset-x-0 z-50 pt-[env(safe-area-inset-top)] transition-[transform,opacity,background-color] duration-250 border-b will-change-transform ${
           visible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
         } ${
           scrolled
-            ? "bg-[#070C15]/92 backdrop-blur-xl border-[#91A1B5]/[0.15]"
-            : "bg-[#070C15]/60 backdrop-blur-md border-[#91A1B5]/[0.1]"
+            ? "bg-[#070C15]/94 backdrop-blur-lg border-[#91A1B5]/[0.16]"
+            : "bg-[#070C15]/72 backdrop-blur-md border-[#91A1B5]/[0.1]"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-4">
@@ -316,7 +323,7 @@ export const Navbar: React.FC = () => {
                 key={item.name}
                 href={item.href}
                 onClick={handleNavClick}
-                className={`relative flex flex-col items-center justify-center gap-0.5 py-2 rounded-xl text-[10px] font-mono transition-colors active:scale-95 ${
+                className={`relative flex flex-col items-center justify-center gap-0.5 min-h-[48px] py-2 rounded-xl text-[10px] font-mono transition-colors active:scale-95 ${
                   isActive ? "text-[#070C15] font-bold" : "text-[#91A1B5] hover:text-[#F1F5F9]"
                 }`}
               >
