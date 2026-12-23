@@ -169,7 +169,7 @@ export const SystemsSchematic: React.FC = () => {
         <text
           x="38"
           y="646"
-          fill="rgba(145,161,181,0.38)"
+          fill="rgba(145,161,181,0.44)"
           fontSize="10"
           fontFamily="var(--font-mono), monospace"
           letterSpacing="1.6"
@@ -177,14 +177,24 @@ export const SystemsSchematic: React.FC = () => {
           23.2599° N · 77.4126° E // BHOPAL
         </text>
         <text
-          x="1055"
+          x="1040"
           y="42"
-          fill="rgba(57,208,189,0.45)"
+          fill="rgba(57,208,189,0.55)"
           fontSize="10"
           fontFamily="var(--font-mono), monospace"
           letterSpacing="1.6"
         >
-          SYS.ARCH // V2.6
+          SYS.ARCH // V2.6 · LIVE
+        </text>
+        <text
+          x="38"
+          y="42"
+          fill="rgba(101,207,229,0.36)"
+          fontSize="9"
+          fontFamily="var(--font-mono), monospace"
+          letterSpacing="1.8"
+        >
+          ISO.GRID // 48PX · NAV/TEAL
         </text>
       </svg>
     </div>

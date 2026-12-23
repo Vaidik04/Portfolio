@@ -3,16 +3,17 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Check, Command, Copy } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowDown, ArrowUpRight, Check, Copy } from "lucide-react";
 import { useWorldStore } from "@/store/useWorldStore";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { toast } from "@/components/ds/Toast";
-import TiltedCard from "@/components/reactbits/TiltedCard";
 import DotGrid from "@/components/reactbits/DotGrid";
 import StarBorder from "@/components/reactbits/StarBorder";
 import { SystemsSchematic } from "@/components/graphics/SystemsSchematic";
+import { TopoField } from "@/components/graphics/TopoField";
+import { PortraitTelemetryFrame } from "@/components/graphics/PortraitTelemetryFrame";
 
 const IDENTITY_TRAITS = ["Curious", "First Principles", "Patient", "Independent"];
 const FOCUS_TOPICS = ["Systems", "Applied AI", "Offline-First Android", "First Principles"];
@@ -93,11 +94,17 @@ export const HeroSection: React.FC = () => {
       }}
       className="relative md:min-h-[100dvh] flex flex-col justify-between pt-20 sm:pt-24 pb-6 md:pb-7 px-4 sm:px-6 lg:px-8 max-w-7xl 2xl:max-w-[1440px] mx-auto w-full z-10 pointer-events-auto"
     >
-      {/* Volumetric WebGL Aurora + Interactive DotGrid + Coordinate Backdrop */}
+      {/* Volumetric Blueprint Coordinate Grid + Live Topographic Isolines + Systems Schematic */}
       <div
         aria-hidden="true"
         className="hero-coord-grid pointer-events-none absolute inset-0 z-0"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 hidden md:block"
+      >
+        <TopoField opacity={0.58} levels={6} speed={0.34} interactive />
+      </div>
       {/* Clean architectural backdrop + Custom Animated SVG Systems Schematic */}
       <div
         aria-hidden="true"
@@ -205,15 +212,54 @@ export const HeroSection: React.FC = () => {
               }`}
             />
             <span className="font-medium text-[#91A1B5]">Vaidik Gandhi · Bhopal, IN</span>
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#39D0BD]/12 border border-[#39D0BD]/35 text-[#39D0BD] text-[10px] font-mono tracking-wider">
-              {FOCUS_TOPICS[focusIdx]}
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#39D0BD]/12 border border-[#39D0BD]/35 text-[#39D0BD] text-[10px] font-mono tracking-wider overflow-hidden min-w-[116px] justify-center">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={FOCUS_TOPICS[focusIdx]}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+                  transition={
+                    shouldReduceMotion
+                      ? { duration: 0 }
+                      : { duration: 0.24, ease: [0.16, 1, 0.3, 1] }
+                  }
+                  className="inline-block whitespace-nowrap"
+                >
+                  {FOCUS_TOPICS[focusIdx]}
+                </motion.span>
+              </AnimatePresence>
             </span>
           </div>
 
           <h1 className="swiss-display font-heading font-bold text-[#F1F5F9]">
-            <span className="block">Quietly focused.</span>
-            <span className="block font-editorial-serif text-[#91A1B5] tracking-[-0.015em] text-[1.04em] mt-1.5 sm:mt-2">
-              Restlessly curious.
+            <span className="block overflow-hidden pb-0.5">
+              <motion.span
+                initial={shouldReduceMotion ? false : { y: "105%", opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={
+                  shouldReduceMotion
+                    ? { duration: 0 }
+                    : { duration: 0.62, delay: 0.04, ease: [0.16, 1, 0.3, 1] }
+                }
+                className="block"
+              >
+                Quietly focused.
+              </motion.span>
+            </span>
+            <span className="block overflow-hidden pb-1 mt-1.5 sm:mt-2">
+              <motion.span
+                initial={shouldReduceMotion ? false : { y: "105%", opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={
+                  shouldReduceMotion
+                    ? { duration: 0 }
+                    : { duration: 0.68, delay: 0.14, ease: [0.16, 1, 0.3, 1] }
+                }
+                className="block font-editorial-serif text-teal-sheen tracking-[-0.015em] text-[1.04em]"
+              >
+                Restlessly curious.
+              </motion.span>
             </span>
           </h1>
 
@@ -236,6 +282,7 @@ export const HeroSection: React.FC = () => {
             <Magnetic strength={0.16} className="w-full sm:w-auto">
               <button
                 type="button"
+                data-cursor="EXPLORE"
                 onClick={() => {
                   proceduralAudio.tick();
                   document.getElementById("selected-works")?.scrollIntoView({ behavior: "smooth" });
@@ -253,6 +300,7 @@ export const HeroSection: React.FC = () => {
                 <StarBorder
                   as={Link}
                   href="/atlas"
+                  data-cursor="ATLAS"
                   onClick={() => proceduralAudio.tick()}
                   color="#39D0BD"
                   trailColor="#65CFE5"
@@ -271,6 +319,7 @@ export const HeroSection: React.FC = () => {
               <Magnetic strength={0.12} className="w-full sm:w-auto">
                 <Link
                   href="/contact"
+                  data-cursor="CONNECT"
                   onClick={() => proceduralAudio.tick()}
                   className="w-full sm:w-auto justify-center inline-flex items-center gap-1.5 px-4 min-h-[44px] rounded-full border border-[#91A1B5]/20 hover:border-[#65CFE5]/50 text-[#91A1B5] hover:text-[#F1F5F9] font-mono text-[11px] sm:text-xs uppercase tracking-wider transition-colors whitespace-nowrap active:scale-[0.98]"
                 >
@@ -285,6 +334,7 @@ export const HeroSection: React.FC = () => {
           <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-mono text-typography-faint">
             <button
               type="button"
+              data-cursor="COPY"
               onClick={copyEmail}
               className="inline-flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer"
               title="Copy direct email"
@@ -306,13 +356,7 @@ export const HeroSection: React.FC = () => {
 
         {/* Tablet Dedicated Framed Portrait Split (768px - 1023px) */}
         <div className="hidden md:flex lg:hidden md:col-span-5 justify-end">
-          <div className="relative w-[275px] h-[335px] rounded-2xl border border-[#E2E8F0]/15 bg-[#0B101B] overflow-hidden shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)]">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-[1px] z-30 bg-gradient-to-r from-transparent via-[#38BDF8]/70 to-transparent"
-            />
-            <span aria-hidden="true" className="pointer-events-none absolute top-2.5 left-2.5 w-2.5 h-2.5 border-t border-l border-[#38BDF8]/70 z-30 rounded-tl-sm" />
-            <span aria-hidden="true" className="pointer-events-none absolute top-2.5 right-2.5 w-2.5 h-2.5 border-t border-r border-[#3B82F6]/70 z-30 rounded-tr-sm" />
+          <div className="relative w-[275px] h-[335px] rounded-2xl border border-[rgba(145,161,181,0.18)] bg-[#0C1524] overflow-hidden shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)] tech-frame specular-edge">
             <Image
               src="/assets/vaidik_hero_portrait.jpg"
               alt="Vaidik Gandhi studio portrait"
@@ -323,19 +367,19 @@ export const HeroSection: React.FC = () => {
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] z-10 bg-gradient-to-t from-[#06080D] via-[#06080D]/70 to-transparent"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] z-10 bg-gradient-to-t from-[#070C15] via-[#070C15]/70 to-transparent"
             />
             <div className="absolute bottom-3 inset-x-3 z-20">
               <div className="p-3 rounded-xl obsidian-glass-strong">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-heading font-bold text-xs text-white">Vaidik Gandhi</span>
-                  <span className="px-1.5 py-0.5 rounded-full bg-[#38BDF8]/15 border border-[#38BDF8]/35 text-[9px] font-mono text-[#38BDF8]">
+                  <span className="font-heading font-bold text-xs text-[#F1F5F9]">Vaidik Gandhi</span>
+                  <span className="px-1.5 py-0.5 rounded-full bg-[#39D0BD]/15 border border-[#39D0BD]/35 text-[9px] font-mono text-[#39D0BD]">
                     IST
                   </span>
                 </div>
-                <div className="mt-1.5 flex flex-wrap gap-1 text-[9px] font-mono text-slate-300">
+                <div className="mt-1.5 flex flex-wrap gap-1 text-[9px] font-mono text-[#CBD5E1]">
                   {IDENTITY_TRAITS.slice(0, 3).map((trait) => (
-                    <span key={trait} className="px-1.5 py-0.5 rounded bg-white/[0.05] border border-white/[0.08]">
+                    <span key={trait} className="px-1.5 py-0.5 rounded bg-[#132238]/80 border border-[rgba(145,161,181,0.16)]">
                       {trait}
                     </span>
                   ))}
@@ -345,210 +389,38 @@ export const HeroSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Right 5 Cols: Desktop Framed Studio Portrait Monolith + Orbital Motion Graphics */}
+        {/* Right 5 Cols: Desktop Framed Studio Portrait Monolith + Orbital Radar Telemetry */}
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 18, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={
             shouldReduceMotion
               ? { duration: 0 }
-              : { duration: 0.52, delay: 0.08, ease: [0.16, 1, 0.3, 1] }
+              : { duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }
           }
           className="hidden lg:flex lg:col-span-5 justify-end relative"
         >
-          {/* Rotating Orbital SVG Blueprint Rings (Dual Counter-Orbit) */}
-          {!shouldReduceMotion && (
-            <>
-              <motion.svg
-                aria-hidden="true"
-                viewBox="0 0 460 460"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
-                className="pointer-events-none absolute -top-6 -right-8 w-[450px] h-[450px] opacity-40"
-              >
-                <circle
-                  cx="230"
-                  cy="230"
-                  r="214"
-                  fill="none"
-                  stroke="#38BDF8"
-                  strokeOpacity="0.25"
-                  strokeWidth="1"
-                  strokeDasharray="4 10"
-                />
-                <circle
-                  cx="230"
-                  cy="230"
-                  r="182"
-                  fill="none"
-                  stroke="#3B82F6"
-                  strokeOpacity="0.3"
-                  strokeWidth="1"
-                  strokeDasharray="24 14 6 14"
-                />
-              </motion.svg>
-              <motion.svg
-                aria-hidden="true"
-                viewBox="0 0 460 460"
-                animate={{ rotate: -360 }}
-                transition={{ duration: 34, repeat: Infinity, ease: "linear" }}
-                className="pointer-events-none absolute -top-6 -right-8 w-[450px] h-[450px] opacity-30"
-              >
-                <circle
-                  cx="230"
-                  cy="230"
-                  r="152"
-                  fill="none"
-                  stroke="#38BDF8"
-                  strokeOpacity="0.22"
-                  strokeWidth="1"
-                  strokeDasharray="2 16"
-                />
-              </motion.svg>
-            </>
-          )}
-          <TiltedCard
-            containerHeight={450}
-            containerWidth={390}
-            imageHeight={450}
-            imageWidth={390}
-            rotateAmplitude={6}
-            scaleOnHover={1.015}
-            glare={0.14}
-            showTooltip={false}
-            radius={16}
-            className="w-[390px] h-[450px] rounded-2xl border border-white/[0.12] bg-[#090B10] overflow-hidden shadow-[0_28px_80px_-28px_rgba(0,0,0,0.95)]"
-          >
-            <div className="relative w-[390px] h-[450px] bg-[#111827]">
-              {/* Top Specular Edge & Futuristic Corner Reticles */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-[1px] z-30 bg-gradient-to-r from-transparent via-[#38BDF8]/70 to-transparent"
-              />
-              <span aria-hidden="true" className="pointer-events-none absolute top-2.5 left-2.5 w-2.5 h-2.5 border-t border-l border-[#38BDF8]/70 z-30 rounded-tl-sm" />
-              <span aria-hidden="true" className="pointer-events-none absolute top-2.5 right-2.5 w-2.5 h-2.5 border-t border-r border-[#3B82F6]/70 z-30 rounded-tr-sm" />
-              <Image
-                src="/assets/vaidik_hero_portrait.jpg"
-                alt="Vaidik Gandhi studio portrait"
-                fill
-                sizes="390px"
-                className="object-cover object-top"
-                priority
-              />
-
-              {/* Seamless Bottom Charcoal-to-Obsidian Fade */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] z-10 bg-gradient-to-t from-[#050608] via-[#050608]/65 to-transparent"
-              />
-
-              {/* Top Corner Micro-Badges */}
-              <div className="absolute top-3.5 inset-x-3.5 z-20 flex items-center justify-between gap-2 text-[10px] font-mono">
-                <span className="px-2.5 py-1 rounded-full obsidian-glass text-white/85 tracking-wider">
-                  01 // BHOPAL, IN
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    proceduralAudio.tick();
-                    setPaletteOpen(true);
-                  }}
-                  className="px-2.5 py-1 rounded-full obsidian-glass text-white/80 hover:text-accent-android transition-colors inline-flex items-center gap-1 cursor-pointer"
-                >
-                  <Command className="w-2.5 h-2.5" />
-                  <span>K</span>
-                </button>
-              </div>
-
-              {/* Inset Bottom Glass Identity Strip */}
-              <div className="absolute bottom-3.5 inset-x-3.5 z-20">
-                <div className="p-3.5 rounded-xl obsidian-glass-strong">
-                  <div className="flex items-center justify-between gap-2">
-                    <div>
-                      <div className="font-heading font-bold text-sm text-white leading-tight">
-                        Vaidik Gandhi
-                      </div>
-                      <div className="text-[10px] font-mono text-typography-muted mt-0.5">
-                        Still early · Building with intent
-                      </div>
-                    </div>
-                    <span className="px-2 py-0.5 rounded-full bg-accent-android/15 border border-accent-android/35 text-[9px] font-mono text-accent-android uppercase tracking-wider inline-flex items-center gap-1.5">
-                      <span className="relative flex h-1.5 w-1.5">
-                        {!shouldReduceMotion && (
-                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-android opacity-75" />
-                        )}
-                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-accent-android" />
-                      </span>
-                      <span>IST</span>
-                    </span>
-                  </div>
-
-                  <div className="mt-2.5 pt-2.5 border-t border-white/[0.08] flex flex-wrap gap-1.5 text-[10px] font-mono text-slate-300">
-                    {IDENTITY_TRAITS.map((trait) => (
-                      <span
-                        key={trait}
-                        className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08]"
-                      >
-                        {trait}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </TiltedCard>
-        </motion.div>
-      </motion.div>
-
-      {/* Mobile Compact Identity Card (< md) */}
-      <motion.div
-        initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.4, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-        className="md:hidden relative z-10 mt-5 p-3.5 rounded-2xl bg-[#0C1524]/90 border border-[rgba(145,161,181,0.18)] backdrop-blur-md flex items-center gap-3.5"
-      >
-        <div className="relative w-12 h-12 rounded-xl overflow-hidden border border-[#39D0BD]/40 flex-shrink-0 bg-[#070C15]">
-          <Image
-            src="/assets/vaidik_hero_portrait.jpg"
-            alt="Vaidik Gandhi portrait"
-            fill
-            sizes="48px"
-            className="object-cover object-top"
-            priority
+          <PortraitTelemetryFrame
+            traits={IDENTITY_TRAITS}
+            onOpenPalette={() => setPaletteOpen(true)}
           />
-        </div>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-heading font-bold text-sm text-[#F1F5F9] truncate">
-              Vaidik Gandhi
-            </span>
-            <span className="px-2 py-0.5 rounded-full bg-[#39D0BD]/15 border border-[#39D0BD]/35 text-[9px] font-mono text-[#39D0BD] inline-flex items-center gap-1 shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#39D0BD]" />
-              <span>IST</span>
-            </span>
-          </div>
-          <div className="mt-1 flex flex-wrap gap-1 text-[9px] font-mono text-[#91A1B5]">
-            {IDENTITY_TRAITS.slice(0, 3).map((trait) => (
-              <span key={trait} className="px-1.5 py-0.5 rounded bg-[#132238] border border-[rgba(145,161,181,0.14)]">
-                {trait}
-              </span>
-            ))}
-          </div>
-        </div>
+        </motion.div>
       </motion.div>
 
       {/* Compact Shipped Apps Quick-Jump Bar (Balanced 3-Col Grid on Phones, Inline on Desktop) */}
       <div className="relative z-10 pt-3.5 pointer-events-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-t border-[rgba(145,161,181,0.12)]">
-        <span className="text-[10px] font-mono uppercase tracking-widest text-[#708198]">
-          Shipped on Google Play
+        <span className="text-[10px] font-mono uppercase tracking-widest text-[#708198] inline-flex items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#39D0BD]" />
+          <span>Shipped on Google Play</span>
         </span>
         <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2">
           {HERO_FLAGSHIPS.map((app) => (
             <Link
               key={app.id}
               href={app.href}
+              data-cursor="OPEN"
               onClick={() => proceduralAudio.tick()}
-              className="group inline-flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-3 min-h-[38px] sm:min-h-0 sm:py-1.5 rounded-full bg-[#0C1524] hover:bg-[#132238] border border-[rgba(145,161,181,0.16)] hover:border-[#39D0BD]/45 transition-colors active:scale-[0.97]"
+              className="group inline-flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-3 min-h-[38px] sm:min-h-0 sm:py-1.5 rounded-full bg-[#0C1524] hover:bg-[#132238] border border-[rgba(145,161,181,0.16)] hover:border-[#39D0BD]/45 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
             >
               <span className="relative w-4 h-4 rounded overflow-hidden flex-shrink-0">
                 <Image
