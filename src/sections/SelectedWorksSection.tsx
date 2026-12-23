@@ -255,7 +255,7 @@ export const SelectedWorksSection: React.FC = () => {
                   proceduralAudio.tick();
                   setLightboxIdx(idx);
                 }}
-                className="group/shot relative w-full rounded-xl border border-[rgba(145,161,181,0.16)] bg-[#070C15] overflow-hidden text-left cursor-pointer tech-frame"
+                className="group/shot relative w-full rounded-xl border border-[rgba(145,161,181,0.16)] bg-[#070C15] overflow-hidden text-left cursor-pointer tech-frame active:scale-[0.99] transition-transform"
               >
                 {/* Radial ambient product backlight */}
                 <div

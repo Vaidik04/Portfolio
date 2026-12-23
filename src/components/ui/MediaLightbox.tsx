@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
@@ -28,9 +28,14 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
   const isOpen = activeIndex !== null && slides.length > 0;
   const currentIdx = activeIndex ?? 0;
   const current = slides[currentIdx];
+  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
 
   useEffect(() => {
     if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         onClose();
@@ -43,8 +48,35 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
       }
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [isOpen, currentIdx, slides.length, onClose, onIndexChange]);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (slides.length <= 1) return;
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null || touchStartY.current === null || slides.length <= 1) return;
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    const dy = e.changedTouches[0].clientY - touchStartY.current;
+    touchStartX.current = null;
+    touchStartY.current = null;
+
+    // Trigger slide only on deliberate horizontal swipe
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+      proceduralAudio.tick();
+      if (dx < 0) {
+        onIndexChange((currentIdx + 1) % slides.length);
+      } else {
+        onIndexChange((currentIdx - 1 + slides.length) % slides.length);
+      }
+    }
+  };
 
   return (
     <AnimatePresence>
@@ -58,24 +90,24 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
           onClick={onClose}
-          className="fixed inset-0 z-[140] bg-black/90 backdrop-blur-xl flex flex-col items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-[140] bg-black/92 backdrop-blur-lg flex flex-col items-center justify-center p-4 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(1rem+env(safe-area-inset-bottom))] sm:p-8"
         >
           {/* Top Bar */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-5xl flex items-center justify-between gap-4 mb-4 text-xs font-mono"
+            className="w-full max-w-5xl flex items-center justify-between gap-4 mb-3 sm:mb-4 text-xs font-mono"
           >
             <div className="min-w-0">
-              <div className="text-white font-semibold truncate">{current.alt}</div>
+              <div className="text-[#F1F5F9] font-semibold truncate">{current.alt}</div>
               {current.caption && (
-                <div className="text-[11px] text-typography-muted truncate mt-0.5">
+                <div className="text-[11px] text-[#91A1B5] truncate mt-0.5">
                   {current.caption}
                 </div>
               )}
             </div>
             <div className="flex items-center gap-2 flex-shrink-0">
               {slides.length > 1 && (
-                <span className="text-[11px] text-typography-faint tabular-mono">
+                <span className="text-[11px] text-[#91A1B5] tabular-mono">
                   {String(currentIdx + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
                 </span>
               )}
@@ -86,22 +118,24 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
                   onClose();
                 }}
                 aria-label="Close lightbox"
-                className="w-9 h-9 rounded-md border border-white/15 bg-white/[0.04] hover:border-white/40 text-white flex items-center justify-center cursor-pointer transition-colors"
+                className="w-11 h-11 rounded-full border border-white/20 bg-[#0C1524] hover:border-[#39D0BD] text-[#F1F5F9] flex items-center justify-center cursor-pointer transition-colors active:scale-95"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
           </div>
 
-          {/* Stage */}
+          {/* Stage (Supports native touch swipe on phones) */}
           <motion.div
             key={current.src}
-            initial={{ opacity: 0, scale: 0.94, y: 8 }}
+            initial={{ opacity: 0, scale: 0.96, y: 6 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: -6 }}
-            transition={{ type: "spring", stiffness: 320, damping: 28 }}
+            exit={{ opacity: 0, scale: 0.97, y: -4 }}
+            transition={{ type: "spring", stiffness: 340, damping: 30 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-5xl h-[70vh] sm:h-[78vh] rounded-2xl border border-[rgba(145,161,181,0.22)] bg-[#070C15] tech-frame specular-edge overflow-hidden flex items-center justify-center shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            className="relative w-full max-w-5xl h-[68dvh] sm:h-[78dvh] rounded-2xl border border-[rgba(145,161,181,0.22)] bg-[#070C15] tech-frame specular-edge overflow-hidden flex items-center justify-center shadow-[0_32px_90px_rgba(0,0,0,0.85)] touch-pan-y"
           >
             {current.src.toLowerCase().endsWith(".pdf") ? (
               <iframe
@@ -115,7 +149,8 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
                 alt={current.alt}
                 fill
                 sizes="(max-width: 1024px) 96vw, 80vw"
-                className="object-contain p-3 sm:p-6"
+                className="object-contain p-3 sm:p-6 select-none"
+                draggable={false}
                 priority
               />
             )}
@@ -124,12 +159,13 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
               <>
                 <button
                   type="button"
+                  data-cursor="PREV"
                   onClick={() => {
                     proceduralAudio.tick();
                     onIndexChange((currentIdx - 1 + slides.length) % slides.length);
                   }}
                   aria-label="Previous image"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full obsidian-glass-strong flex items-center justify-center text-white hover:text-accent-android cursor-pointer transition-colors"
+                  className="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full obsidian-glass-strong flex items-center justify-center text-[#F1F5F9] hover:text-[#39D0BD] cursor-pointer transition-colors active:scale-95"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
@@ -141,13 +177,20 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
                     onIndexChange((currentIdx + 1) % slides.length);
                   }}
                   aria-label="Next image"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full obsidian-glass-strong flex items-center justify-center text-white hover:text-accent-android cursor-pointer transition-colors"
+                  className="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full obsidian-glass-strong flex items-center justify-center text-[#F1F5F9] hover:text-[#39D0BD] cursor-pointer transition-colors active:scale-95"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
               </>
             )}
           </motion.div>
+
+          {/* Subtle Mobile Swipe Hint */}
+          {slides.length > 1 && (
+            <div className="sm:hidden mt-3 text-[10px] font-mono uppercase tracking-widest text-[#687B92]">
+              Swipe left or right to browse
+            </div>
+          )}
         </motion.div>
       )}
     </AnimatePresence>

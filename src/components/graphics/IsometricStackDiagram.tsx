@@ -54,10 +54,54 @@ export const IsometricStackDiagram: React.FC<IsometricStackDiagramProps> = ({
         </span>
       </div>
 
+      {/* Mobile Touch-Friendly Stacked Layer Blueprint (< sm) */}
+      <div className="sm:hidden space-y-2 mt-2">
+        {layers.map((layer) => {
+          const isFocused = focusedLayer === layer.id;
+          return (
+            <button
+              key={layer.id}
+              type="button"
+              onClick={() => {
+                proceduralAudio.tick();
+                onSelectLayer(isFocused ? null : layer.id);
+              }}
+              className="w-full p-3 rounded-xl border text-left transition-colors cursor-pointer active:scale-[0.99] flex items-center justify-between gap-3"
+              style={{
+                backgroundColor: isFocused ? "#132238" : "#0C1524",
+                borderColor: isFocused ? layer.accent : "rgba(145,161,181,0.18)",
+              }}
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <span
+                  className="w-2.5 h-2.5 rounded-full flex-shrink-0"
+                  style={{ backgroundColor: layer.accent }}
+                />
+                <div className="min-w-0">
+                  <div className="text-[11px] font-mono font-bold text-[#F1F5F9] truncate">
+                    0{layer.id} · {layer.name}
+                  </div>
+                  <div
+                    className="text-[10px] font-mono truncate"
+                    style={{ color: layer.accent }}
+                  >
+                    {layer.tech}
+                  </div>
+                </div>
+              </div>
+              <span className="text-[10px] font-mono text-[#91A1B5] flex-shrink-0">
+                {isFocused ? "Active" : "Tap"}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Tablet / Desktop Isometric 5-Slab Projection */}
       <svg
         viewBox="0 0 600 415"
         fill="none"
-        className="w-full max-w-[680px] mx-auto h-auto select-none"
+        className="hidden sm:block w-full max-w-[680px] mx-auto h-auto select-none"
         role="img"
         aria-label="Interactive isometric 5-layer Android architecture stack"
       >

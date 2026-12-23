@@ -289,7 +289,7 @@ export const SignalFlowStrip: React.FC = () => {
                   setActiveId(stage.id);
                   setAutoCycle(false);
                 }}
-                className={`relative p-3 rounded-xl border text-left transition-colors cursor-pointer overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#39D0BD] active:scale-[0.98] ${
+                className={`relative p-3 min-h-[68px] rounded-xl border text-left transition-colors cursor-pointer overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#39D0BD] active:scale-[0.98] ${
                   idx === 4 ? "col-span-2 sm:col-span-1" : ""
                 } ${
                   isActive
