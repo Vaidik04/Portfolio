@@ -269,12 +269,186 @@ button {
   }
 }
 
+@keyframes scanline-glide {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.7;
+  }
+  82% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0;
+  }
+}
+
+@keyframes radar-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes border-trace {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes colon-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes signal-pulse-dash {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
 .animate-flowing-marquee {
   animation: flowing-marquee 18s linear infinite;
 }
 
+.animate-scanline-glide {
+  animation: scanline-glide 5.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-radar-spin {
+  animation: radar-spin 11s linear infinite;
+}
+
+.animate-colon-blink {
+  animation: colon-blink 1.4s steps(1, end) infinite;
+}
+
+.animate-signal-dash {
+  animation: signal-pulse-dash 1.8s linear infinite;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 5.5s ease-in-out infinite;
+}
+
+/* Precision Corner Brackets Surface */
+.tech-frame {
+  position: relative;
+}
+
+.tech-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(to right, rgba(57, 208, 189, 0.48) 1.5px, transparent 1.5px) 0 0 / 12px 12px no-repeat,
+    linear-gradient(to bottom, rgba(57, 208, 189, 0.48) 1.5px, transparent 1.5px) 0 0 / 12px 12px no-repeat,
+    linear-gradient(to left, rgba(101, 207, 229, 0.48) 1.5px, transparent 1.5px) 100% 0 / 12px 12px no-repeat,
+    linear-gradient(to bottom, rgba(101, 207, 229, 0.48) 1.5px, transparent 1.5px) 100% 0 / 12px 12px no-repeat,
+    linear-gradient(to right, rgba(101, 207, 229, 0.35) 1.5px, transparent 1.5px) 0 100% / 12px 12px no-repeat,
+    linear-gradient(to top, rgba(101, 207, 229, 0.35) 1.5px, transparent 1.5px) 0 100% / 12px 12px no-repeat,
+    linear-gradient(to left, rgba(57, 208, 189, 0.35) 1.5px, transparent 1.5px) 100% 100% / 12px 12px no-repeat,
+    linear-gradient(to top, rgba(57, 208, 189, 0.35) 1.5px, transparent 1.5px) 100% 100% / 12px 12px no-repeat;
+  opacity: 0.72;
+  transition: opacity 0.28s var(--ease-editorial);
+}
+
+.tech-frame:hover::after {
+  opacity: 1;
+}
+
+/* Shimmering Hairline Top Highlight */
+.specular-edge {
+  position: relative;
+}
+
+.specular-edge::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(57, 208, 189, 0.2) 20%,
+    rgba(101, 207, 229, 0.75) 50%,
+    rgba(57, 208, 189, 0.2) 80%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: border-trace 6s linear infinite;
+}
+
+/* Subtle CRT / Blueprint Micro-Grid Scan Overlay */
+.blueprint-scan {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(241, 245, 249, 0.03) 0px,
+    rgba(241, 245, 249, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Hero Holographic Accent Gradient Text */
+.text-teal-sheen {
+  background: linear-gradient(120deg, #F1F5F9 0%, #65CFE5 45%, #39D0BD 82%, #F1F5F9 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: border-trace 8s linear infinite;
+}
+
+/* Active Telemetry Card Halo */
+.card-telemetry-glow {
+  transition:
+    transform 0.32s var(--ease-editorial),
+    border-color 0.28s var(--ease-editorial),
+    box-shadow 0.32s var(--ease-editorial);
+}
+
+.card-telemetry-glow:hover {
+  border-color: rgba(57, 208, 189, 0.48);
+  box-shadow:
+    0 18px 48px -20px rgba(3, 7, 14, 0.92),
+    0 0 0 1px rgba(57, 208, 189, 0.14),
+    0 0 36px -14px rgba(57, 208, 189, 0.28);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-flowing-marquee {
+  .animate-flowing-marquee,
+  .animate-scanline-glide,
+  .animate-radar-spin,
+  .animate-colon-blink,
+  .animate-signal-dash,
+  .animate-float-gentle,
+  .specular-edge::before,
+  .text-teal-sheen {
     animation: none;
   }
 }
