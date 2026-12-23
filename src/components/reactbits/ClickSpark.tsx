@@ -188,6 +188,9 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
       if (!root || !layer) return;
 
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finePointer = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches ?? false;
+      // Skip dynamic canvas allocation during touch taps/scrolls on phones & tablets
+      if (!finePointer) return undefined;
       const bursts: Burst[] = [];
       let raf = 0;
       let lastPress = { time: -1e9, x: 0, y: 0 };

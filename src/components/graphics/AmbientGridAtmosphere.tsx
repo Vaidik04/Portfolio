@@ -1,16 +1,25 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { TopoField } from "@/components/graphics/TopoField";
 
 /**
  * Ambient architectural coordinate grid & subtle topographic atmosphere
- * rendered cleanly behind inner routes while keeping the homepage Hero crisp.
+ * rendered cleanly behind inner routes while keeping mobile lightweight.
  */
 export const AmbientGridAtmosphere: React.FC = () => {
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   return (
     <div
@@ -29,10 +38,10 @@ export const AmbientGridAtmosphere: React.FC = () => {
       {/* Precision Blueprint Coordinate Grid */}
       <div className="hero-coord-grid absolute inset-0 opacity-55" />
 
-      {/* Subtle Live Topographic Isoline Canvas on Inner Routes */}
-      {!isHome && (
-        <div className="hidden md:block absolute inset-0 opacity-65">
-          <TopoField opacity={0.42} levels={5} speed={0.2} interactive={false} />
+      {/* Mount Live Topographic Isoline Canvas only on tablet/desktop inner routes */}
+      {!isHome && isDesktop && (
+        <div className="absolute inset-0 opacity-65">
+          <TopoField opacity={0.4} levels={5} speed={0.2} interactive={false} />
         </div>
       )}
 

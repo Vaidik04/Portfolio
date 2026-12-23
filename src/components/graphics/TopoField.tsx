@@ -43,17 +43,26 @@ export const TopoField: React.FC<TopoFieldProps> = ({
     const parent = canvas.parentElement;
     if (!parent) return;
 
+    const isDesktop =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(min-width: 768px)").matches;
+    if (!isDesktop) return undefined;
+
     const staticOnly = Boolean(shouldReduceMotion) || displayMode === "fast";
     let width = 1;
     let height = 1;
     let cols = 1;
     let rows = 1;
-    let cell = 28;
+    let cell = 32;
     let grid = new Float32Array(1);
     let visible = true;
+    let scrolling = false;
+    let scrollTimer: ReturnType<typeof setTimeout> | undefined;
     let raf = 0;
     let time = 2.4;
     let last = 0;
+    let lastDraw = 0;
+    const FRAME_INTERVAL_MS = 33; // Smooth 30fps cap halves CPU/GPU cost for slow contour drift
 
     const pointer = {
       x: -9999,
@@ -245,8 +254,13 @@ export const TopoField: React.FC<TopoFieldProps> = ({
 
     const tick = (now: number) => {
       raf = 0;
-      if (!visible || document.hidden) return;
-      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
+      if (!visible || document.hidden || scrolling) return;
+      if (now - lastDraw < FRAME_INTERVAL_MS) {
+        raf = requestAnimationFrame(tick);
+        return;
+      }
+      lastDraw = now;
+      const dt = last ? Math.min(0.06, (now - last) / 1000) : 0.033;
       last = now;
       time += dt * speed;
 
@@ -268,10 +282,24 @@ export const TopoField: React.FC<TopoFieldProps> = ({
     };
 
     const wake = () => {
-      if (!staticOnly && !raf && visible && !document.hidden) {
+      if (!staticOnly && !raf && visible && !document.hidden && !scrolling) {
         last = 0;
         raf = requestAnimationFrame(tick);
       }
+    };
+
+    const onScroll = () => {
+      if (staticOnly) return;
+      scrolling = true;
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        scrolling = false;
+        wake();
+      }, 120);
     };
 
     const onPointerMove = (e: PointerEvent) => {
@@ -322,6 +350,7 @@ export const TopoField: React.FC<TopoFieldProps> = ({
       window.addEventListener("pointermove", onPointerMove, { passive: true });
       window.addEventListener("pointerdown", onPointerDown, { passive: true });
     }
+    window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("visibilitychange", onVisibility);
 
     resize();
@@ -330,10 +359,12 @@ export const TopoField: React.FC<TopoFieldProps> = ({
 
     return () => {
       cancelAnimationFrame(raf);
+      clearTimeout(scrollTimer);
       ro.disconnect();
       io.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [shouldReduceMotion, displayMode, interactive, levels, speed]);
