@@ -16,6 +16,7 @@ interface FlagshipCard {
   name: string;
   domain: string;
   tagline: string;
+  spec: string;
   accent: string;
   spotlight: string;
   icon: string;
@@ -31,8 +32,9 @@ const FLAGSHIPS: FlagshipCard[] = [
     name: "Girvi (गिरवी)",
     domain: "Amber · FinTech Ledger",
     tagline: "Offline pawn & loan ledger with deterministic 64-bit paise math.",
+    spec: "0 paise drift",
     accent: "#F0A35D",
-    spotlight: "rgba(240, 163, 93, 0.18)",
+    spotlight: "rgba(240, 163, 93, 0.2)",
     icon: "/assets/apps/girvi/logo.png",
     screen: "/assets/apps/girvi/01_dashboard.png",
     screenLabel: "Business Dashboard",
@@ -44,8 +46,9 @@ const FLAGSHIPS: FlagshipCard[] = [
     name: "JewelBill",
     domain: "Gold · Jewellery POS",
     tagline: "Jewellery billing, split GST invoices, and 240ms thermal receipts.",
+    spec: "240ms ESC/POS",
     accent: "#D6B56E",
-    spotlight: "rgba(214, 181, 110, 0.18)",
+    spotlight: "rgba(214, 181, 110, 0.2)",
     icon: "/assets/apps/jewelbill/logo.png",
     screen: "/assets/apps/jewelbill/04_view_invoice.png",
     screenLabel: "PDF Tax Invoice",
@@ -57,14 +60,82 @@ const FLAGSHIPS: FlagshipCard[] = [
     name: "AdvoKosh (एडवोकोश)",
     domain: "Blue · Legal Suite",
     tagline: "Encrypted case diary, client trust ledger, and BNS converter.",
+    spec: "AES-256 Vault",
     accent: "#79A9ED",
-    spotlight: "rgba(121, 169, 237, 0.18)",
+    spotlight: "rgba(121, 169, 237, 0.2)",
     icon: "/assets/apps/advokosh/logo.png",
     screen: "/assets/apps/advokosh/08_bns_converter.png",
     screenLabel: "BNS Section Converter",
     playUrl: "https://play.google.com/store/apps/details?id=com.vakalat.app",
   },
 ];
+
+const ProjectraGraphMini: React.FC<{ reduceMotion: boolean }> = ({ reduceMotion }) => {
+  const nodes = [
+    { x: 24, y: 20, label: "GIT", color: "#39D0BD" },
+    { x: 86, y: 12, label: "API", color: "#65CFE5" },
+    { x: 86, y: 44, label: "VEC", color: "#D6B56E" },
+    { x: 148, y: 28, label: "IDE", color: "#79A9ED" },
+  ];
+
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 176 58"
+      fill="none"
+      className="hidden sm:block w-[168px] h-[54px] flex-shrink-0 rounded-lg bg-[#070C15]/90 border border-[rgba(145,161,181,0.14)] p-1"
+    >
+      {/* Edges */}
+      <path d="M 24 20 L 86 12 L 148 28" stroke="rgba(57,208,189,0.28)" strokeWidth="1.2" />
+      <path d="M 24 20 L 86 44 L 148 28" stroke="rgba(101,207,229,0.26)" strokeWidth="1.2" />
+      <line x1="86" y1="12" x2="86" y2="44" stroke="rgba(145,161,181,0.22)" strokeWidth="1" strokeDasharray="2 3" />
+
+      {/* Travelling Packets */}
+      {!reduceMotion && (
+        <>
+          <circle r="2.2" fill="#39D0BD">
+            <animateMotion
+              dur="2.8s"
+              repeatCount="indefinite"
+              path="M 24 20 L 86 12 L 148 28"
+            />
+          </circle>
+          <circle r="2.2" fill="#D6B56E">
+            <animateMotion
+              dur="3.4s"
+              repeatCount="indefinite"
+              path="M 24 20 L 86 44 L 148 28"
+            />
+          </circle>
+        </>
+      )}
+
+      {/* Nodes */}
+      {nodes.map((node) => (
+        <g key={node.label}>
+          <circle
+            cx={node.x}
+            cy={node.y}
+            r="5.5"
+            fill="#0C1524"
+            stroke={node.color}
+            strokeWidth="1.4"
+          />
+          <text
+            x={node.x}
+            y={node.y + 13}
+            textAnchor="middle"
+            fill="rgba(145,161,181,0.75)"
+            fontSize="6.5"
+            fontFamily="var(--font-mono), monospace"
+          >
+            {node.label}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+};
 
 export const SelectedWorksSection: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
@@ -79,13 +150,14 @@ export const SelectedWorksSection: React.FC = () => {
   return (
     <section
       id="selected-works"
-      className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-[1280px] 2xl:max-w-[1440px] mx-auto w-full z-10 pointer-events-auto border-t border-[#E2E8F0]/[0.1]"
+      className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-[1280px] 2xl:max-w-[1440px] mx-auto w-full z-10 pointer-events-auto border-t border-[rgba(145,161,181,0.12)]"
     >
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E2E8F0]/[0.1]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[rgba(145,161,181,0.12)]">
         <div>
-          <div className="text-[11px] font-mono uppercase tracking-widest text-[#39D0BD] mb-2">
-            03 // Published Products
+          <div className="text-[11px] font-mono uppercase tracking-widest text-[#39D0BD] mb-2 inline-flex items-center gap-2">
+            <span className="w-4 h-[1px] bg-[#39D0BD]" />
+            <span>03 // Published Products</span>
           </div>
           <h2 className="swiss-heading font-heading font-bold text-[#F1F5F9]">
             Three launched Android apps.
@@ -94,8 +166,9 @@ export const SelectedWorksSection: React.FC = () => {
 
         <Link
           href="/projects"
+          data-cursor="CATALOG"
           onClick={() => proceduralAudio.tick()}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#39D0BD] hover:bg-[#57E0CF] text-[#070C15] font-mono font-bold text-xs uppercase tracking-wider self-start sm:self-auto transition-colors"
+          className="btn-chrome-sweep inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#39D0BD] hover:bg-[#57E0CF] text-[#070C15] font-mono font-bold text-xs uppercase tracking-wider self-start sm:self-auto transition-all hover:-translate-y-0.5 shadow-[0_0_24px_-8px_rgba(57,208,189,0.5)]"
         >
           <span>All {PROJECTS.length} Builds</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -107,125 +180,163 @@ export const SelectedWorksSection: React.FC = () => {
         {FLAGSHIPS.map((app, idx) => (
           <motion.div
             key={app.id}
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+            whileHover={shouldReduceMotion ? undefined : { y: -6 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={
               shouldReduceMotion
                 ? { duration: 0 }
-                : { duration: 0.38, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }
+                : { duration: 0.44, delay: idx * 0.09, ease: [0.16, 1, 0.3, 1] }
             }
             className="w-full"
           >
             <SpotlightCard
               spotlightColor={app.spotlight}
-              intensity={0.16}
-              borderGlow={0.35}
-              className="group relative h-full !rounded-2xl !bg-[#0C1524] border border-[rgba(145,161,181,0.16)] hover:border-[#39D0BD]/45 !p-4 sm:!p-5 flex flex-col justify-between gap-4 overflow-hidden transition-colors duration-300"
+              intensity={0.2}
+              borderGlow={0.42}
+              className="group relative h-full !rounded-2xl !bg-[#0C1524] border border-[rgba(145,161,181,0.16)] !p-4 sm:!p-5 flex flex-col justify-between gap-4 overflow-hidden card-telemetry-glow"
             >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] opacity-80"
-              style={{
-                background: `linear-gradient(90deg, transparent, ${app.accent}, transparent)`,
-              }}
-            />
-
-            <div>
-              <div className="flex items-center gap-3">
-                <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-white/15 bg-[#070C15] flex-shrink-0">
-                  <Image
-                    src={app.icon}
-                    alt={`${app.name} icon`}
-                    fill
-                    sizes="40px"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <div
-                    className="text-[10px] font-mono uppercase tracking-wider truncate"
-                    style={{ color: app.accent }}
-                  >
-                    {app.num} // {app.domain}
-                  </div>
-                  <h3 className="text-lg font-heading font-bold text-[#F1F5F9] truncate">
-                    {app.name}
-                  </h3>
-                </div>
-              </div>
-
-              <p className="mt-3 text-xs sm:text-sm text-[#91A1B5] font-sans leading-relaxed line-clamp-2">
-                {app.tagline}
-              </p>
-            </div>
-
-            {/* Framed Portrait Phone Showcase (Never Crops Into Status Bar) */}
-            <button
-              type="button"
-              onClick={() => {
-                proceduralAudio.tick();
-                setLightboxIdx(idx);
-              }}
-              className="group/shot relative w-full rounded-xl border border-[rgba(145,161,181,0.16)] bg-[#070C15] overflow-hidden text-left cursor-pointer"
-            >
-              <div
+              <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-30"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] opacity-85"
                 style={{
-                  background: `radial-gradient(circle at 50% 35%, ${app.spotlight}, transparent 70%)`,
+                  background: `linear-gradient(90deg, transparent, ${app.accent}, transparent)`,
                 }}
               />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute top-2.5 left-2.5 w-2.5 h-2.5 border-t border-l opacity-60 group-hover/shot:opacity-100 transition-opacity"
-                style={{ borderColor: app.accent }}
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute top-2.5 right-2.5 w-2.5 h-2.5 border-t border-r opacity-60 group-hover/shot:opacity-100 transition-opacity"
-                style={{ borderColor: app.accent }}
-              />
-              <div className="relative pt-4 pb-2 px-4 flex justify-center">
-                <div className="relative w-[142px] sm:w-[152px] aspect-[9/17] rounded-2xl overflow-hidden border border-white/15 bg-[#0C1524] shadow-[0_14px_34px_rgba(0,0,0,0.65)] transition-transform duration-300 group-hover/shot:scale-[1.03] group-hover/shot:-translate-y-0.5">
-                  <Image
-                    src={app.screen}
-                    alt={`${app.name} ${app.screenLabel}`}
-                    fill
-                    sizes="160px"
-                    className="object-cover object-top"
+
+              <div>
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div
+                      className="relative w-10 h-10 rounded-xl overflow-hidden border bg-[#070C15] flex-shrink-0 transition-transform duration-300 group-hover:scale-105"
+                      style={{ borderColor: `${app.accent}45` }}
+                    >
+                      <Image
+                        src={app.icon}
+                        alt={`${app.name} icon`}
+                        fill
+                        sizes="40px"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <div
+                        className="text-[10px] font-mono uppercase tracking-wider truncate"
+                        style={{ color: app.accent }}
+                      >
+                        {app.num} // {app.domain}
+                      </div>
+                      <h3 className="text-lg font-heading font-bold text-[#F1F5F9] truncate">
+                        {app.name}
+                      </h3>
+                    </div>
+                  </div>
+                </div>
+
+                <p className="mt-3 text-xs sm:text-sm text-[#91A1B5] font-sans leading-relaxed line-clamp-2">
+                  {app.tagline}
+                </p>
+
+                <div className="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#070C15] border border-[rgba(145,161,181,0.14)] text-[10px] font-mono">
+                  <span
+                    className="w-1.5 h-1.5 rounded-full"
+                    style={{ backgroundColor: app.accent }}
                   />
+                  <span className="text-[#CBD5E1]">{app.spec}</span>
                 </div>
               </div>
-              <div className="relative px-3.5 py-2.5 bg-[#0C1524]/95 border-t border-[rgba(145,161,181,0.12)] flex items-center justify-between text-[10px] font-mono text-[#F1F5F9]">
-                <span>{app.screenLabel}</span>
-                <ZoomIn className="w-3.5 h-3.5 text-[#39D0BD]" />
+
+              {/* Framed Portrait Hardware Phone Showcase with Dynamic Island & Scan Sweep */}
+              <button
+                type="button"
+                data-cursor="INSPECT"
+                onClick={() => {
+                  proceduralAudio.tick();
+                  setLightboxIdx(idx);
+                }}
+                className="group/shot relative w-full rounded-xl border border-[rgba(145,161,181,0.16)] bg-[#070C15] overflow-hidden text-left cursor-pointer tech-frame"
+              >
+                {/* Radial ambient product backlight */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-35 group-hover/shot:opacity-60 transition-opacity duration-500"
+                  style={{
+                    background: `radial-gradient(circle at 50% 40%, ${app.spotlight}, transparent 68%)`,
+                  }}
+                />
+                {/* Subtle Blueprint Grid Floor */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-30"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(to right, rgba(145,161,181,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(145,161,181,0.08) 1px, transparent 1px)",
+                    backgroundSize: "20px 20px",
+                  }}
+                />
+
+                <div className="relative pt-4 pb-2.5 px-4 flex justify-center">
+                  {/* Machined Phone Chassis */}
+                  <div className="relative w-[146px] sm:w-[156px] p-[4px] rounded-[22px] bg-gradient-to-b from-white/25 via-white/10 to-white/5 shadow-[0_20px_44px_rgba(0,0,0,0.75)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/shot:scale-[1.045] group-hover/shot:-translate-y-1.5">
+                    <div className="relative w-full aspect-[9/17] rounded-[18px] overflow-hidden bg-[#0C1524]">
+                      {/* Dynamic Island Camera Pill */}
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-1.5 left-1/2 -translate-x-1/2 w-10 h-2 rounded-full bg-[#070C15]/95 border border-white/10 z-20"
+                      />
+                      <Image
+                        src={app.screen}
+                        alt={`${app.name} ${app.screenLabel}`}
+                        fill
+                        sizes="164px"
+                        className="object-cover object-top"
+                      />
+                      {/* Specular Diagonal Glass Glare on Hover */}
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/18 to-transparent -translate-x-full group-hover/shot:translate-x-full transition-transform duration-700 ease-out"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="relative px-3.5 py-2.5 bg-[#0C1524]/95 border-t border-[rgba(145,161,181,0.12)] flex items-center justify-between text-[10px] font-mono text-[#F1F5F9]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span
+                      className="w-1.5 h-1.5 rounded-full"
+                      style={{ backgroundColor: app.accent }}
+                    />
+                    <span>{app.screenLabel}</span>
+                  </span>
+                  <ZoomIn className="w-3.5 h-3.5 text-[#39D0BD] transition-transform group-hover/shot:scale-110" />
+                </div>
+              </button>
+
+              <div className="flex items-center justify-between pt-1 text-xs font-mono">
+                <Link
+                  href={`/projects/${app.id}`}
+                  data-cursor="CASE STUDY"
+                  onClick={() => proceduralAudio.tick()}
+                  className="inline-flex items-center gap-1.5 font-semibold hover:underline"
+                  style={{ color: app.accent }}
+                >
+                  <span>Case Study</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+
+                <a
+                  href={app.playUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="PLAY STORE"
+                  className="inline-flex items-center gap-1.5 text-[#91A1B5] hover:text-[#F1F5F9] transition-colors"
+                >
+                  <Play className="w-3 h-3 fill-current" />
+                  <span>Play Store</span>
+                </a>
               </div>
-            </button>
-
-            <div className="flex items-center justify-between pt-1 text-xs font-mono">
-              <Link
-                href={`/projects/${app.id}`}
-                onClick={() => proceduralAudio.tick()}
-                className="inline-flex items-center gap-1.5 font-semibold hover:underline"
-                style={{ color: app.accent }}
-              >
-                <span>Case Study</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </Link>
-
-              <a
-                href={app.playUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[#94A3B8] hover:text-[#F8FAFC] transition-colors"
-              >
-                <Play className="w-3 h-3 fill-current" />
-                <span>Play Store</span>
-              </a>
-            </div>
-          </SpotlightCard>
+            </SpotlightCard>
           </motion.div>
         ))}
       </div>
@@ -235,65 +346,68 @@ export const SelectedWorksSection: React.FC = () => {
         initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
-        transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+        transition={
+          shouldReduceMotion
+            ? { duration: 0 }
+            : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }
+        }
         className="mt-5"
       >
         <SpotlightCard
-          spotlightColor="rgba(57, 208, 189, 0.16)"
-          intensity={0.16}
-          borderGlow={0.35}
-          className="group relative !rounded-2xl !bg-[#0C1524] border border-[rgba(145,161,181,0.16)] hover:border-[#39D0BD]/45 !p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 overflow-hidden transition-colors"
+          spotlightColor="rgba(57, 208, 189, 0.18)"
+          intensity={0.18}
+          borderGlow={0.38}
+          className="group relative !rounded-2xl !bg-[#0C1524] border border-[rgba(145,161,181,0.16)] !p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 overflow-hidden card-telemetry-glow specular-edge"
         >
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] opacity-75"
-            style={{
-              background: "linear-gradient(90deg, transparent, #38BDF8, #3B82F6, transparent)",
-            }}
-          />
-          <div className="flex items-start sm:items-center gap-3.5 min-w-0">
-            <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-[#38BDF8]/30 bg-[#06080D] flex-shrink-0 p-1.5">
+          <div className="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
+            <div className="relative w-11 h-11 rounded-xl overflow-hidden border border-[#39D0BD]/35 bg-[#070C15] flex-shrink-0 p-1.5 transition-transform duration-300 group-hover:scale-105">
               <Image
                 src="/assets/vaidiktech_symbol.svg"
                 alt="Projectra icon"
                 fill
-                sizes="40px"
+                sizes="44px"
                 className="object-contain p-1.5"
               />
             </div>
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-[#38BDF8]">
+              <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-[#39D0BD]">
                 <span>04 // Systems &amp; Applied AI</span>
-                <span className="text-[#64748B]">·</span>
-                <span className="text-[#94A3B8]">Next.js · FastAPI · pgvector · VS Code Ext</span>
+                <span className="text-[#687B92]">·</span>
+                <span className="text-[#91A1B5]">Next.js · FastAPI · pgvector · VS Code Ext</span>
               </div>
-              <h3 className="text-base sm:text-lg font-heading font-bold text-[#F8FAFC] mt-0.5">
+              <h3 className="text-base sm:text-lg font-heading font-bold text-[#F1F5F9] mt-0.5">
                 Projectra · Personal Developer Operating System
               </h3>
-              <p className="text-xs sm:text-sm text-[#94A3B8] font-sans mt-0.5 line-clamp-1">
+              <p className="text-xs sm:text-sm text-[#91A1B5] font-sans mt-0.5 line-clamp-1">
                 Reconstructs multi-repo engineering state in seconds via a 4-layer memory graph, GitHub webhooks, and citation-checked AI.
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs font-mono flex-shrink-0">
-            <Link
-              href="/projects/projectra"
-              onClick={() => proceduralAudio.tick()}
-              className="inline-flex items-center gap-1.5 font-semibold text-[#38BDF8] hover:underline"
-            >
-              <span>Case Study</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
-            <a
-              href="https://github.com/Vaidik04/Projectra"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#111827] hover:bg-[#1A2336] border border-[#E2E8F0]/15 text-[#F8FAFC] transition-colors"
-            >
-              <span>GitHub</span>
-              <ArrowUpRight className="w-3 h-3 text-[#38BDF8]" />
-            </a>
+          <div className="flex items-center justify-between lg:justify-end gap-4 flex-shrink-0">
+            <ProjectraGraphMini reduceMotion={Boolean(shouldReduceMotion)} />
+
+            <div className="flex flex-wrap items-center gap-3.5 text-xs font-mono flex-shrink-0">
+              <Link
+                href="/projects/projectra"
+                data-cursor="CASE STUDY"
+                onClick={() => proceduralAudio.tick()}
+                className="inline-flex items-center gap-1.5 font-semibold text-[#39D0BD] hover:text-[#65CFE5] hover:underline"
+              >
+                <span>Case Study</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+              <a
+                href="https://github.com/Vaidik04/Projectra"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="GITHUB"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#132238] hover:bg-[#1A2A40] border border-[rgba(145,161,181,0.2)] hover:border-[#39D0BD]/45 text-[#F1F5F9] transition-colors"
+              >
+                <span>GitHub</span>
+                <ArrowUpRight className="w-3 h-3 text-[#65CFE5]" />
+              </a>
+            </div>
           </div>
         </SpotlightCard>
       </motion.div>
