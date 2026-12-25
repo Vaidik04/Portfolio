@@ -17,7 +17,16 @@ export const ClosingStatementSection: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
   const { displayMode, isPlugPulled, isOffline } = useWorldStore();
   const [copied, setCopied] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
   const disconnected = isPlugPulled || isOffline;
+
+  React.useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px) and (pointer: fine)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   const handleCopy = async () => {
     proceduralAudio.tick();
@@ -48,21 +57,24 @@ export const ClosingStatementSection: React.FC = () => {
         }
         className="relative rounded-3xl border border-[rgba(145,161,181,0.18)] bg-[#0C1524] overflow-hidden px-6 sm:px-10 md:px-14 py-12 sm:py-16 md:py-20 text-center tech-frame specular-edge"
       >
-        {/* Live WebGL2 Aurora Horizon Shader */}
-        {!shouldReduceMotion && displayMode === "experience" && (
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-45">
+        {/* Live WebGL2 Aurora Horizon Shader (Desktop Only — never washes out mobile GPU cards!) */}
+        {isDesktop && !shouldReduceMotion && displayMode === "experience" && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-35 mix-blend-screen"
+          >
             <Aurora
               colorStops={
                 disconnected
                   ? ["#F0A35D", "#D6B56E", "#F43F5E"]
                   : ["#39D0BD", "#65CFE5", "#79A9ED"]
               }
-              amplitude={1.15}
-              blend={0.65}
-              speed={0.55}
-              height={0.48}
-              glow={0.85}
-              brightness={0.9}
+              amplitude={1.0}
+              blend={0.7}
+              speed={0.45}
+              height={0.46}
+              glow={0.8}
+              brightness={0.85}
               layers={2}
               direction="bottom"
               mouseInteraction

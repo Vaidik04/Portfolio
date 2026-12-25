@@ -119,7 +119,7 @@ export const MobileHeroStage: React.FC<MobileHeroStageProps> = ({ traits }) => {
       </div>
 
       {/* Stage Body */}
-      <div className="relative min-h-[156px]">
+      <div className="relative min-h-[138px]">
         <AnimatePresence mode="wait">
           {tab === "id" && (
             <motion.div
@@ -128,23 +128,17 @@ export const MobileHeroStage: React.FC<MobileHeroStageProps> = ({ traits }) => {
               animate={{ opacity: 1, y: 0 }}
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
               transition={{ duration: 0.2 }}
-              className="p-3.5 flex flex-col gap-3"
+              className="p-3 flex flex-col gap-2.5"
             >
               <div className="flex items-center gap-3.5">
-                {/* Portrait with Sweeping Mini Radar Halo */}
-                <div className="relative w-[68px] h-[68px] flex-shrink-0 flex items-center justify-center">
-                  {!shouldReduceMotion && (
-                    <motion.span
-                      aria-hidden="true"
-                      animate={{ rotate: 360 }}
-                      transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
-                      className="absolute -inset-1 rounded-2xl border border-dashed"
-                      style={{ borderColor: `${accent}66` }}
-                    />
-                  )}
+                {/* Portrait with Crisp Precision Ring (No awkward rotated square!) */}
+                <div className="relative w-16 h-16 flex-shrink-0 flex items-center justify-center">
                   <div
-                    className="relative w-16 h-16 rounded-xl overflow-hidden border bg-[#070C15]"
-                    style={{ borderColor: `${accent}70` }}
+                    className="relative w-16 h-16 rounded-2xl overflow-hidden border-2 bg-[#070C15]"
+                    style={{
+                      borderColor: `${accent}88`,
+                      boxShadow: `0 0 20px -6px ${accent}77`,
+                    }}
                   >
                     <Image
                       src="/assets/vaidik_hero_portrait.jpg"
@@ -154,16 +148,6 @@ export const MobileHeroStage: React.FC<MobileHeroStageProps> = ({ traits }) => {
                       className="object-cover object-top"
                       priority
                     />
-                    {/* Scanline */}
-                    {!shouldReduceMotion && (
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 top-0 h-4 animate-scanline-glide"
-                        style={{
-                          background: `linear-gradient(180deg, transparent, ${accent}55, transparent)`,
-                        }}
-                      />
-                    )}
                   </div>
                 </div>
 

@@ -126,7 +126,7 @@ export const HeroSection: React.FC = () => {
           coordRef.current.textContent = `PTR ${String(px).padStart(4, "0")} / ${String(py).padStart(4, "0")}`;
         }
       }}
-      className="relative md:min-h-[100dvh] flex flex-col justify-between pt-[calc(4.75rem+env(safe-area-inset-top))] sm:pt-24 pb-6 md:pb-7 px-4 sm:px-6 lg:px-8 max-w-7xl 2xl:max-w-[1440px] mx-auto w-full z-10 pointer-events-auto"
+      className="relative md:min-h-[100dvh] flex flex-col justify-between pt-[calc(4.35rem+env(safe-area-inset-top))] sm:pt-24 pb-5 md:pb-7 px-4 sm:px-6 lg:px-8 max-w-7xl 2xl:max-w-[1440px] mx-auto w-full z-10 pointer-events-auto"
     >
       {/* Live Discreet Cursor Telemetry Coordinate HUD (XL Desktop Only) */}
       <div
@@ -229,13 +229,13 @@ export const HeroSection: React.FC = () => {
           style={!shouldReduceMotion && isDesktop ? { y: textParallaxY } : undefined}
           className="hero-landscape-copy md:col-span-7 flex flex-col will-change-transform"
         >
-          <div className="mb-4 sm:mb-5 inline-flex flex-wrap items-center gap-2 w-fit max-w-full px-3 sm:px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-[#0C1524] border border-[rgba(145,161,181,0.18)] text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.15em] text-[#91A1B5]">
+          <div className="mb-3 sm:mb-5 inline-flex flex-wrap items-center gap-2 w-fit max-w-full px-3 sm:px-3.5 py-1.5 rounded-full bg-[#0C1524] border border-[rgba(145,161,181,0.18)] text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.15em] text-[#91A1B5]">
             <span
               className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
                 isDisconnected ? "bg-[#F0A35D] animate-ping" : "bg-[#39D0BD] shadow-[0_0_8px_#39D0BD]"
               }`}
             />
-            <span className="font-medium text-[#91A1B5]">
+            <span className="hidden md:inline font-medium text-[#91A1B5]">
               {isDesktop ? (
                 <DecryptedText
                   text="Vaidik Gandhi · Bhopal, IN"
@@ -250,10 +250,10 @@ export const HeroSection: React.FC = () => {
               )}
             </span>
             <span
-              className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-[10px] font-mono tracking-wider overflow-hidden min-w-[152px] sm:min-w-[164px] justify-center transition-colors duration-500 ${
+              className={`inline-flex items-center px-2 md:px-2.5 py-0.5 rounded-full md:border text-[10px] font-mono tracking-wider overflow-hidden md:min-w-[164px] justify-center transition-colors duration-500 ${
                 isDisconnected
-                  ? "bg-[#F0A35D]/12 border-[#F0A35D]/40 text-[#F0A35D]"
-                  : "bg-[#39D0BD]/12 border-[#39D0BD]/35 text-[#39D0BD]"
+                  ? "md:bg-[#F0A35D]/12 md:border-[#F0A35D]/40 text-[#F0A35D]"
+                  : "md:bg-[#39D0BD]/12 md:border-[#39D0BD]/35 text-[#39D0BD]"
               }`}
             >
               <AnimatePresence mode="wait" initial={false}>
@@ -312,7 +312,7 @@ export const HeroSection: React.FC = () => {
             initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.45, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-5 text-sm sm:text-base text-[#F3F6FA]/90 font-sans leading-relaxed max-w-[30rem]"
+            className="mt-3.5 sm:mt-5 text-sm sm:text-base text-[#F3F6FA]/90 font-sans leading-relaxed max-w-[30rem]"
           >
             I&apos;m <strong className="text-white font-semibold">Vaidik Gandhi</strong>. I build
             native, offline-first Android apps that run businesses.
@@ -322,7 +322,7 @@ export const HeroSection: React.FC = () => {
             initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.45, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3.5"
+            className="mt-4 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3.5"
           >
             <Magnetic strength={0.16} className="w-full sm:w-auto">
               <button
@@ -380,7 +380,7 @@ export const HeroSection: React.FC = () => {
           </motion.div>
 
           {/* Quiet Inline Email + Live Offline Kill-Switch */}
-          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-mono text-typography-faint">
+          <div className="mt-3.5 sm:mt-5 flex flex-wrap items-center gap-x-3.5 gap-y-2 text-[11px] font-mono text-typography-faint">
             <button
               type="button"
               data-cursor="COPY"
