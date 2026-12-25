@@ -173,8 +173,8 @@ const NeuralMonolithScene: React.FC<CoreSceneProps> = ({
         });
         slabMaterials.forEach((mat, idx) => {
           mat.uniforms.uTime.value = t;
-          mat.uniforms.uEncryptionSweep.value =
-            idx === 3 || focusedLayer === idx + 1 ? Math.sin(t * 2.0) * 0.5 + 0.5 : 0;
+          const isSweep = idx === 3 || focusedLayer === idx + 1;
+          mat.uniforms.uEncryptionSweep.value = isSweep ? ((t * 0.42 + idx * 0.25) % 1.0) : 0;
         });
       }
     }
@@ -287,11 +287,11 @@ const NeuralMonolithScene: React.FC<CoreSceneProps> = ({
         </lineSegments>
       </group>
 
-      {/* Exploded 5-Layer GLSL Glass Architecture Stack */}
-      <group ref={stackRef} visible={false} rotation={[0.42, -0.35, 0]}>
+      {/* Exploded 5-Layer Holographic Frosted Glass Stack */}
+      <group ref={stackRef} visible={false} rotation={[0.38, -0.35, 0]}>
         {slabMaterials.map((mat, idx) => (
           <mesh key={idx} material={mat} rotation={[-Math.PI / 2, 0, 0]}>
-            <planeGeometry args={[2.35, 2.35]} />
+            <planeGeometry args={[2.1, 2.1]} />
           </mesh>
         ))}
       </group>
@@ -353,7 +353,7 @@ export const InteractiveMonolithStage: React.FC = () => {
       ref={sectionRef}
       id="monolith-core"
       aria-label="Interactive 3D Sovereign Compute Core"
-      className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-[1280px] 2xl:max-w-[1440px] mx-auto w-full z-10 pointer-events-auto border-t border-[rgba(145,161,181,0.12)]"
+      className="relative py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-[1280px] 2xl:max-w-[1440px] mx-auto w-full z-10 pointer-events-auto border-t border-[rgba(145,161,181,0.12)]"
     >
       <motion.div
         initial={{ opacity: 0, y: 24 }}
@@ -368,7 +368,7 @@ export const InteractiveMonolithStage: React.FC = () => {
             <div>
               <div className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.2em] text-[#39D0BD] mb-2">
                 <Rotate3d className="w-3.5 h-3.5" />
-                <span>04 // WebGL Compute Core</span>
+                <span>03 // WebGL Compute Core</span>
               </div>
               <h2 className="swiss-heading font-heading font-bold text-[#F1F5F9]">
                 Sovereign Compute Monolith.
@@ -560,7 +560,7 @@ export const InteractiveMonolithStage: React.FC = () => {
             ) : !hasError ? (
               <Canvas
                 frameloop={inView ? "always" : "demand"}
-                camera={{ position: [0, 0.35, 6.2], fov: 40 }}
+                camera={{ position: [0, 0.35, 7.25], fov: 38 }}
                 dpr={isMobile ? [1, 1.25] : [1, 1.75]}
                 gl={{
                   antialias: !isMobile,

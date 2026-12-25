@@ -8,20 +8,17 @@ import { ScrollProgressBeam } from "@/components/ui/ScrollProgressBeam";
 import { EasterEggs } from "@/components/ui/EasterEggs";
 import { Navbar } from "@/components/navbar/Navbar";
 
-// Multi-Act Hyper-Interactive Personal Engineering Portfolio
+// Tight, High-Impact 5-Act Personal Engineering Portfolio
 import { HeroSection } from "@/sections/HeroSection";
-import { SignalFlowStrip } from "@/components/graphics/SignalFlowStrip";
 import { KineticVelocityBand } from "@/components/fx/KineticVelocityBand";
 import { SelectedWorksSection } from "@/sections/SelectedWorksSection";
-import { EngineeringFlexBento } from "@/sections/EngineeringFlexBento";
-import { SystemsMatrixMenu } from "@/components/fx/SystemsMatrixMenu";
 import { ClosingStatementSection } from "@/sections/ClosingStatementSection";
 import { FooterSection } from "@/sections/FooterSection";
 import ClickSpark from "@/components/reactbits/ClickSpark";
 
 import { useWorldStore } from "@/store/useWorldStore";
 
-// Lazy-load the Three.js / React Three Fiber interactive 3D core for ultra-fast initial load
+// Lazy-load the Three.js / React Three Fiber interactive 3D core
 const InteractiveMonolithStage = dynamic(
   () =>
     import("@/components/fx/InteractiveMonolithStage").then(
@@ -52,15 +49,13 @@ export default function Home() {
       }
 
       const nextSection =
-        p < 0.14
+        p < 0.22
           ? "hero"
-          : p < 0.34
+          : p < 0.56
             ? "flightdeck"
-            : p < 0.56
+            : p < 0.82
               ? "architecture"
-              : p < 0.78
-                ? "proof"
-                : "contact";
+              : "contact";
 
       if (nextSection !== lastSection) {
         lastSection = nextSection;
@@ -107,7 +102,7 @@ export default function Home() {
       {/* 3. Hairline Swiss Navigation */}
       <Navbar />
 
-      {/* 4. Multi-Act Hyper-Interactive Flow with Tactile ClickSpark */}
+      {/* 4. Focused 5-Act Hyper-Interactive Flow (No Endless Scroll!) */}
       <ClickSpark
         sparkColor={
           disconnected
@@ -122,11 +117,8 @@ export default function Home() {
         <main className="relative z-10 flex flex-col min-h-screen pointer-events-auto w-full max-w-full overflow-x-clip">
           <HeroSection />
           <KineticVelocityBand />
-          <SignalFlowStrip />
           <SelectedWorksSection />
           <InteractiveMonolithStage />
-          <EngineeringFlexBento />
-          <SystemsMatrixMenu />
           <ClosingStatementSection />
           <FooterSection />
         </main>

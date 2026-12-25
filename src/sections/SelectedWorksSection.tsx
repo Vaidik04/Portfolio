@@ -176,14 +176,14 @@ export const SelectedWorksSection: React.FC = () => {
   return (
     <section
       id="selected-works"
-      className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-[1280px] 2xl:max-w-[1440px] mx-auto w-full z-10 pointer-events-auto border-t border-[rgba(145,161,181,0.12)]"
+      className="relative py-9 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-[1280px] 2xl:max-w-[1440px] mx-auto w-full z-10 pointer-events-auto border-t border-[rgba(145,161,181,0.12)]"
     >
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[rgba(145,161,181,0.12)]">
         <div>
           <div className="text-[11px] font-mono uppercase tracking-widest text-[#39D0BD] mb-2 inline-flex items-center gap-2">
             <span className="w-4 h-[1px] bg-[#39D0BD]" />
-            <span>03 // Published Products</span>
+            <span>02 // Published Products</span>
           </div>
           <h2 className="swiss-heading font-heading font-bold text-[#F1F5F9]">
             Three launched Android apps.

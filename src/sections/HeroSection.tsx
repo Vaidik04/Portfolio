@@ -126,7 +126,7 @@ export const HeroSection: React.FC = () => {
           coordRef.current.textContent = `PTR ${String(px).padStart(4, "0")} / ${String(py).padStart(4, "0")}`;
         }
       }}
-      className="relative md:min-h-[100dvh] flex flex-col justify-between pt-[calc(4.35rem+env(safe-area-inset-top))] sm:pt-24 pb-5 md:pb-7 px-4 sm:px-6 lg:px-8 max-w-7xl 2xl:max-w-[1440px] mx-auto w-full z-10 pointer-events-auto"
+      className="relative min-h-[100svh] md:min-h-[100dvh] flex flex-col justify-between pt-[calc(4.15rem+env(safe-area-inset-top))] sm:pt-24 pb-[calc(5.1rem+env(safe-area-inset-bottom))] md:pb-7 px-4 sm:px-6 lg:px-8 max-w-7xl 2xl:max-w-[1440px] mx-auto w-full z-10 pointer-events-auto"
     >
       {/* Live Discreet Cursor Telemetry Coordinate HUD (XL Desktop Only) */}
       <div
@@ -275,7 +275,7 @@ export const HeroSection: React.FC = () => {
             </span>
           </div>
 
-          <h1 className="swiss-display font-heading font-bold text-[#F1F5F9]">
+          <h1 className="font-heading font-bold text-[#F1F5F9] text-[clamp(2rem,8.4vw,2.75rem)] md:text-[clamp(2.6rem,4.6vw,5.05rem)] leading-[0.98] tracking-[-0.036em]">
             <span className="block overflow-hidden pb-0.5">
               <motion.span
                 initial={shouldReduceMotion ? false : { y: "105%", opacity: 0 }}
@@ -401,7 +401,7 @@ export const HeroSection: React.FC = () => {
               )}
             </button>
 
-            <span className="hidden sm:inline text-white/15">·</span>
+            <span className="hidden md:inline text-white/15">·</span>
 
             <button
               type="button"
@@ -418,7 +418,7 @@ export const HeroSection: React.FC = () => {
                   toast.success("Cloud Link Restored", "Ambient spectrum reset to teal.");
                 }
               }}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border transition-all cursor-pointer ${
+              className={`hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border transition-all cursor-pointer ${
                 isDisconnected
                   ? "bg-[#F0A35D]/15 border-[#F0A35D]/60 text-[#F0A35D]"
                   : "bg-[#0C1524]/80 border-[rgba(145,161,181,0.18)] text-[#91A1B5] hover:border-[#F0A35D]/50 hover:text-[#F0A35D]"

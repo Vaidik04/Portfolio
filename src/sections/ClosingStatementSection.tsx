@@ -44,7 +44,7 @@ export const ClosingStatementSection: React.FC = () => {
     <section
       id="closing"
       aria-label="Contact call to action"
-      className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-[1280px] 2xl:max-w-[1440px] mx-auto w-full z-10 pointer-events-auto border-t border-[rgba(145,161,181,0.12)]"
+      className="relative py-10 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-[1280px] 2xl:max-w-[1440px] mx-auto w-full z-10 pointer-events-auto border-t border-[rgba(145,161,181,0.12)]"
     >
       <motion.div
         initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
@@ -55,7 +55,7 @@ export const ClosingStatementSection: React.FC = () => {
             ? { duration: 0 }
             : { duration: 0.55, ease: [0.16, 1, 0.3, 1] }
         }
-        className="relative rounded-3xl border border-[rgba(145,161,181,0.18)] bg-[#0C1524] overflow-hidden px-6 sm:px-10 md:px-14 py-12 sm:py-16 md:py-20 text-center tech-frame specular-edge"
+        className="relative rounded-3xl border border-[rgba(145,161,181,0.18)] bg-[#0C1524] overflow-hidden px-5 sm:px-10 md:px-14 py-9 sm:py-14 text-center tech-frame specular-edge"
       >
         {/* Live WebGL2 Aurora Horizon Shader (Desktop Only — never washes out mobile GPU cards!) */}
         {isDesktop && !shouldReduceMotion && displayMode === "experience" && (
@@ -120,7 +120,7 @@ export const ClosingStatementSection: React.FC = () => {
               )}
               <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#39D0BD]" />
             </span>
-            <span>07 // Available for Collaboration</span>
+            <span>04 // Available for Collaboration</span>
           </div>
 
           {/* Mobile Kinetic Brand Banner */}
