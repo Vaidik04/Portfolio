@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
@@ -10,10 +10,16 @@ import {
   Compass,
   FlaskConical,
   Layers,
+  Pause,
+  Play,
+  Power,
   ShieldCheck,
   Terminal,
   Award,
   Package,
+  Wifi,
+  WifiOff,
+  HardDrive,
 } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 import { CERTIFICATES } from "@/data/certificates";
@@ -86,10 +92,20 @@ const MINI_ISO_LAYERS: IsoLayerSpec[] = [
 
 export const EngineeringFlexBento: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
-  const { openTerminal } = useWorldStore();
+  const { openTerminal, isPlugPulled, isOffline, togglePlug } = useWorldStore();
   const [txCount, setTxCount] = useState<number>(10000);
+  const [streaming, setStreaming] = useState<boolean>(false);
   const [cliKey, setCliKey] = useState<CliKey>("apps");
   const [isoLayer, setIsoLayer] = useState<number | null>(2);
+  const disconnected = isPlugPulled || isOffline;
+
+  useEffect(() => {
+    if (!streaming || shouldReduceMotion) return;
+    const id = setInterval(() => {
+      setTxCount((prev) => (prev >= 100000 ? 500 : prev + 1250));
+    }, 110);
+    return () => clearInterval(id);
+  }, [streaming, shouldReduceMotion]);
 
   // Actual live IEEE-754 float accumulation vs exact 64-bit integer paise math
   const mathProof = useMemo(() => {
@@ -142,7 +158,7 @@ export const EngineeringFlexBento: React.FC = () => {
         <div>
           <div className="text-[11px] font-mono uppercase tracking-widest text-[#39D0BD] mb-2 inline-flex items-center gap-2">
             <span className="w-4 h-[1px] bg-[#39D0BD]" />
-            <span>04 // Engineering Workbench</span>
+            <span>05 // Engineering Workbench</span>
           </div>
           <h2 className="swiss-heading font-heading font-bold text-[#F1F5F9]">
             Don&apos;t just read claims. Test them live.
@@ -196,45 +212,65 @@ export const EngineeringFlexBento: React.FC = () => {
               <Badge status="verified">REPRODUCIBLE</Badge>
             </div>
 
-            {/* Transaction Count Selector */}
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#687B92] mr-1">
-                Entries:
-              </span>
-              {TX_COUNTS.map((count) => {
-                const active = count === txCount;
-                return (
-                  <button
-                    key={count}
-                    type="button"
-                    data-cursor={`${count.toLocaleString("en-IN")} TX`}
-                    onClick={() => {
-                      proceduralAudio.tick();
-                      setTxCount(count);
-                    }}
-                    className={`relative px-3 py-1.5 rounded-lg text-[11px] font-mono transition-colors cursor-pointer ${
-                      active
-                        ? "text-[#070C15] font-bold"
-                        : "bg-[#070C15] border border-[rgba(145,161,181,0.16)] text-[#91A1B5] hover:text-[#F1F5F9] hover:border-[#39D0BD]/40"
-                    }`}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="txCountPill"
-                        transition={
-                          shouldReduceMotion
-                            ? { duration: 0 }
-                            : { type: "spring", stiffness: 420, damping: 32 }
-                        }
-                        className="absolute inset-0 rounded-lg bg-[#39D0BD]"
-                      />
-                    )}
-                    <span className="relative z-10 tabular-nums">
-                      {count.toLocaleString("en-IN")}
-                    </span>
-                  </button>
-                );
-              })}
+            {/* Transaction Count Selector + Live Stream Button */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#687B92] mr-1">
+                  Entries:
+                </span>
+                {TX_COUNTS.map((count) => {
+                  const active = count === txCount && !streaming;
+                  return (
+                    <button
+                      key={count}
+                      type="button"
+                      data-cursor={`${count.toLocaleString("en-IN")} TX`}
+                      onClick={() => {
+                        proceduralAudio.tick();
+                        setStreaming(false);
+                        setTxCount(count);
+                      }}
+                      className={`relative px-3 py-1.5 rounded-lg text-[11px] font-mono transition-colors cursor-pointer ${
+                        active
+                          ? "text-[#070C15] font-bold"
+                          : "bg-[#070C15] border border-[rgba(145,161,181,0.16)] text-[#91A1B5] hover:text-[#F1F5F9] hover:border-[#39D0BD]/40"
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="txCountPill"
+                          transition={
+                            shouldReduceMotion
+                              ? { duration: 0 }
+                              : { type: "spring", stiffness: 420, damping: 32 }
+                          }
+                          className="absolute inset-0 rounded-lg bg-[#39D0BD]"
+                        />
+                      )}
+                      <span className="relative z-10 tabular-nums">
+                        {count.toLocaleString("en-IN")}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                data-cursor={streaming ? "PAUSE" : "STREAM"}
+                onClick={() => {
+                  proceduralAudio.tick();
+                  setStreaming((s) => !s);
+                }}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-mono uppercase tracking-wider border transition-colors cursor-pointer ${
+                  streaming
+                    ? "bg-[#F0A35D]/20 border-[#F0A35D]/60 text-[#F0A35D]"
+                    : "bg-[#070C15] border-[#39D0BD]/40 text-[#39D0BD] hover:bg-[#132238]"
+                }`}
+              >
+                {streaming ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+                <span>{streaming ? `Live ${txCount.toLocaleString("en-IN")}` : "Stream"}</span>
+              </button>
             </div>
 
             {/* Side-by-Side Live Proof Readout */}
@@ -532,6 +568,144 @@ export const EngineeringFlexBento: React.FC = () => {
                   <span>About</span>
                   <ArrowUpRight className="w-3 h-3" />
                 </Link>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+        {/* TILE E (12 Cols): Live Sovereign Kill-Switch Packet Simulator */}
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={
+            shouldReduceMotion
+              ? { duration: 0 }
+              : { duration: 0.45, delay: 0.16, ease: [0.16, 1, 0.3, 1] }
+          }
+          className="lg:col-span-12"
+        >
+          <div className="rounded-2xl bg-[#0C1524] border border-[rgba(145,161,181,0.18)] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6 tech-frame specular-edge">
+            <div className="lg:max-w-sm space-y-2">
+              <div className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-[#39D0BD]">
+                {disconnected ? (
+                  <WifiOff className="w-3.5 h-3.5 text-[#F0A35D]" />
+                ) : (
+                  <Wifi className="w-3.5 h-3.5 text-[#39D0BD]" />
+                )}
+                <span className={disconnected ? "text-[#F0A35D]" : "text-[#39D0BD]"}>
+                  {disconnected ? "Cloud Outage Active" : "Global Kill-Switch Sim"}
+                </span>
+              </div>
+              <h3 className="text-lg font-heading font-bold text-[#F1F5F9]">
+                Pull the Plug. Watch Local-First Survive.
+              </h3>
+              <p className="text-xs text-[#91A1B5] font-sans leading-relaxed">
+                This switch severs the cloud lane site-wide (including the WebGL2 shader spectrum &amp; 3D monolith core) while local SQLite WAL continues at zero latency.
+              </p>
+              <button
+                type="button"
+                data-cursor={disconnected ? "RESTORE" : "KILL CLOUD"}
+                onClick={togglePlug}
+                className={`mt-2 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border font-mono text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                  disconnected
+                    ? "bg-[#F0A35D]/20 border-[#F0A35D]/70 text-[#F0A35D]"
+                    : "bg-[#070C15] border-[#F43F5E]/40 hover:border-[#F43F5E] text-[#F1F5F9] hover:text-[#F43F5E]"
+                }`}
+              >
+                <Power className="w-3.5 h-3.5" />
+                <span>{disconnected ? "Restore Cloud Link" : "Sever Cloud Connection"}</span>
+              </button>
+            </div>
+
+            {/* Live Dual-Lane Packet Telemetry SVG */}
+            <div className="flex-1 rounded-xl bg-[#070C15] border border-[rgba(145,161,181,0.14)] p-4 grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-[11px]">
+              {/* Cloud Lane */}
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-[#91A1B5]">Cloud API Lane</span>
+                  <span className={disconnected ? "text-[#F43F5E]" : "text-[#65CFE5]"}>
+                    {disconnected ? "DROPPED · 503" : "42ms RTT"}
+                  </span>
+                </div>
+                <svg viewBox="0 0 260 44" fill="none" className="w-full h-11">
+                  <rect x="4" y="10" width="52" height="24" rx="6" fill="#0C1524" stroke="rgba(145,161,181,0.3)" />
+                  <text x="30" y="25" textAnchor="middle" fill="#F1F5F9" fontSize="8">APP</text>
+                  <line
+                    x1="56"
+                    y1="22"
+                    x2={disconnected ? "128" : "200"}
+                    y2="22"
+                    stroke={disconnected ? "#F43F5E" : "#65CFE5"}
+                    strokeWidth="2"
+                    strokeDasharray="5 5"
+                  />
+                  {disconnected && (
+                    <g>
+                      <line x1="126" y1="8" x2="142" y2="36" stroke="#F43F5E" strokeWidth="2.5" strokeLinecap="round" />
+                      <line x1="142" y1="8" x2="126" y2="36" stroke="#F43F5E" strokeWidth="2.5" strokeLinecap="round" />
+                    </g>
+                  )}
+                  {!disconnected && !shouldReduceMotion && (
+                    <circle r="3.5" fill="#65CFE5">
+                      <animateMotion dur="1.4s" repeatCount="indefinite" path="M 56 22 L 200 22" />
+                    </circle>
+                  )}
+                  <rect
+                    x="200"
+                    y="10"
+                    width="56"
+                    height="24"
+                    rx="6"
+                    fill="#0C1524"
+                    stroke={disconnected ? "#F43F5E" : "#65CFE5"}
+                    opacity={disconnected ? 0.4 : 1}
+                  />
+                  <text x="228" y="25" textAnchor="middle" fill={disconnected ? "#F43F5E" : "#65CFE5"} fontSize="8">
+                    CLOUD
+                  </text>
+                </svg>
+              </div>
+
+              {/* Local SQLite WAL Lane */}
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex items-center gap-1.5 text-[#91A1B5]">
+                    <HardDrive className="w-3 h-3 text-[#39D0BD]" />
+                    <span>Room SQLite WAL</span>
+                  </span>
+                  <span className={disconnected ? "text-[#F0A35D]" : "text-[#39D0BD]"}>
+                    {disconnected ? "100% LOCAL · <4ms" : "SYNCED · <4ms"}
+                  </span>
+                </div>
+                <svg viewBox="0 0 260 44" fill="none" className="w-full h-11">
+                  <rect x="4" y="10" width="52" height="24" rx="6" fill="#0C1524" stroke="#39D0BD" />
+                  <text x="30" y="25" textAnchor="middle" fill="#F1F5F9" fontSize="8">APP</text>
+                  <line
+                    x1="56"
+                    y1="22"
+                    x2="200"
+                    y2="22"
+                    stroke={disconnected ? "#F0A35D" : "#39D0BD"}
+                    strokeWidth="2.2"
+                  />
+                  {!shouldReduceMotion && (
+                    <circle r="3.5" fill={disconnected ? "#F0A35D" : "#39D0BD"}>
+                      <animateMotion dur="0.72s" repeatCount="indefinite" path="M 56 22 L 200 22" />
+                    </circle>
+                  )}
+                  <rect
+                    x="200"
+                    y="10"
+                    width="56"
+                    height="24"
+                    rx="6"
+                    fill="#0C1524"
+                    stroke={disconnected ? "#F0A35D" : "#39D0BD"}
+                  />
+                  <text x="228" y="25" textAnchor="middle" fill={disconnected ? "#F0A35D" : "#39D0BD"} fontSize="8">
+                    SQLITE
+                  </text>
+                </svg>
               </div>
             </div>
           </div>

@@ -8,6 +8,8 @@ import { BackToTop } from "@/components/ui/BackToTop";
 import { Toaster } from "@/components/ds/Toast";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { AmbientGridAtmosphere } from "@/components/graphics/AmbientGridAtmosphere";
+import { HyperAtmosphere } from "@/components/fx/HyperAtmosphere";
+import { SpatialFXDeck } from "@/components/fx/SpatialFXDeck";
 import { getSiteUrl } from "@/lib/siteUrl";
 import "./globals.css";
 
@@ -250,6 +252,9 @@ export default function RootLayout({
         {/* Ambient Blueprint Grid, Coordinate Reticles & Inner-Route TopoField */}
         <AmbientGridAtmosphere />
 
+        {/* Live WebGL2 Atmospheric Shaders (Rays / Beams / Aurora) & Navier-Stokes Fluid Ink */}
+        <HyperAtmosphere />
+
         {/* Subtle Desktop Architectural Container Blueprint Rails */}
         <div
           aria-hidden="true"
@@ -258,6 +263,9 @@ export default function RootLayout({
 
         {/* Subtle Desktop Interactive Cursor */}
         <CustomCursor />
+
+        {/* Floating Spatial FX & Telemetry Control Deck */}
+        <SpatialFXDeck />
 
         {/* Real Offline Service Worker & Connectivity Sentinel */}
         <ServiceWorkerSentinel />

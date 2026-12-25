@@ -16,12 +16,28 @@ export type SectionId =
   | "contact";
 
 export type DisplayMode = "experience" | "fast";
+export type BackdropMode = "beams" | "aurora" | "rays" | "topo";
 
 export interface WorldState {
   // Display Mode: "experience" (Full 3D WebGPU/WebGL2 World) or "fast" (2D Editorial High-Speed)
   displayMode: DisplayMode;
   setDisplayMode: (mode: DisplayMode) => void;
   toggleDisplayMode: () => void;
+
+  // Live WebGL2 Atmospheric Backdrop Shader
+  backdropMode: BackdropMode;
+  setBackdropMode: (mode: BackdropMode) => void;
+  cycleBackdropMode: () => void;
+
+  // Interactive Navier-Stokes Fluid Cursor Trail
+  fluidCursorEnabled: boolean;
+  setFluidCursorEnabled: (enabled: boolean) => void;
+  toggleFluidCursor: () => void;
+
+  // Spatial FX Control Deck panel state
+  fxDeckOpen: boolean;
+  setFxDeckOpen: (open: boolean) => void;
+  toggleFxDeck: () => void;
 
   // The Big Idea: "Pull the Plug" Signature State
   isPlugPulled: boolean;
@@ -125,6 +141,35 @@ export const useWorldStore = create<WorldState>((set, get) => ({
       } catch {}
     }
     set({ displayMode: next });
+  },
+
+  backdropMode: "rays",
+  setBackdropMode: (backdropMode) => {
+    proceduralAudio.tick();
+    set({ backdropMode });
+  },
+  cycleBackdropMode: () => {
+    const order: BackdropMode[] = ["rays", "beams", "aurora", "topo"];
+    const next = order[(order.indexOf(get().backdropMode) + 1) % order.length];
+    proceduralAudio.tick();
+    set({ backdropMode: next });
+  },
+
+  fluidCursorEnabled: true,
+  setFluidCursorEnabled: (fluidCursorEnabled) => {
+    proceduralAudio.tick();
+    set({ fluidCursorEnabled });
+  },
+  toggleFluidCursor: () => {
+    proceduralAudio.tick();
+    set((s) => ({ fluidCursorEnabled: !s.fluidCursorEnabled }));
+  },
+
+  fxDeckOpen: false,
+  setFxDeckOpen: (fxDeckOpen) => set({ fxDeckOpen }),
+  toggleFxDeck: () => {
+    proceduralAudio.tick();
+    set((s) => ({ fxDeckOpen: !s.fxDeckOpen }));
   },
 
   isPlugPulled: false,

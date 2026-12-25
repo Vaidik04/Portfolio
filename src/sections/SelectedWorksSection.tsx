@@ -3,12 +3,17 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Play, ZoomIn } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { MediaLightbox, type LightboxSlide } from "@/components/ui/MediaLightbox";
 import SpotlightCard from "@/components/reactbits/SpotlightCard";
+
+interface FlagshipScreen {
+  src: string;
+  label: string;
+}
 
 interface FlagshipCard {
   id: string;
@@ -20,8 +25,7 @@ interface FlagshipCard {
   accent: string;
   spotlight: string;
   icon: string;
-  screen: string;
-  screenLabel: string;
+  screens: FlagshipScreen[];
   playUrl: string;
 }
 
@@ -29,43 +33,52 @@ const FLAGSHIPS: FlagshipCard[] = [
   {
     id: "girvi",
     num: "01",
-    name: "Girvi (गिरवी)",
-    domain: "Amber · FinTech Ledger",
+    name: "Girvi",
+    domain: "Amber · FinTech",
     tagline: "Offline pawn & loan ledger with deterministic 64-bit paise math.",
     spec: "0 paise drift",
     accent: "#F0A35D",
-    spotlight: "rgba(240, 163, 93, 0.2)",
+    spotlight: "rgba(240, 163, 93, 0.22)",
     icon: "/assets/apps/girvi/logo.png",
-    screen: "/assets/apps/girvi/01_dashboard.png",
-    screenLabel: "Business Dashboard",
+    screens: [
+      { src: "/assets/apps/girvi/01_dashboard.png", label: "Dashboard" },
+      { src: "/assets/apps/girvi/03_calculator_compound.png", label: "Compound" },
+      { src: "/assets/apps/girvi/06_reports.png", label: "Reports" },
+    ],
     playUrl: "https://play.google.com/store/apps/details?id=com.girvi.app",
   },
   {
     id: "jewelbill",
     num: "02",
     name: "JewelBill",
-    domain: "Gold · Jewellery POS",
+    domain: "Gold · Jewellery",
     tagline: "Jewellery billing, split GST invoices, and 240ms thermal receipts.",
     spec: "240ms ESC/POS",
     accent: "#D6B56E",
-    spotlight: "rgba(214, 181, 110, 0.2)",
+    spotlight: "rgba(214, 181, 110, 0.22)",
     icon: "/assets/apps/jewelbill/logo.png",
-    screen: "/assets/apps/jewelbill/04_view_invoice.png",
-    screenLabel: "PDF Tax Invoice",
+    screens: [
+      { src: "/assets/apps/jewelbill/04_view_invoice.png", label: "Invoice" },
+      { src: "/assets/apps/jewelbill/01_dashboard.png", label: "Dashboard" },
+      { src: "/assets/apps/jewelbill/08_karigar_workshop.png", label: "Karigar" },
+    ],
     playUrl: "https://play.google.com/store/apps/details?id=com.jewellery.invoice",
   },
   {
     id: "advokosh",
     num: "03",
-    name: "AdvoKosh (एडवोकोश)",
+    name: "AdvoKosh",
     domain: "Blue · Legal Suite",
     tagline: "Encrypted case diary, client trust ledger, and BNS converter.",
     spec: "AES-256 Vault",
     accent: "#79A9ED",
-    spotlight: "rgba(121, 169, 237, 0.2)",
+    spotlight: "rgba(121, 169, 237, 0.22)",
     icon: "/assets/apps/advokosh/logo.png",
-    screen: "/assets/apps/advokosh/08_bns_converter.png",
-    screenLabel: "BNS Section Converter",
+    screens: [
+      { src: "/assets/apps/advokosh/08_bns_converter.png", label: "BNS Map" },
+      { src: "/assets/apps/advokosh/06_calendar_court_board.png", label: "Court" },
+      { src: "/assets/apps/advokosh/13_client_trust_ledger.png", label: "Trust" },
+    ],
     playUrl: "https://play.google.com/store/apps/details?id=com.vakalat.app",
   },
 ];
@@ -140,12 +153,25 @@ const ProjectraGraphMini: React.FC<{ reduceMotion: boolean }> = ({ reduceMotion 
 export const SelectedWorksSection: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const [screenMap, setScreenMap] = useState<Record<string, number>>({
+    girvi: 0,
+    jewelbill: 0,
+    advokosh: 0,
+  });
 
-  const lightboxSlides: LightboxSlide[] = FLAGSHIPS.map((app) => ({
-    src: app.screen,
-    alt: `${app.name} — ${app.screenLabel}`,
-    caption: `${app.name} / ${app.screenLabel}`,
-  }));
+  const lightboxSlides: LightboxSlide[] = FLAGSHIPS.flatMap((app) =>
+    app.screens.map((sc) => ({
+      src: sc.src,
+      alt: `${app.name} — ${sc.label}`,
+      caption: `${app.name} / ${sc.label}`,
+    }))
+  );
+
+  const openScreenInLightbox = (appIdx: number, screenIdx: number) => {
+    let offset = 0;
+    for (let i = 0; i < appIdx; i++) offset += FLAGSHIPS[i].screens.length;
+    setLightboxIdx(offset + screenIdx);
+  };
 
   return (
     <section
@@ -177,7 +203,10 @@ export const SelectedWorksSection: React.FC = () => {
 
       {/* 1-Col Stack on Mobile (Zero Horizontal Scroll Trap), 3-Col Grid on Tablet/Desktop */}
       <div className="mt-6 md:mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-        {FLAGSHIPS.map((app, idx) => (
+        {FLAGSHIPS.map((app, idx) => {
+          const activeScreenIdx = screenMap[app.id] ?? 0;
+          const activeScreen = app.screens[activeScreenIdx] || app.screens[0];
+          return (
           <motion.div
             key={app.id}
             initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
@@ -245,15 +274,39 @@ export const SelectedWorksSection: React.FC = () => {
                   />
                   <span className="text-[#CBD5E1]">{app.spec}</span>
                 </div>
+                {/* Interactive Multi-Screen Switcher Pills */}
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {app.screens.map((sc, sIdx) => {
+                    const isSelected = sIdx === activeScreenIdx;
+                    return (
+                      <button
+                        key={sc.src}
+                        type="button"
+                        onClick={() => {
+                          proceduralAudio.tick();
+                          setScreenMap((prev) => ({ ...prev, [app.id]: sIdx }));
+                        }}
+                        className={`px-2 py-1 rounded-md text-[9px] font-mono uppercase tracking-wider border whitespace-nowrap transition-all cursor-pointer ${
+                          isSelected
+                            ? "bg-[#132238] text-[#F1F5F9]"
+                            : "bg-[#070C15] border-[rgba(145,161,181,0.14)] text-[#708198] hover:text-[#F1F5F9]"
+                        }`}
+                        style={isSelected ? { borderColor: `${app.accent}85`, color: app.accent } : undefined}
+                      >
+                        {sc.label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
-              {/* Framed Portrait Hardware Phone Showcase with Dynamic Island & Scan Sweep */}
+              {/* Framed Portrait Hardware Phone Showcase with Dynamic Island & Live Crossfade */}
               <button
                 type="button"
                 data-cursor="INSPECT"
                 onClick={() => {
                   proceduralAudio.tick();
-                  setLightboxIdx(idx);
+                  openScreenInLightbox(idx, activeScreenIdx);
                 }}
                 className="group/shot relative w-full rounded-xl border border-[rgba(145,161,181,0.16)] bg-[#070C15] overflow-hidden text-left cursor-pointer tech-frame active:scale-[0.99] transition-transform"
               >
@@ -285,17 +338,28 @@ export const SelectedWorksSection: React.FC = () => {
                         aria-hidden="true"
                         className="absolute top-1.5 left-1/2 -translate-x-1/2 w-10 h-2 rounded-full bg-[#070C15]/95 border border-white/10 z-20"
                       />
-                      <Image
-                        src={app.screen}
-                        alt={`${app.name} ${app.screenLabel}`}
-                        fill
-                        sizes="164px"
-                        className="object-cover object-top"
-                      />
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={activeScreen.src}
+                          initial={shouldReduceMotion ? false : { opacity: 0, scale: 1.04 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
+                          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                          className="absolute inset-0"
+                        >
+                          <Image
+                            src={activeScreen.src}
+                            alt={`${app.name} ${activeScreen.label}`}
+                            fill
+                            sizes="164px"
+                            className="object-cover object-top"
+                          />
+                        </motion.div>
+                      </AnimatePresence>
                       {/* Specular Diagonal Glass Glare on Hover */}
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/18 to-transparent -translate-x-full group-hover/shot:translate-x-full transition-transform duration-700 ease-out"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/18 to-transparent -translate-x-full group-hover/shot:translate-x-full transition-transform duration-700 ease-out z-10"
                       />
                     </div>
                   </div>
@@ -307,7 +371,7 @@ export const SelectedWorksSection: React.FC = () => {
                       className="w-1.5 h-1.5 rounded-full"
                       style={{ backgroundColor: app.accent }}
                     />
-                    <span>{app.screenLabel}</span>
+                    <span>{activeScreen.label}</span>
                   </span>
                   <ZoomIn className="w-3.5 h-3.5 text-[#39D0BD] transition-transform group-hover/shot:scale-110" />
                 </div>
@@ -338,7 +402,8 @@ export const SelectedWorksSection: React.FC = () => {
               </div>
             </SpotlightCard>
           </motion.div>
-        ))}
+          );
+        })}
       </div>
 
       {/* Featured Systems & AI Monorepo Strip: Projectra */}

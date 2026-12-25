@@ -4,16 +4,18 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Check, Copy } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, Copy, Power } from "lucide-react";
 import { useWorldStore } from "@/store/useWorldStore";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { toast } from "@/components/ds/Toast";
 import DotGrid from "@/components/reactbits/DotGrid";
 import StarBorder from "@/components/reactbits/StarBorder";
+import DecryptedText from "@/components/reactbits/DecryptedText";
 import { SystemsSchematic } from "@/components/graphics/SystemsSchematic";
 import { TopoField } from "@/components/graphics/TopoField";
-import { PortraitTelemetryFrame } from "@/components/graphics/PortraitTelemetryFrame";
+import { HeroOmniStage } from "@/components/fx/HeroOmniStage";
+import { MobileHeroStage } from "@/components/fx/MobileHeroStage";
 
 const IDENTITY_TRAITS = ["Curious", "First Principles", "Patient", "Independent"];
 const FOCUS_TOPICS = ["Systems", "Applied AI", "Offline-First Android", "First Principles"];
@@ -49,9 +51,10 @@ const HERO_FLAGSHIPS = [
 ];
 
 export const HeroSection: React.FC = () => {
-  const { isPlugPulled, isOffline, setPaletteOpen } = useWorldStore();
+  const { isPlugPulled, isOffline, setPaletteOpen, togglePlug } = useWorldStore();
   const [copiedEmail, setCopiedEmail] = useState(false);
   const spotlightRef = useRef<HTMLDivElement>(null);
+  const coordRef = useRef<HTMLSpanElement>(null);
   const [focusIdx, setFocusIdx] = useState(0);
   const [isDesktop, setIsDesktop] = useState(false);
   const shouldReduceMotion = useReducedMotion();
@@ -97,19 +100,50 @@ export const HeroSection: React.FC = () => {
     ? { duration: 0 }
     : { duration: 0.45, ease: [0.16, 1, 0.3, 1] as const };
 
+  const HERO_FLAGSHIPS_META: Record<string, string> = {
+    girvi: "0 drift",
+    jewelbill: "240ms",
+    advokosh: "AES-256",
+  };
+
   return (
     <section
       ref={sectionRef}
       id="hero"
       onMouseMove={(e) => {
-        if (shouldReduceMotion || !spotlightRef.current) return;
+        if (shouldReduceMotion) return;
         const rect = e.currentTarget.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width) * 100;
-        const y = ((e.clientY - rect.top) / rect.height) * 100;
-        spotlightRef.current.style.background = `radial-gradient(520px circle at ${x}% ${y}%, rgba(57, 208, 189, 0.05), transparent 65%)`;
+        const px = Math.round(e.clientX - rect.left);
+        const py = Math.round(e.clientY - rect.top);
+        const x = (px / rect.width) * 100;
+        const y = (py / rect.height) * 100;
+        if (spotlightRef.current) {
+          spotlightRef.current.style.background = isDisconnected
+            ? `radial-gradient(600px circle at ${x}% ${y}%, rgba(240, 163, 93, 0.085), transparent 62%)`
+            : `radial-gradient(600px circle at ${x}% ${y}%, rgba(57, 208, 189, 0.075), transparent 62%)`;
+        }
+        if (coordRef.current) {
+          coordRef.current.textContent = `PTR ${String(px).padStart(4, "0")} / ${String(py).padStart(4, "0")}`;
+        }
       }}
       className="relative md:min-h-[100dvh] flex flex-col justify-between pt-[calc(4.75rem+env(safe-area-inset-top))] sm:pt-24 pb-6 md:pb-7 px-4 sm:px-6 lg:px-8 max-w-7xl 2xl:max-w-[1440px] mx-auto w-full z-10 pointer-events-auto"
     >
+      {/* Live Discreet Cursor Telemetry Coordinate HUD (XL Desktop Only) */}
+      <div
+        aria-hidden="true"
+        className="hidden xl:flex items-center gap-2.5 absolute top-[5.4rem] right-8 z-20 px-3 py-1 rounded-full bg-[#070C15]/80 border border-[rgba(145,161,181,0.16)] text-[9px] font-mono tracking-[0.14em] text-[#687B92] pointer-events-none select-none"
+      >
+        <span
+          className={`w-1.5 h-1.5 rounded-full ${
+            isDisconnected ? "bg-[#F0A35D] animate-ping" : "bg-[#39D0BD]"
+          }`}
+        />
+        <span ref={coordRef} className="tabular-nums text-[#91A1B5]">
+          PTR 0000 / 0000
+        </span>
+        <span className="text-white/15">|</span>
+        <span>23.26°N 77.41°E</span>
+      </div>
       {/* Volumetric Blueprint Coordinate Grid + Live Topographic Isolines + Systems Schematic */}
       <div
         aria-hidden="true"
@@ -182,39 +216,8 @@ export const HeroSection: React.FC = () => {
       <motion.div
         className="relative z-10 my-auto py-2 sm:py-6 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 lg:gap-12 items-center pointer-events-auto"
       >
-        {/* Mobile Compact Portrait Card (< md / < 768px) */}
-        <div className="md:hidden relative flex items-center gap-3.5 p-3.5 rounded-2xl border border-[rgba(145,161,181,0.18)] bg-[#0C1524] overflow-hidden">
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#39D0BD]/70 to-transparent"
-          />
-          <div className="relative w-14 h-14 rounded-xl overflow-hidden border border-[#39D0BD]/35 bg-[#070C15] flex-shrink-0">
-            <Image
-              src="/assets/vaidik_hero_portrait.jpg"
-              alt="Vaidik Gandhi"
-              fill
-              sizes="56px"
-              className="object-cover object-top"
-              priority
-            />
-          </div>
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
-              <span className="text-[#F1F5F9] font-semibold truncate">Vaidik Gandhi</span>
-              <span className="text-[#39D0BD] flex-shrink-0 text-[10px]">Bhopal, IN</span>
-            </div>
-            <div className="mt-1.5 flex flex-wrap gap-1 text-[9px] font-mono text-[#91A1B5]">
-              {IDENTITY_TRAITS.slice(0, 3).map((trait) => (
-                <span
-                  key={trait}
-                  className="px-1.5 py-0.5 rounded-md bg-[#132238] border border-[rgba(145,161,181,0.16)]"
-                >
-                  {trait}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
+        {/* Mobile Holographic Interactive 3-Mode OmniCard (< md / < 768px) */}
+        <MobileHeroStage traits={IDENTITY_TRAITS} />
 
         {/* Left 7 Cols: Identity Eyebrow, Personal H1, 1-Sentence Lede, CTAs */}
         <motion.div
@@ -230,8 +233,27 @@ export const HeroSection: React.FC = () => {
                 isDisconnected ? "bg-[#F0A35D] animate-ping" : "bg-[#39D0BD] shadow-[0_0_8px_#39D0BD]"
               }`}
             />
-            <span className="font-medium text-[#91A1B5]">Vaidik Gandhi · Bhopal, IN</span>
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#39D0BD]/12 border border-[#39D0BD]/35 text-[#39D0BD] text-[10px] font-mono tracking-wider overflow-hidden min-w-[152px] sm:min-w-[164px] justify-center">
+            <span className="font-medium text-[#91A1B5]">
+              {isDesktop ? (
+                <DecryptedText
+                  text="Vaidik Gandhi · Bhopal, IN"
+                  animateOn="hover"
+                  speed={28}
+                  maxIterations={10}
+                  scrambleColor={isDisconnected ? "#F0A35D" : "#39D0BD"}
+                  sequential
+                />
+              ) : (
+                "Vaidik Gandhi · Bhopal, IN"
+              )}
+            </span>
+            <span
+              className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-[10px] font-mono tracking-wider overflow-hidden min-w-[152px] sm:min-w-[164px] justify-center transition-colors duration-500 ${
+                isDisconnected
+                  ? "bg-[#F0A35D]/12 border-[#F0A35D]/40 text-[#F0A35D]"
+                  : "bg-[#39D0BD]/12 border-[#39D0BD]/35 text-[#39D0BD]"
+              }`}
+            >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
                   key={FOCUS_TOPICS[focusIdx]}
@@ -275,7 +297,9 @@ export const HeroSection: React.FC = () => {
                     ? { duration: 0 }
                     : { duration: 0.68, delay: 0.14, ease: [0.16, 1, 0.3, 1] }
                 }
-                className="block font-editorial-serif text-teal-sheen tracking-[-0.015em] text-[1.04em]"
+                className={`block font-editorial-serif tracking-[-0.015em] text-[1.04em] transition-colors duration-500 ${
+                  isDisconnected ? "text-[#F0A35D]" : "text-teal-sheen"
+                }`}
               >
                 Restlessly curious.
               </motion.span>
@@ -306,7 +330,11 @@ export const HeroSection: React.FC = () => {
                   proceduralAudio.tick();
                   document.getElementById("selected-works")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="btn-chrome-sweep w-full sm:w-auto justify-center inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-6 min-h-[46px] rounded-full bg-[#39D0BD] hover:bg-[#57E0CF] text-[#070C15] font-mono font-bold text-xs uppercase tracking-wider shadow-[0_0_28px_-8px_rgba(57,208,189,0.5)] transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+                className={`btn-chrome-sweep w-full sm:w-auto justify-center inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-6 min-h-[46px] rounded-full text-[#070C15] font-mono font-bold text-xs uppercase tracking-wider transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer ${
+                  isDisconnected
+                    ? "bg-[#F0A35D] hover:bg-[#F5B97F] shadow-[0_0_28px_-8px_rgba(240,163,93,0.55)]"
+                    : "bg-[#39D0BD] hover:bg-[#57E0CF] shadow-[0_0_28px_-8px_rgba(57,208,189,0.5)]"
+                }`}
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-[#070C15]" />
                 <span>Selected Works</span>
@@ -349,7 +377,7 @@ export const HeroSection: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Quiet Inline Email */}
+          {/* Quiet Inline Email + Live Offline Kill-Switch */}
           <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-mono text-typography-faint">
             <button
               type="button"
@@ -369,6 +397,33 @@ export const HeroSection: React.FC = () => {
                   <span>vaidik.gandhi1@gmail.com</span>
                 </>
               )}
+            </button>
+
+            <span className="hidden sm:inline text-white/15">·</span>
+
+            <button
+              type="button"
+              data-cursor={isDisconnected ? "RESTORE" : "PULL PLUG"}
+              onClick={() => {
+                const next = !isPlugPulled;
+                togglePlug();
+                if (next) {
+                  toast.success(
+                    "Sovereign Offline Mode Active",
+                    "Cloud severed. All local shaders & engines stay live."
+                  );
+                } else {
+                  toast.success("Cloud Link Restored", "Ambient spectrum reset to teal.");
+                }
+              }}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border transition-all cursor-pointer ${
+                isDisconnected
+                  ? "bg-[#F0A35D]/15 border-[#F0A35D]/60 text-[#F0A35D]"
+                  : "bg-[#0C1524]/80 border-[rgba(145,161,181,0.18)] text-[#91A1B5] hover:border-[#F0A35D]/50 hover:text-[#F0A35D]"
+              }`}
+            >
+              <Power className="w-3 h-3" />
+              <span>{isDisconnected ? "Offline Mode · Restore" : "Pull the Plug"}</span>
             </button>
           </div>
         </motion.div>
@@ -424,17 +479,21 @@ export const HeroSection: React.FC = () => {
           }
           className="hidden lg:flex lg:col-span-5 justify-end relative will-change-transform"
         >
-          <PortraitTelemetryFrame
+          <HeroOmniStage
             traits={IDENTITY_TRAITS}
             onOpenPalette={() => setPaletteOpen(true)}
           />
         </motion.div>
       </motion.div>
 
-      {/* Compact Shipped Apps Quick-Jump Bar (Balanced 3-Col Grid on Phones, Inline on Desktop) */}
-      <div className="relative z-10 pt-3.5 pointer-events-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-t border-[rgba(145,161,181,0.12)]">
+      {/* Compact Shipped Apps Quick-Jump Bar (Liquid-Glass Micro Cards with Spec Pills) */}
+      <div className="relative z-10 pt-3.5 md:pl-52 pointer-events-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-t border-[rgba(145,161,181,0.12)]">
         <span className="text-[10px] font-mono uppercase tracking-widest text-[#708198] inline-flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#39D0BD]" />
+          <span
+            className={`w-1.5 h-1.5 rounded-full ${
+              isDisconnected ? "bg-[#F0A35D]" : "bg-[#39D0BD]"
+            }`}
+          />
           <span>Shipped on Google Play</span>
         </span>
         <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2">
@@ -444,7 +503,7 @@ export const HeroSection: React.FC = () => {
               href={app.href}
               data-cursor="OPEN"
               onClick={() => proceduralAudio.tick()}
-              className="group inline-flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-3 min-h-[38px] sm:min-h-0 sm:py-1.5 rounded-full bg-[#0C1524] hover:bg-[#132238] border border-[rgba(145,161,181,0.16)] hover:border-[#39D0BD]/45 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
+              className="group inline-flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-3 min-h-[40px] sm:min-h-0 sm:py-1.5 rounded-full obsidian-glass border border-[rgba(145,161,181,0.18)] hover:border-[#39D0BD]/55 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
             >
               <span className="relative w-4 h-4 rounded overflow-hidden flex-shrink-0">
                 <Image
@@ -457,6 +516,12 @@ export const HeroSection: React.FC = () => {
               </span>
               <span className="text-[10px] sm:text-[11px] font-mono font-semibold text-[#F1F5F9] truncate">
                 {app.name.split(" ")[0]}
+              </span>
+              <span
+                className="hidden md:inline-block px-1.5 py-0.5 rounded bg-[#070C15]/80 text-[9px] font-mono leading-none"
+                style={{ color: app.accent }}
+              >
+                {HERO_FLAGSHIPS_META[app.id]}
               </span>
               <span
                 className="hidden sm:inline-block w-1.5 h-1.5 rounded-full"

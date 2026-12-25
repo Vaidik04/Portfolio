@@ -2,15 +2,22 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { toast } from "@/components/ds/Toast";
 import { proceduralAudio } from "@/lib/proceduralAudio";
+import { useWorldStore } from "@/store/useWorldStore";
+import TextPressure from "@/components/reactbits/TextPressure";
+
+const Aurora = dynamic(() => import("@/components/reactbits/Aurora"), { ssr: false });
 
 export const ClosingStatementSection: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
+  const { displayMode, isPlugPulled, isOffline } = useWorldStore();
   const [copied, setCopied] = useState(false);
+  const disconnected = isPlugPulled || isOffline;
 
   const handleCopy = async () => {
     proceduralAudio.tick();
@@ -41,13 +48,36 @@ export const ClosingStatementSection: React.FC = () => {
         }
         className="relative rounded-3xl border border-[rgba(145,161,181,0.18)] bg-[#0C1524] overflow-hidden px-6 sm:px-10 md:px-14 py-12 sm:py-16 md:py-20 text-center tech-frame specular-edge"
       >
-        {/* Subtle Teal Horizon Radial Glow (Zero Purple / Zero Heavy Blur) */}
+        {/* Live WebGL2 Aurora Horizon Shader */}
+        {!shouldReduceMotion && displayMode === "experience" && (
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-45">
+            <Aurora
+              colorStops={
+                disconnected
+                  ? ["#F0A35D", "#D6B56E", "#F43F5E"]
+                  : ["#39D0BD", "#65CFE5", "#79A9ED"]
+              }
+              amplitude={1.15}
+              blend={0.65}
+              speed={0.55}
+              height={0.48}
+              glow={0.85}
+              brightness={0.9}
+              layers={2}
+              direction="bottom"
+              mouseInteraction
+              dpr={1.25}
+            />
+          </div>
+        )}
+        {/* Subtle Teal Horizon Radial Glow */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
-            background:
-              "radial-gradient(ellipse 70% 55% at 50% 108%, rgba(57, 208, 189, 0.16) 0%, rgba(101, 207, 229, 0.05) 45%, transparent 72%)",
+            background: disconnected
+              ? "radial-gradient(ellipse 70% 55% at 50% 108%, rgba(240, 163, 93, 0.2) 0%, rgba(214, 181, 110, 0.06) 45%, transparent 72%)"
+              : "radial-gradient(ellipse 70% 55% at 50% 108%, rgba(57, 208, 189, 0.16) 0%, rgba(101, 207, 229, 0.05) 45%, transparent 72%)",
           }}
         />
         {/* Crisp Hairline Architectural Arc */}
@@ -78,7 +108,33 @@ export const ClosingStatementSection: React.FC = () => {
               )}
               <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#39D0BD]" />
             </span>
-            <span>05 // Available for Collaboration</span>
+            <span>07 // Available for Collaboration</span>
+          </div>
+
+          {/* Mobile Kinetic Brand Banner */}
+          <div className="md:hidden mb-4 text-[11px] font-mono uppercase tracking-[0.28em] font-bold">
+            <span className={disconnected ? "text-[#F0A35D]" : "text-teal-sheen"}>
+              BUILD · SHIP · OFFLINE-FIRST
+            </span>
+          </div>
+
+          {/* Interactive Variable-Font TextPressure Wordmark */}
+          <div className="hidden md:block w-full max-w-2xl mx-auto mb-6 h-20 select-none">
+            <TextPressure
+              text="BUILD OFFLINE"
+              flex
+              alpha={false}
+              stroke={false}
+              width
+              weight
+              italic
+              textColor="#F1F5F9"
+              pressureColor={disconnected ? "#F0A35D" : "#39D0BD"}
+              minFontSize={36}
+              idle="wave"
+              idleSpeed={0.8}
+              clickRipple
+            />
           </div>
 
           <h2 className="swiss-display font-heading font-bold text-[#F1F5F9]">
