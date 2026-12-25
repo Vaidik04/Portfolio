@@ -5,9 +5,10 @@ import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "fr
 
 const TELEMETRY_MARKS = [
   { id: "hero", label: "01", title: "Overview", stop: 0.0 },
-  { id: "signal", label: "02", title: "Signal", stop: 0.36 },
-  { id: "selected-works", label: "03", title: "Works", stop: 0.72 },
-  { id: "footer", label: "04", title: "End", stop: 1.0 },
+  { id: "signal", label: "02", title: "Signal", stop: 0.24 },
+  { id: "selected-works", label: "03", title: "Works", stop: 0.48 },
+  { id: "workbench", label: "04", title: "Proof", stop: 0.72 },
+  { id: "closing", label: "05", title: "Contact", stop: 0.92 },
 ];
 
 export const ScrollProgressBeam: React.FC = () => {

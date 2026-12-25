@@ -75,10 +75,10 @@ class SovereignDatabaseFactory @Inject constructor(
     }
 }`,
     testOutput: [
-      "[TEST 1/3] testStrongBoxEnclave(): MasterKey AES256_GCM hardware key isolation -> Verified on StrongBox TEE",
-      "[TEST 2/3] testSqlCipherPageSize(): PRAGMA cipher_page_size = 4096 with PBKDF2 600,000 iterations -> Hardened",
-      "[TEST 3/3] testZeroNetworkSockets(): Manifest audit verifies 0 INTERNET or cloud telemetry permissions",
-      "[SUCCESS] Cryptographic boundary passed tamper-resistance checks in 22ms.",
+      "[SIMULATED TRACE 1/3] testStrongBoxEnclave(): MasterKey AES256_GCM hardware key request configured",
+      "[SIMULATED TRACE 2/3] testSqlCipher(): Encrypted Room database wrapper initialized via SupportFactory",
+      "[SIMULATED TRACE 3/3] testOfflineBoundary(): Core ledger CRUD operates locally without cloud dependency",
+      "[SIMULATED OK] Cryptographic integration trace completed.",
     ],
   },
   {
@@ -173,29 +173,29 @@ export const EngineeringStandardsSection: React.FC = () => {
   return (
     <section
       id="engineering"
-      className="relative py-10 sm:py-14 px-6 max-w-6xl mx-auto w-full border-t border-surface-border z-10 pointer-events-auto"
+      className="relative py-10 sm:py-14 px-4 sm:px-6 max-w-6xl mx-auto w-full border-t border-[rgba(145,161,181,0.14)] z-10 pointer-events-auto"
     >
       {/* Header */}
       <div className="flex flex-col gap-4 mb-8">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-accent" />
-          <span className="text-xs font-mono tracking-wider uppercase text-text-muted">
-            Engineering Discipline & Standards
+          <span className="w-2 h-2 rounded-full bg-[#39D0BD]" />
+          <span className="text-xs font-mono tracking-wider uppercase text-[#91A1B5]">
+            Engineering Discipline &amp; Standards
           </span>
         </div>
-        <h2 className="text-3xl sm:text-5xl font-heading font-extrabold tracking-tight text-text leading-tight">
+        <h2 className="text-3xl sm:text-5xl font-heading font-extrabold tracking-tight text-[#F1F5F9] leading-tight">
           How I build.
         </h2>
-        <p className="text-base sm:text-lg text-text-muted font-sans leading-relaxed max-w-2xl">
-          Sovereign software requires uncompromising engineering standards: zero-drift monetary math, hardware-backed cryptographic key isolation, and deterministic schema migrations.
+        <p className="text-base sm:text-lg text-[#91A1B5] font-sans leading-relaxed max-w-2xl">
+          Offline-first business software demands disciplined standards: zero-drift integer-paise math, Keystore-backed database encryption, and deterministic schema migrations.
         </p>
       </div>
 
       {/* Code Inspector Shell */}
-      <div className="rounded-2xl border border-border bg-surface-1 overflow-hidden shadow-2xl">
+      <div className="rounded-2xl border border-[rgba(145,161,181,0.18)] bg-[#0C1524] overflow-hidden shadow-2xl specular-edge">
         {/* Code Tabs Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-border bg-surface-2/80 px-4 py-2 gap-3">
-          <div className="flex items-center gap-2 overflow-x-auto">
+        <div className="flex flex-wrap items-center justify-between border-b border-[rgba(145,161,181,0.14)] bg-[#132238]/70 px-4 py-2 gap-3">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
             {STANDARDS_SNIPPETS.map((snip, index) => (
               <button
                 key={snip.title}
@@ -204,58 +204,55 @@ export const EngineeringStandardsSection: React.FC = () => {
                   setTestRun(false);
                   proceduralAudio.tick();
                 }}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-colors flex items-center gap-2 whitespace-nowrap ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ${
                   activeTab === index
-                    ? "bg-surface-1 text-accent font-semibold border border-border"
-                    : "text-text-muted hover:text-text"
+                    ? "bg-[#0C1524] text-[#39D0BD] font-semibold border border-[#39D0BD]/40"
+                    : "text-[#91A1B5] hover:text-[#F1F5F9] border border-transparent"
                 }`}
               >
-                <Terminal className="w-3.5 h-3.5" />
+                <Terminal className="w-3.5 h-3.5 shrink-0" />
                 <span>{snip.title}</span>
               </button>
             ))}
           </div>
 
-          <div className="flex items-center justify-between sm:justify-end gap-3 text-xs font-mono text-text-muted">
-            <span className="text-[11px] text-text-muted hidden md:inline">
-              {current.app}
-            </span>
-            <button
-              onClick={handleCopy}
-              className="p-1.5 rounded hover:bg-surface-2 border border-border text-text-muted hover:text-text transition-colors flex items-center gap-1.5"
-              title="Copy snippet"
-            >
-              {copied ? <Check className="w-3.5 h-3.5 text-accent" /> : <Copy className="w-3.5 h-3.5" />}
-              <span className="text-[10px]">{copied ? "Copied" : "Copy"}</span>
-            </button>
-          </div>
+          <button
+            onClick={handleCopy}
+            className="px-2.5 py-1.5 rounded-lg hover:bg-[#0C1524] border border-[rgba(145,161,181,0.2)] text-[#91A1B5] hover:text-[#F1F5F9] transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+            title="Copy snippet"
+          >
+            {copied ? <Check className="w-3.5 h-3.5 text-[#39D0BD]" /> : <Copy className="w-3.5 h-3.5" />}
+            <span className="text-[10px]">{copied ? "Copied" : "Copy"}</span>
+          </button>
         </div>
 
         {/* Code Explanation Bar */}
-        <div className="p-4 sm:p-6 bg-surface-1 border-b border-border text-xs sm:text-sm font-sans text-text-muted leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex-1">{current.description}</div>
+        <div className="p-4 sm:p-6 bg-[#0C1524] border-b border-[rgba(145,161,181,0.14)] text-xs sm:text-sm font-sans text-[#91A1B5] leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex-1 space-y-1.5">
+            <div className="text-[11px] font-mono text-[#65CFE5]">{current.app}</div>
+            <div>{current.description}</div>
+          </div>
           <button
             onClick={runSimulation}
             disabled={testing}
-            style={{ backgroundColor: "#38BDF8", color: "#06080D" }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl font-mono font-bold text-xs transition-all whitespace-nowrap shadow-[0_0_15px_rgba(61,220,132,0.3)] hover:scale-[1.02] active:scale-[0.98] hover:brightness-105"
+            className="btn-chrome-sweep inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#39D0BD] hover:bg-[#57E0CF] text-[#070C15] font-mono font-bold text-xs transition-all whitespace-nowrap shrink-0 shadow-[0_0_20px_-8px_rgba(57,208,189,0.5)] cursor-pointer disabled:opacity-70"
           >
             {testing ? (
               <>
                 <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                <span>Running Test Suite...</span>
+                <span>Simulating Trace...</span>
               </>
             ) : (
               <>
                 <Play className="w-3.5 h-3.5 fill-current" />
-                <span>Run Verification Test ▶</span>
+                <span>Preview Simulated Trace</span>
               </>
             )}
           </button>
         </div>
 
         {/* Real Source Code */}
-        <div className="p-6 bg-[#08090C] overflow-x-auto text-xs sm:text-sm font-mono leading-relaxed text-typography-primary">
+        <div className="p-4 sm:p-6 bg-[#070C15] overflow-x-auto text-xs sm:text-sm font-mono leading-relaxed text-[#F1F5F9]">
           <pre>
             <code>{current.code}</code>
           </pre>
@@ -263,18 +260,18 @@ export const EngineeringStandardsSection: React.FC = () => {
 
         {/* Live Simulation Output Terminal */}
         {testRun && (
-          <div className="p-4 sm:p-6 bg-[#060709] border-t border-emerald-500/20 text-xs font-mono flex flex-col gap-1.5 animate-fadeIn">
-            <div className="flex items-center gap-2 text-emerald-400 font-bold mb-1">
+          <div className="p-4 sm:p-6 bg-[#050911] border-t border-[#39D0BD]/25 text-xs font-mono flex flex-col gap-1.5">
+            <div className="flex items-center gap-2 text-[#39D0BD] font-bold mb-1">
               <CheckCircle2 className="w-4 h-4" />
-              <span>TEST EXECUTION VERIFIED · OK</span>
+              <span>SIMULATED TRACE PREVIEW · NOT A DEVICE BENCHMARK</span>
             </div>
             {current.testOutput.map((line, i) => (
               <div
                 key={i}
                 className={
-                  line.startsWith("[SUCCESS]")
-                    ? "text-emerald-400 font-bold pt-1 border-t border-white/5"
-                    : "text-typography-muted"
+                  line.startsWith("[SUCCESS]") || line.startsWith("[SIMULATED OK]") || line.startsWith("[PASS]")
+                    ? "text-[#39D0BD] font-bold pt-1 border-t border-[rgba(145,161,181,0.12)]"
+                    : "text-[#91A1B5]"
                 }
               >
                 {line}

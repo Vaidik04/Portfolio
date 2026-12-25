@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Check, Copy } from "lucide-react";
 import { useWorldStore } from "@/store/useWorldStore";
 import { proceduralAudio } from "@/lib/proceduralAudio";
@@ -72,6 +72,13 @@ export const HeroSection: React.FC = () => {
     return () => clearInterval(id);
   }, [shouldReduceMotion]);
   const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const textParallaxY = useTransform(scrollYProgress, [0, 1], [0, -28]);
+  const portraitParallaxY = useTransform(scrollYProgress, [0, 1], [0, -48]);
+  const portraitParallaxScale = useTransform(scrollYProgress, [0, 1], [1, 0.96]);
   const isDisconnected = isPlugPulled || isOffline;
 
   const copyEmail = async () => {
@@ -214,7 +221,8 @@ export const HeroSection: React.FC = () => {
           initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={entryTransition}
-          className="md:col-span-7 flex flex-col"
+          style={!shouldReduceMotion && isDesktop ? { y: textParallaxY } : undefined}
+          className="md:col-span-7 flex flex-col will-change-transform"
         >
           <div className="mb-4 sm:mb-5 inline-flex flex-wrap items-center gap-2 w-fit max-w-full px-3 sm:px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-[#0C1524] border border-[rgba(145,161,181,0.18)] text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.15em] text-[#91A1B5]">
             <span
@@ -409,7 +417,12 @@ export const HeroSection: React.FC = () => {
               ? { duration: 0 }
               : { duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }
           }
-          className="hidden lg:flex lg:col-span-5 justify-end relative"
+          style={
+            !shouldReduceMotion && isDesktop
+              ? { y: portraitParallaxY, scale: portraitParallaxScale }
+              : undefined
+          }
+          className="hidden lg:flex lg:col-span-5 justify-end relative will-change-transform"
         >
           <PortraitTelemetryFrame
             traits={IDENTITY_TRAITS}

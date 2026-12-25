@@ -120,7 +120,7 @@ export const FooterSection: React.FC = () => {
         </div>
       </div>
 
-      <div className="pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-[#708198]">
+      <div className="pt-5 md:pr-16 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-[#708198]">
         <span>© 2026 Vaidik Gandhi · Built with Next.js, TypeScript &amp; Tailwind CSS</span>
         <span>Bhopal, India (IST)</span>
       </div>

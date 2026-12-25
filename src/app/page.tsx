@@ -7,9 +7,11 @@ import { ScrollProgressBeam } from "@/components/ui/ScrollProgressBeam";
 import { EasterEggs } from "@/components/ui/EasterEggs";
 import { Navbar } from "@/components/navbar/Navbar";
 
-// Minimal 2-Act Personal Engineering Portfolio
+// 5-Act Personal Engineering Portfolio
 import { HeroSection } from "@/sections/HeroSection";
 import { SelectedWorksSection } from "@/sections/SelectedWorksSection";
+import { EngineeringFlexBento } from "@/sections/EngineeringFlexBento";
+import { ClosingStatementSection } from "@/sections/ClosingStatementSection";
 import { FooterSection } from "@/sections/FooterSection";
 import { SignalFlowStrip } from "@/components/graphics/SignalFlowStrip";
 import ClickSpark from "@/components/reactbits/ClickSpark";
@@ -85,7 +87,7 @@ export default function Home() {
       {/* 3. Hairline Swiss Navigation */}
       <Navbar />
 
-      {/* 5. Minimal 4-Act Personal Portfolio Flow with Tactile ClickSpark */}
+      {/* 5. 5-Act Personal Portfolio Flow with Tactile ClickSpark */}
       <ClickSpark
         sparkColor={["#39D0BD", "#65CFE5", "#F1F5F9"]}
         sparkSize={9}
@@ -97,6 +99,8 @@ export default function Home() {
           <HeroSection />
           <SignalFlowStrip />
           <SelectedWorksSection />
+          <EngineeringFlexBento />
+          <ClosingStatementSection />
           <FooterSection />
         </main>
       </ClickSpark>

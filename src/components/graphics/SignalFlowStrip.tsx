@@ -198,6 +198,9 @@ export const SignalFlowStrip: React.FC = () => {
             <motion.line
               x1="100"
               y1="14"
+              x2="100"
+              y2="14"
+              initial={{ x2: 100 }}
               animate={{ x2: Math.max(100, busPct * 10) }}
               transition={
                 shouldReduceMotion

@@ -183,7 +183,7 @@ export const SelectedWorksSection: React.FC = () => {
             initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             whileHover={shouldReduceMotion ? undefined : { y: -6 }}
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={{ once: true, amount: 0.05 }}
             transition={
               shouldReduceMotion
                 ? { duration: 0 }
@@ -345,7 +345,7 @@ export const SelectedWorksSection: React.FC = () => {
       <motion.div
         initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
+        viewport={{ once: true, amount: 0.08 }}
         transition={
           shouldReduceMotion
             ? { duration: 0 }

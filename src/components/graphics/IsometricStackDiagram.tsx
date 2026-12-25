@@ -156,22 +156,26 @@ export const IsometricStackDiagram: React.FC<IsometricStackDiagramProps> = ({
             <motion.circle
               r="3"
               fill="#39D0BD"
+              cx={cx - 60}
+              cy={baseBottomY}
+              initial={{ cy: baseBottomY, opacity: 0 }}
               animate={{
                 cy: [baseBottomY, baseBottomY - stepY * 4],
                 opacity: [0, 1, 1, 0],
               }}
               transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-              cx={cx - 60}
             />
             <motion.circle
               r="3"
               fill="#F0A35D"
+              cx={cx + 60}
+              cy={baseBottomY - stepY * 4}
+              initial={{ cy: baseBottomY - stepY * 4, opacity: 0 }}
               animate={{
                 cy: [baseBottomY - stepY * 4, baseBottomY],
                 opacity: [0, 1, 1, 0],
               }}
               transition={{ duration: 2.9, repeat: Infinity, delay: 0.9, ease: "easeInOut" }}
-              cx={cx + 60}
             />
           </>
         )}

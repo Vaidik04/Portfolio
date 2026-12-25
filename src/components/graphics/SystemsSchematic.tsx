@@ -165,17 +165,7 @@ export const SystemsSchematic: React.FC = () => {
           </g>
         ))}
 
-        {/* Coordinate Telemetry Labels */}
-        <text
-          x="38"
-          y="646"
-          fill="rgba(145,161,181,0.44)"
-          fontSize="10"
-          fontFamily="var(--font-mono), monospace"
-          letterSpacing="1.6"
-        >
-          23.2599° N · 77.4126° E // BHOPAL
-        </text>
+        {/* Coordinate Telemetry Labels (positioned clear of foreground hero chrome) */}
         <text
           x="1040"
           y="42"
@@ -194,7 +184,7 @@ export const SystemsSchematic: React.FC = () => {
           fontFamily="var(--font-mono), monospace"
           letterSpacing="1.8"
         >
-          ISO.GRID // 48PX · NAV/TEAL
+          23.2599° N · 77.4126° E // ISO.GRID
         </text>
       </svg>
     </div>
