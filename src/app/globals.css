@@ -55,7 +55,7 @@ body {
   max-width: 100vw;
   width: 100%;
   position: relative;
-  overscroll-behavior-y: none;
+  -webkit-overflow-scrolling: touch;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -479,20 +479,69 @@ button,
 }
 
 @media (pointer: coarse) {
+  /* Crisp high-speed translucent surfaces with zero mobile blur-compositing jank */
   .obsidian-glass {
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(12, 21, 36, 0.88);
   }
   .obsidian-glass-strong {
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    background: rgba(12, 21, 36, 0.94);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(10, 17, 30, 0.96);
   }
-  /* Prevent expensive infinite paints on mobile batteries / GPUs */
+  /* Prevent expensive infinite paint animations on mobile GPUs */
   .animate-scanline-glide,
   .animate-radar-spin,
   .specular-edge::before,
   .text-teal-sheen {
     animation: none;
+  }
+}
+
+/* Smooth GPU-composited content containment below the fold for butter 60/120fps scrolling */
+@media (max-width: 767px) {
+  section:not(#hero) {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 640px;
+  }
+}
+
+/* Phone Landscape Orientation Polish (e.g. 844x390, 740x360) */
+@media (max-height: 520px) and (orientation: landscape) {
+  .mobile-dock-hide-landscape {
+    display: none !important;
+  }
+  #hero {
+    min-height: auto !important;
+    padding-top: 4.5rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+  .hero-landscape-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr) !important;
+    align-items: center !important;
+    gap: 1.25rem !important;
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+  .hero-landscape-grid > * {
+    grid-column: auto !important;
+  }
+  .hero-landscape-stage {
+    order: 2 !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+  }
+  .hero-landscape-copy {
+    order: 1 !important;
+  }
+  .hero-landscape-copy h1 {
+    font-size: clamp(1.8rem, 4.2vw, 2.6rem) !important;
+    line-height: 1.02 !important;
+  }
+  .hero-landscape-portrait {
+    width: 220px !important;
+    height: 256px !important;
   }
 }

@@ -212,12 +212,14 @@ export const HeroSection: React.FC = () => {
         />
       )}
 
-      {/* Responsive Asymmetric Monolith: 1-Col Mobile, 7+5 Split Tablet/Desktop/Ultrawide */}
+      {/* Responsive Asymmetric Monolith: 1-Col Portrait, 2-Col Landscape Phone & Tablet/Desktop */}
       <motion.div
-        className="relative z-10 my-auto py-2 sm:py-6 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 lg:gap-12 items-center pointer-events-auto"
+        className="hero-landscape-grid relative z-10 my-auto py-2 sm:py-6 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 md:gap-8 lg:gap-12 items-center pointer-events-auto"
       >
         {/* Mobile Holographic Interactive 3-Mode OmniCard (< md / < 768px) */}
-        <MobileHeroStage traits={IDENTITY_TRAITS} />
+        <div className="hero-landscape-stage md:hidden w-full">
+          <MobileHeroStage traits={IDENTITY_TRAITS} />
+        </div>
 
         {/* Left 7 Cols: Identity Eyebrow, Personal H1, 1-Sentence Lede, CTAs */}
         <motion.div
@@ -225,7 +227,7 @@ export const HeroSection: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={entryTransition}
           style={!shouldReduceMotion && isDesktop ? { y: textParallaxY } : undefined}
-          className="md:col-span-7 flex flex-col will-change-transform"
+          className="hero-landscape-copy md:col-span-7 flex flex-col will-change-transform"
         >
           <div className="mb-4 sm:mb-5 inline-flex flex-wrap items-center gap-2 w-fit max-w-full px-3 sm:px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-[#0C1524] border border-[rgba(145,161,181,0.18)] text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.15em] text-[#91A1B5]">
             <span
@@ -429,8 +431,8 @@ export const HeroSection: React.FC = () => {
         </motion.div>
 
         {/* Tablet Dedicated Framed Portrait Split (768px - 1023px) */}
-        <div className="hidden md:flex lg:hidden md:col-span-5 justify-end">
-          <div className="relative w-[275px] h-[335px] rounded-2xl border border-[rgba(145,161,181,0.18)] bg-[#0C1524] overflow-hidden shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)] tech-frame specular-edge">
+        <div className="hero-landscape-stage hidden md:flex lg:hidden md:col-span-5 justify-end">
+          <div className="hero-landscape-portrait relative w-[275px] h-[335px] rounded-2xl border border-[rgba(145,161,181,0.18)] bg-[#0C1524] overflow-hidden shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)] tech-frame specular-edge">
             <Image
               src="/assets/vaidik_hero_portrait.jpg"
               alt="Vaidik Gandhi studio portrait"
@@ -487,7 +489,7 @@ export const HeroSection: React.FC = () => {
       </motion.div>
 
       {/* Compact Shipped Apps Quick-Jump Bar (Liquid-Glass Micro Cards with Spec Pills) */}
-      <div className="relative z-10 pt-3.5 md:pl-52 pointer-events-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-t border-[rgba(145,161,181,0.12)]">
+      <div className="relative z-10 pt-4 mt-3 md:mt-0 lg:pl-52 pointer-events-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-t border-[rgba(145,161,181,0.12)]">
         <span className="text-[10px] font-mono uppercase tracking-widest text-[#708198] inline-flex items-center gap-2">
           <span
             className={`w-1.5 h-1.5 rounded-full ${

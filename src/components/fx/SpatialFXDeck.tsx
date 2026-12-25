@@ -60,6 +60,10 @@ export const SpatialFXDeck: React.FC = () => {
 
   useEffect(() => {
     setMounted(true);
+    // Avoid running continuous rAF FPS polling when deck is collapsed on phones
+    const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
+    if (isMobile && !fxDeckOpen) return;
+
     let frames = 0;
     let last = performance.now();
     let raf = 0;
@@ -77,7 +81,7 @@ export const SpatialFXDeck: React.FC = () => {
 
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, []);
+  }, [fxDeckOpen]);
 
   if (!mounted) return null;
 
@@ -96,16 +100,24 @@ export const SpatialFXDeck: React.FC = () => {
 
   return (
     <>
-    {/* Mobile Floating FX Pill & Slide-Up Control Sheet (< md) */}
-    <div className="md:hidden fixed bottom-[calc(5.1rem+env(safe-area-inset-bottom))] right-3.5 z-40 flex flex-col items-end gap-2 pointer-events-auto select-none">
-      <AnimatePresence>
-        {fxDeckOpen && (
+    {/* Mobile FX Lab Sheet (Opens cleanly from Top Navbar FX Button — Zero Bottom Overlap!) */}
+    <AnimatePresence>
+      {fxDeckOpen && (
+        <div className="md:hidden fixed inset-0 z-[55] pointer-events-auto">
           <motion.div
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16, scale: 0.96 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
+            onClick={() => setFxDeckOpen(false)}
+            className="absolute inset-0 bg-black/45"
+          />
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -12, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.96 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.97 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="w-[276px] max-w-[calc(100vw-28px)] rounded-2xl obsidian-glass-strong border border-[rgba(145,161,181,0.26)] p-3.5 shadow-[0_24px_60px_rgba(0,0,0,0.92)] tech-frame"
+            className="absolute top-[calc(4.1rem+env(safe-area-inset-top))] right-3 w-[280px] max-w-[calc(100vw-24px)] rounded-2xl bg-[#0C1524] border border-[rgba(145,161,181,0.28)] p-4 shadow-[0_24px_60px_rgba(0,0,0,0.92)] tech-frame"
           >
             <div className="flex items-center justify-between pb-2.5 border-b border-[rgba(145,161,181,0.14)]">
               <div className="flex items-center gap-2">
@@ -124,22 +136,22 @@ export const SpatialFXDeck: React.FC = () => {
                 className="p-1 text-[#91A1B5] hover:text-[#F1F5F9]"
                 aria-label="Close Mobile FX Lab"
               >
-                <ChevronDown className="w-4 h-4" />
+                <ChevronDown className="w-4 h-4 rotate-180" />
               </button>
             </div>
 
             <div className="grid grid-cols-3 gap-1.5 my-2.5 text-[10px] font-mono">
-              <div className="px-2 py-1.5 rounded-lg bg-[#070C15]/90 border border-[rgba(145,161,181,0.14)] text-center">
+              <div className="px-2 py-1.5 rounded-lg bg-[#070C15] border border-[rgba(145,161,181,0.14)] text-center">
                 <div className="text-[8px] text-[#687B92]">FPS</div>
                 <div className="text-xs font-bold text-[#39D0BD] tabular-nums">{fps}</div>
               </div>
-              <div className="px-2 py-1.5 rounded-lg bg-[#070C15]/90 border border-[rgba(145,161,181,0.14)] text-center">
+              <div className="px-2 py-1.5 rounded-lg bg-[#070C15] border border-[rgba(145,161,181,0.14)] text-center">
                 <div className="text-[8px] text-[#687B92]">MODE</div>
                 <div className="text-xs font-bold text-[#F1F5F9] uppercase">
                   {displayMode === "experience" ? "3D" : "2D"}
                 </div>
               </div>
-              <div className="px-2 py-1.5 rounded-lg bg-[#070C15]/90 border border-[rgba(145,161,181,0.14)] text-center">
+              <div className="px-2 py-1.5 rounded-lg bg-[#070C15] border border-[rgba(145,161,181,0.14)] text-center">
                 <div className="text-[8px] text-[#687B92]">BADGE</div>
                 <div className="text-xs font-bold text-[#D6B56E] tabular-nums">
                   {achievements.length}/3
@@ -217,28 +229,11 @@ export const SpatialFXDeck: React.FC = () => {
               </button>
             </div>
           </motion.div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
+    </AnimatePresence>
 
-      <button
-        type="button"
-        onClick={toggleFxDeck}
-        aria-label="Open Mobile FX Lab"
-        className={`inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-full obsidian-glass-strong border shadow-[0_10px_28px_rgba(0,0,0,0.85)] text-[10px] font-mono font-bold uppercase tracking-wider active:scale-95 transition-all ${
-          isPlugPulled
-            ? "border-[#F0A35D]/70 text-[#F0A35D]"
-            : "border-[#39D0BD]/45 text-[#F1F5F9]"
-        }`}
-      >
-        <SlidersHorizontal
-          className={`w-3.5 h-3.5 ${isPlugPulled ? "text-[#F0A35D]" : "text-[#39D0BD]"}`}
-        />
-        <span>FX</span>
-        <span className="tabular-nums text-[9px] text-[#39D0BD]">{fps}</span>
-      </button>
-    </div>
-
-    <div className="hidden md:flex fixed bottom-5 left-5 z-40 flex-col items-start gap-2.5 pointer-events-auto select-none">
+    <div className="hidden md:flex mobile-dock-hide-landscape fixed bottom-5 left-5 z-40 flex-col items-start gap-2.5 pointer-events-auto select-none">
       {/* Expanded Control Panel */}
       <AnimatePresence>
         {fxDeckOpen && (

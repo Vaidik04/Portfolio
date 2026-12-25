@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Volume2, VolumeX, ArrowUpRight, Menu, X, Terminal, Sparkles, Zap, Command, Home, Compass, Layers, FlaskConical, Mail } from "lucide-react";
+import { Volume2, VolumeX, ArrowUpRight, Menu, X, Terminal, Sparkles, Zap, Command, Home, Compass, Layers, FlaskConical, Mail, SlidersHorizontal } from "lucide-react";
 import { useWorldStore } from "@/store/useWorldStore";
 import { proceduralAudio } from "@/lib/proceduralAudio";
 
@@ -41,7 +41,7 @@ export const Navbar: React.FC = () => {
   const [localTime, setLocalTime] = useState("");
   const lastScrollY = useRef(0);
   const pathname = usePathname();
-  const { soundEnabled, toggleSound, openTerminal, setPaletteOpen, displayMode, setDisplayMode, scrollProgress } = useWorldStore();
+  const { soundEnabled, toggleSound, openTerminal, setPaletteOpen, displayMode, setDisplayMode, scrollProgress, fxDeckOpen, toggleFxDeck, isPlugPulled } = useWorldStore();
 
   useEffect(() => {
     const updateTime = () => {
@@ -108,12 +108,12 @@ export const Navbar: React.FC = () => {
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-50 pt-[env(safe-area-inset-top)] transition-[transform,opacity,background-color] duration-250 border-b will-change-transform ${
-          visible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
+        className={`fixed top-0 inset-x-0 z-50 pt-[env(safe-area-inset-top)] transition-transform duration-200 border-b will-change-transform ${
+          visible ? "translate-y-0" : "-translate-y-full"
         } ${
           scrolled
-            ? "bg-[#070C15]/94 backdrop-blur-lg border-[#91A1B5]/[0.16]"
-            : "bg-[#070C15]/72 backdrop-blur-md border-[#91A1B5]/[0.1]"
+            ? "bg-[#070C15]/[0.97] md:bg-[#070C15]/92 md:backdrop-blur-lg border-[#91A1B5]/[0.16]"
+            : "bg-[#070C15]/[0.9] md:bg-[#070C15]/72 md:backdrop-blur-md border-[#91A1B5]/[0.1]"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-4">
@@ -258,6 +258,23 @@ export const Navbar: React.FC = () => {
               <Terminal className="w-3.5 h-3.5" />
             </button>
 
+            {/* Mobile FX Lab Trigger (Inside Header — Zero Overlap!) */}
+            <button
+              type="button"
+              onClick={toggleFxDeck}
+              className={`md:hidden w-9 h-9 rounded-lg border flex items-center justify-center transition-colors active:scale-95 ${
+                fxDeckOpen
+                  ? "bg-[#39D0BD]/15 border-[#39D0BD]/60 text-[#39D0BD]"
+                  : isPlugPulled
+                    ? "bg-[#F0A35D]/15 border-[#F0A35D]/55 text-[#F0A35D]"
+                    : "bg-white/[0.03] border-white/15 text-[#91A1B5]"
+              }`}
+              aria-label="Toggle Mobile FX Lab"
+              aria-expanded={fxDeckOpen}
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+            </button>
+
             {/* Audio Toggle */}
             <button
               type="button"
@@ -307,12 +324,12 @@ export const Navbar: React.FC = () => {
         )}
       </header>
 
-      {/* Mobile Floating Bottom Dock (Phones < md only so it never overlaps tablet content) */}
+      {/* Mobile Floating Bottom Dock (Phones < md portrait only) */}
       <nav
         aria-label="Mobile quick dock"
-        className="md:hidden fixed bottom-[calc(0.65rem+env(safe-area-inset-bottom))] inset-x-3 z-40 max-w-md mx-auto pointer-events-auto"
+        className="md:hidden mobile-dock-hide-landscape fixed bottom-[calc(0.65rem+env(safe-area-inset-bottom))] inset-x-3 z-40 max-w-md mx-auto pointer-events-auto"
       >
-        <div className="grid grid-cols-5 items-center p-1.5 rounded-2xl bg-[#0C1524]/92 backdrop-blur-xl border border-[rgba(145,161,181,0.22)] shadow-[0_16px_44px_rgba(0,0,0,0.75)]">
+        <div className="grid grid-cols-5 items-center p-1.5 rounded-2xl bg-[#0C1524]/[0.97] border border-[rgba(145,161,181,0.24)] shadow-[0_16px_44px_rgba(0,0,0,0.78)]">
           {MOBILE_DOCK_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive =

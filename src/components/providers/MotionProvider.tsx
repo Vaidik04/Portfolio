@@ -15,13 +15,13 @@ export const MotionProvider: React.FC<{ children: React.ReactNode }> = ({
       typeof window !== "undefined" &&
       window.matchMedia?.("(pointer: coarse)").matches;
 
+    // Keep native 120Hz OS momentum scrolling on touch/mobile devices!
     if (prefersReduced || isTouch) return;
 
     const lenis = new Lenis({
-      duration: 1.05,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.085,
+      wheelMultiplier: 0.95,
       smoothWheel: true,
-      touchMultiplier: 1.2,
     });
 
     let rafId = 0;

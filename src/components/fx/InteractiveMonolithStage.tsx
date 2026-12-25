@@ -315,8 +315,18 @@ export const InteractiveMonolithStage: React.FC = () => {
   const [pulseCount, setPulseCount] = useState(0);
   const [hasError, setHasError] = useState(false);
   const [inView, setInView] = useState(true);
+  const [isMobile, setIsMobile] = useState(false);
+  const [mobileWebGL, setMobileWebGL] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const pointerRef = useRef({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -488,13 +498,72 @@ export const InteractiveMonolithStage: React.FC = () => {
               </span>
             </div>
 
-            {!hasError ? (
+            {isMobile && !mobileWebGL ? (
+              <div
+                className="w-full h-full min-h-[340px] p-5 flex flex-col justify-between gap-4 bg-[radial-gradient(ellipse_at_center,rgba(57,208,189,0.12),rgba(7,12,21,0.98)_74%)]"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex flex-col gap-2 my-auto pt-8">
+                  {LAYERS.map((layer, idx) => {
+                    const isFocused = focusedLayer === layer.id && exploded;
+                    const offset = exploded ? (idx - 2) * 2 : 0;
+                    return (
+                      <motion.button
+                        key={layer.id}
+                        type="button"
+                        onClick={() => {
+                          proceduralAudio.tick();
+                          setExploded(true);
+                          setFocusedLayer(layer.id);
+                        }}
+                        animate={{
+                          y: exploded ? offset * 2.5 : 0,
+                          scale: isFocused ? 1.03 : 1,
+                        }}
+                        transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                        className="w-full px-3.5 py-2.5 rounded-xl border bg-[#0C1524]/95 flex items-center justify-between text-left active:scale-[0.98]"
+                        style={{
+                          borderColor: isFocused ? layer.edge : "rgba(145,161,181,0.2)",
+                          boxShadow: isFocused ? `0 0 22px -6px ${layer.edge}` : "none",
+                        }}
+                      >
+                        <div className="flex items-center gap-2.5 font-mono">
+                          <span
+                            className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#070C15]"
+                            style={{ color: layer.edge }}
+                          >
+                            L{layer.id}
+                          </span>
+                          <span className="text-xs font-semibold text-[#F1F5F9]">
+                            {layer.name}
+                          </span>
+                        </div>
+                        <span className="text-[10px] font-mono text-[#91A1B5]">
+                          {layer.spec}
+                        </span>
+                      </motion.button>
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    proceduralAudio.shockwave();
+                    setMobileWebGL(true);
+                  }}
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#132238] border border-[#39D0BD]/55 text-[#39D0BD] font-mono text-xs font-bold uppercase tracking-wider active:scale-[0.98]"
+                >
+                  Launch Live 3D WebGL Core
+                </button>
+              </div>
+            ) : !hasError ? (
               <Canvas
                 frameloop={inView ? "always" : "demand"}
                 camera={{ position: [0, 0.35, 6.2], fov: 40 }}
-                dpr={[1, 1.75]}
+                dpr={isMobile ? [1, 1.25] : [1, 1.75]}
                 gl={{
-                  antialias: true,
+                  antialias: !isMobile,
                   alpha: true,
                   powerPreference: "high-performance",
                   toneMapping: THREE.ACESFilmicToneMapping,
@@ -525,12 +594,14 @@ export const InteractiveMonolithStage: React.FC = () => {
               </div>
             )}
 
-            <div className="pointer-events-none absolute bottom-4 inset-x-4 flex items-center justify-between text-[10px] font-mono text-[#687B92]">
-              <span>Move pointer to orbit · Click to emit shockwave</span>
-              <span className="tabular-nums text-[#91A1B5]">
-                PULSE #{String(pulseCount).padStart(2, "0")}
-              </span>
-            </div>
+            {(!isMobile || mobileWebGL) && (
+              <div className="pointer-events-none absolute bottom-4 inset-x-4 flex items-center justify-between text-[10px] font-mono text-[#687B92]">
+                <span>Move pointer to orbit · Click to emit shockwave</span>
+                <span className="tabular-nums text-[#91A1B5]">
+                  PULSE #{String(pulseCount).padStart(2, "0")}
+                </span>
+              </div>
+            )}
           </div>
         </div>
       </motion.div>

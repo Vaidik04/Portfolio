@@ -4,6 +4,7 @@ import React from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CheckCircle2, Info, AlertTriangle, XCircle, X } from "lucide-react";
 import { create } from "zustand";
+import { useWorldStore } from "@/store/useWorldStore";
 
 export type ToastTone = "success" | "info" | "warning" | "error";
 
@@ -53,13 +54,18 @@ const TONE_ICON = {
 
 export const Toaster: React.FC = () => {
   const { toasts, dismiss } = useToastStore();
+  const { fxDeckOpen } = useWorldStore();
   const shouldReduceMotion = useReducedMotion();
 
   return (
     <div
       aria-live="polite"
       aria-label="Notifications"
-      className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 lg:left-auto lg:right-6 lg:translate-x-0 z-[150] flex flex-col gap-2 w-[calc(100vw-2rem)] max-w-sm pointer-events-none"
+      className={`fixed ${
+        fxDeckOpen
+          ? "bottom-[calc(5.2rem+env(safe-area-inset-bottom))] top-auto"
+          : "top-[calc(4.35rem+env(safe-area-inset-top))]"
+      } md:top-auto md:bottom-6 left-1/2 -translate-x-1/2 md:left-auto md:right-6 md:translate-x-0 z-[150] flex flex-col gap-2 w-[calc(100vw-1.5rem)] max-w-sm pointer-events-none`}
     >
       <AnimatePresence>
         {toasts.map((t) => (
@@ -81,7 +87,7 @@ export const Toaster: React.FC = () => {
                 {t.title}
               </div>
               {t.description && (
-                <div className="text-[11px] font-sans text-[#91A1B5] mt-0.5 truncate">
+                <div className="text-[11px] font-sans text-[#91A1B5] mt-0.5 leading-snug">
                   {t.description}
                 </div>
               )}
